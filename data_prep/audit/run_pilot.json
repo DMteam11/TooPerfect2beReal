@@ -1,0 +1,26 @@
+{
+  "stage": "pilot",
+  "count": [],
+  "seed": 2026,
+  "min_face": 100,
+  "max_shift": 0.1,
+  "min_shrink": 0.9,
+  "keep_gray": false,
+  "dup_thresh": 5,
+  "jpeg_quality": 90,
+  "stub_landmarks": false,
+  "counts": {
+    "ffhq": 100,
+    "stylegan": 200,
+    "dff": 100
+  },
+  "split_sampled": "dev",
+  "framing_reference": {
+    "eye_mid_x": 0.4970703125,
+    "eye_mid_y": 0.46875,
+    "eye_mouth_dist": 0.2717692404985428
+  },
+  "framing_source": "data/processed/framing_reference.json",
+  "n_rows": 600,
+  "runtime_min": 10.3
+}

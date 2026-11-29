@@ -1,0 +1,10 @@
+data,model,model_training_source,status,note
+140k train,SyntheticSight,training data,excluded,never sampled
+140k valid,SyntheticSight,checkpoint / threshold selection,dev only,"pilot and threshold work only, not formal test"
+140k test,SyntheticSight,held-out test split of its training repo,usable,formal test source; WEI to confirm image-level overlap
+140k (all),CNNDetection,trained on ProGAN + LSUN (20 classes),no known overlap,
+140k (all),UnivFD,linear head trained on ProGAN + LSUN; CLIP backbone pretrained on web-scale images,unverifiable (CLIP),CLIP pretraining data not public
+DFF (all),CNNDetection,ProGAN + LSUN,no known overlap,
+DFF (all),SyntheticSight,140k (FFHQ + StyleGAN),no known overlap,
+DFF (all),UnivFD,ProGAN + LSUN; CLIP web-scale pretraining,unverifiable (CLIP),IMDB-WIKI photos are public web images of celebrities
+DFF fakes,(generator) SD 1.5,trained on LAION web images,note,not detector overlap; generator may have seen similar celebrity photos
