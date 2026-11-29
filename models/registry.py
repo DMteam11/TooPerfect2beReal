@@ -17,6 +17,13 @@ def _create_demo(*, weights_path: Path | None, device: str) -> FaceDetector:
     return DemoBrightnessDetector()
 
 
+def _create_syntheticsight(*, weights_path: Path | None, device: str) -> FaceDetector:
+    if weights_path is None:
+        raise ValueError("syntheticsight 需要指定 weights")
+    from models.syntheticsight import create_syntheticsight
+
+    return create_syntheticsight(weights_path=weights_path, device=device)
+  
 def _create_univfd(*, weights_path: Path | None, device: str) -> FaceDetector:
     if weights_path is None:
         raise ValueError("univfd 需要指定 weights")
@@ -36,10 +43,9 @@ def _create_cnndetection(*, weights_path: Path | None, device: str) -> FaceDetec
 
 MODEL_REGISTRY: dict[str, ModelFactory] = {
     "demo": _create_demo,
+    "syntheticsight": _create_syntheticsight,
     "univfd": _create_univfd,
-    # 接入後依約定新增 cnndetection、syntheticsight。
     "cnndetection": _create_cnndetection,
-    # 接入後依約定新增 univfd、syntheticsight。
     # 可在各自的 factory 內再匯入模型套件，讓 demo 維持不需要 PyTorch。
 }
 
