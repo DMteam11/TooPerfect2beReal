@@ -1,9 +1,13 @@
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+/.venv-cnndetection/
+.venv-intel-backup/
+.venv-intel-backup/*
 *.py[cod]
 /data/demo/
 /data/demo_manifest.csv
+/data/cnndetection_smoke/
 /weights/
 /configs/*.local.json
 /results/*
