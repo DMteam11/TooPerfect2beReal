@@ -1,0 +1,1864 @@
+subset,path_orig,reason
+inpainting,data/raw/dff/inpainting/inpainting/64/14448464_1990-09-17_2012.jpg,no face detected
+dff,64/14448464_1990-09-17_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/07/1330207_1922-10-20_2007.jpg,greyscale
+dff,07/1330207_1922-10-20_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/70/5406070_1980-08-03_2012.jpg,greyscale
+dff,70/5406070_1980-08-03_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/94/21878894_1989-05-02_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/03/31329803_1990-02-16_2011.jpg,greyscale
+inpainting,data/raw/dff/inpainting/inpainting/36/4373236_1984-10-06_2009.jpg,face too small (< 100px)
+dff,36/4373236_1984-10-06_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/58/1605058_1953-01-09_2012.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/56/46356_1935-04-14_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/59/37310459_1991-04-18_2014.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/79/735479_1982-07-12_2012.jpg,face too small (< 100px)
+dff,79/735479_1982-07-12_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/82/14606582_1988-09-12_2013.jpg,face too close to the photo edge
+dff,82/14606582_1988-09-12_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/66/10105366_1988-05-21_2013.jpg,face too close to the photo edge
+dff,66/10105366_1988-05-21_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/77/4548277_1895-12-19_1964.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/45/12214545_1928-07-06_1948.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/19/41141719_1983-02-23_2013.jpg,face too small (< 100px)
+dff,19/41141719_1983-02-23_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/43/26077843_1939-10-27_1966.jpg,greyscale
+inpainting,data/raw/dff/inpainting/inpainting/98/23428298_1982-12-22_2009.jpg,face too small (< 100px)
+dff,98/23428298_1982-12-22_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/00/7354900_1946-11-01_2010.jpg,greyscale
+dff,00/7354900_1946-11-01_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/76/25661076_1988-07-22_2014.jpg,face too close to the photo edge
+dff,76/25661076_1988-07-22_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/83/1510283_1945-10-12_2008.jpg,face too close to the photo edge
+dff,83/1510283_1945-10-12_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/89/42170889_1927-05-04_2011.jpg,greyscale
+dff,89/42170889_1927-05-04_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/04/35140004_1984-04-18_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/58/3416558_1954-09-16_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/89/13755289_1937-09-29_1983.jpg,face too close to the photo edge
+dff,89/13755289_1937-09-29_1983,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/02/36056702_1924-05-01_1984.jpg,no face detected
+text2img,data/raw/dff/text2img/text2img/21/53421_1906-07-08_2002.jpg,face too close to the photo edge
+dff,21/53421_1906-07-08_2002,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/04/42708304_1952-11-19_2004.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/04/678304_1961-05-09_2015.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/26/23730726_1978-10-07_2006.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/26/16485426_1954-01-31_2007.jpg,face too close to the photo edge
+dff,26/16485426_1954-01-31_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/71/761271_1935-09-30_1955.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/45/21942645_1985-05-31_2014.jpg,face too close to the photo edge
+dff,45/21942645_1985-05-31_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/52/25669152_1987-02-27_2012.jpg,face too close to the photo edge
+dff,52/25669152_1987-02-27_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/46/12877846_1955-10-16_2012.jpg,face too small (< 100px)
+dff,46/12877846_1955-10-16_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/74/32121874_1991-06-24_2009.jpg,face too close to the photo edge
+dff,74/32121874_1991-06-24_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/80/31716980_1992-04-30_2014.jpg,face too close to the photo edge
+dff,80/31716980_1992-04-30_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/55/3616855_1947-06-03_1973.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/56/39698056_1906-03-16_1946.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/80/32439080_1990-06-29_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/71/39568371_1949-08-26_1960.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/04/36719404_1963-10-16_2004.jpg,face too close to the photo edge
+dff,04/36719404_1963-10-16_2004,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/04/25967604_1980-01-05_2014.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/78/33278_1912-07-14_1943.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/60/16951760_1979-10-11_2014.jpg,greyscale
+dff,60/16951760_1979-10-11_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/27/7949827_1909-11-16_1967.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/95/1981395_1903-02-02_1962.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/85/41689885_1994-02-25_2015.jpg,face too close to the photo edge
+dff,85/41689885_1994-02-25_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/39/643639_1921-11-14_1957.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/01/313701_1953-02-28_2008.jpg,greyscale
+dff,01/313701_1953-02-28_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/03/18388503_1942-09-14_2007.jpg,face too close to the photo edge
+dff,03/18388503_1942-09-14_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/57/39459157_1967-02-22_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/27/2085827_1966-06-21_2006.jpg,face too close to the photo edge
+dff,27/2085827_1966-06-21_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/95/334895_1951-06-05_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/78/1642878_1927-11-16_1953.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/11/17069611_1988-09-01_2010.jpg,face too small (< 100px)
+dff,11/17069611_1988-09-01_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/98/291498_1966-04-15_2009.jpg,face too close to the photo edge
+dff,98/291498_1966-04-15_2009,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/52/1670452_1982-11-21_2013.jpg,face too small (< 100px)
+dff,52/1670452_1982-11-21_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/36/779236_1901-11-02_1955.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/75/2943775_1986-06-21_2012.jpg,face too close to the photo edge
+dff,75/2943775_1986-06-21_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/19/172119_1928-09-15_1966.jpg,greyscale
+inpainting,data/raw/dff/inpainting/inpainting/83/14521583_1926-06-14_1948.jpg,no face detected
+dff,83/14521583_1926-06-14_1948,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/02/21547502_1931-12-11_1950.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/48/4670548_1963-05-27_1987.jpg,face too close to the photo edge
+dff,48/4670548_1963-05-27_1987,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/56/11996656_1982-06-29_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/45/2070945_1927-05-22_2008.jpg,face too close to the photo edge
+dff,45/2070945_1927-05-22_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/23/4381123_1922-06-16_1943.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/88/6803288_1891-01-25_1948.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/43/21801643_1990-01-09_2009.jpg,greyscale
+dff,43/21801643_1990-01-09_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/15/8775715_1972-11-26_2012.jpg,greyscale
+dff,15/8775715_1972-11-26_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/65/25150165_1981-02-05_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/05/8767805_1930-06-19_2013.jpg,greyscale
+dff,05/8767805_1930-06-19_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/38/7632438_1941-05-25_2012.jpg,face too close to the photo edge
+dff,38/7632438_1941-05-25_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/60/13430660_1986-11-28_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/03/36350203_1973-03-06_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/94/11964494_1896-03-12_1947.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/24/975924_1967-04-22_2014.jpg,face too close to the photo edge
+dff,24/975924_1967-04-22_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/95/2452495_1981-04-03_2011.jpg,face too small (< 100px)
+dff,95/2452495_1981-04-03_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/76/25001976_1984-12-08_2015.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/65/3225565_1932-11-16_1952.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/23/55523_1967-01-08_2007.jpg,face too close to the photo edge
+dff,23/55523_1967-01-08_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/17/9996817_1938-12-28_1962.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/91/22915891_1979-08-20_2004.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/82/45782_1900-04-05_1948.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/26/17839826_1985-03-11_2013.jpg,greyscale
+dff,26/17839826_1985-03-11_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/66/5649966_1884-02-08_1971.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/10/5693710_1960-02-03_2011.jpg,face too close to the photo edge
+dff,10/5693710_1960-02-03_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/33/36704233_1993-01-17_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/27/12961027_1984-02-11_2008.jpg,face too close to the photo edge
+dff,27/12961027_1984-02-11_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/47/7976847_1985-07-30_2011.jpg,face too close to the photo edge
+dff,47/7976847_1985-07-30_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/65/2261965_1962-11-14_2013.jpg,face too close to the photo edge
+dff,65/2261965_1962-11-14_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/38/9009138_1946-12-20_1978.jpg,face too close to the photo edge
+dff,38/9009138_1946-12-20_1978,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/17/14072017_1979-01-04_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/41/2181741_1932-01-17_1975.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/03/6615703_1946-02-01_1977.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/06/1655706_1930-08-06_1966.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/49/201949_1945-02-09_1980.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/33/564333_1929-04-02_2004.jpg,face too close to the photo edge
+dff,33/564333_1929-04-02_2004,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/58/17315358_1985-06-23_2008.jpg,greyscale
+dff,58/17315358_1985-06-23_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/03/35110103_1959-01-12_2008.jpg,face too close to the photo edge
+dff,03/35110103_1959-01-12_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/78/28366978_1912-06-06_1943.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/62/25276462_1992-12-09_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/21/8194621_1986-02-16_2009.jpg,face too close to the photo edge
+dff,21/8194621_1986-02-16_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/02/11393202_1985-06-24_2014.jpg,face too small (< 100px)
+dff,02/11393202_1985-06-24_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/74/1694074_1937-11-21_1968.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/08/21797208_1982-02-10_2008.jpg,face too close to the photo edge
+dff,08/21797208_1982-02-10_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/20/41427720_1997-06-17_2014.jpg,face too close to the photo edge
+dff,20/41427720_1997-06-17_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/38/19294138_1990-09-15_2012.jpg,face too close to the photo edge
+dff,38/19294138_1990-09-15_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/31/722331_1969-12-09_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/79/296879_1936-08-03_2010.jpg,face too close to the photo edge
+dff,79/296879_1936-08-03_2010,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/01/2296601_1974-12-08_2007.jpg,face too small (< 100px)
+dff,01/2296601_1974-12-08_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/97/33142397_1971-02-16_2009.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/10/30462710_1990-09-12_2013.jpg,no face detected
+dff,10/30462710_1990-09-12_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/63/16649763_1936-01-23_1992.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/07/2238307_1884-04-29_1961.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/29/31361429_1989-02-12_2009.jpg,face too close to the photo edge
+dff,29/31361429_1989-02-12_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/09/12401809_1946-09-16_1974.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/94/25076294_1960-02-26_2004.jpg,no face detected
+dff,94/25076294_1960-02-26_2004,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/55/35894655_1979-05-13_2013.jpg,face too close to the photo edge
+dff,55/35894655_1979-05-13_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/10/2012310_1974-07-15_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/41/9495541_1990-03-30_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/63/8370763_1962-10-08_1988.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/41/16775141_1989-02-08_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/67/35737967_1940-06-22_1967.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/61/29289961_1987-10-14_2012.jpg,face too close to the photo edge
+dff,61/29289961_1987-10-14_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/34/740534_1982-06-11_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/56/238156_1962-08-05_2008.jpg,face too close to the photo edge
+dff,56/238156_1962-08-05_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/78/1839578_1955-12-16_2010.jpg,face too close to the photo edge
+dff,78/1839578_1955-12-16_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/41/31515341_1989-10-18_2014.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/20/570120_1979-03-11_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/17/5164117_1981-01-21_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/73/22025473_1989-07-18_2014.jpg,face too close to the photo edge
+dff,73/22025473_1989-07-18_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/59/36994859_1978-11-09_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/42/5059042_1986-03-17_2007.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/28/19904728_1985-11-22_2015.jpg,face too close to the photo edge
+dff,28/19904728_1985-11-22_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/05/27759805_1990-09-05_2013.jpg,face too close to the photo edge
+dff,05/27759805_1990-09-05_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/32/14690232_1986-11-24_2007.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/89/30226389_1984-06-23_2010.jpg,face too close to the photo edge
+dff,89/30226389_1984-06-23_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/50/6638450_1975-04-18_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/52/9362652_1980-01-20_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/60/2258060_1982-11-17_2005.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/04/36702804_1994-01-10_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/05/5418005_1951-05-29_2010.jpg,face too small (< 100px)
+dff,05/5418005_1951-05-29_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/74/2005574_1956-11-21_2009.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/09/23051109_1925-05-25_1953.jpg,face too close to the photo edge
+dff,09/23051109_1925-05-25_1953,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/42/640442_1978-04-04_2008.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/14/36573714_1984-12-01_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/91/12223891_1980-05-05_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/61/2134961_1966-05-13_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/34/36703134_1989-03-05_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/30/6622630_1968-10-22_2011.jpg,greyscale
+dff,30/6622630_1968-10-22_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/93/41527093_1932-01-19_2008.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/58/25832558_1890-01-02_1945.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/03/5283603_1952-06-18_1976.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/86/35649286_1988-05-21_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/66/33976366_1981-10-12_2014.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/48/2802748_1910-07-30_2002.jpg,greyscale
+dff,48/2802748_1910-07-30_2002,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/32/25055332_1989-01-21_2010.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/98/1346398_1951-04-15_2011.jpg,greyscale
+dff,98/1346398_1951-04-15_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/83/36736083_1987-04-24_2013.jpg,greyscale
+dff,83/36736083_1987-04-24_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/51/21881151_1986-07-18_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/52/27400752_1882-10-05_1945.jpg,greyscale
+inpainting,data/raw/dff/inpainting/inpainting/19/4192719_1975-01-21_2002.jpg,face too small (< 100px)
+dff,19/4192719_1975-01-21_2002,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/66/15766_1933-05-03_1973.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/74/31120674_1971-03-16_2015.jpg,greyscale
+dff,74/31120674_1971-03-16_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/04/10867904_1946-04-22_2008.jpg,greyscale
+dff,04/10867904_1946-04-22_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/55/4241455_1948-02-23_1983.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/59/10738059_1977-09-14_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/63/13994263_1979-09-17_2012.jpg,face too close to the photo edge
+dff,63/13994263_1979-09-17_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/68/43192268_1985-09-04_2011.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/33/21871933_1989-10-09_2015.jpg,greyscale
+dff,33/21871933_1989-10-09_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/20/4389020_1945-04-11_2012.jpg,face too close to the photo edge
+dff,20/4389020_1945-04-11_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/83/2929283_1979-12-17_2006.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/83/12453983_1955-10-08_2007.jpg,face too close to the photo edge
+dff,83/12453983_1955-10-08_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/00/32357000_1877-06-13_1950.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/51/27727751_1991-08-17_2011.jpg,face too close to the photo edge
+dff,51/27727751_1991-08-17_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/49/1785449_1964-02-09_1995.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/95/43340695_1986-01-27_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/05/1198405_1957-01-05_2008.jpg,face too close to the photo edge
+dff,05/1198405_1957-01-05_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/83/102283_1943-07-18_2007.jpg,face too close to the photo edge
+dff,83/102283_1943-07-18_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/66/36595766_1988-08-14_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/09/11578209_1981-03-17_2009.jpg,face too close to the photo edge
+dff,09/11578209_1981-03-17_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/91/33224791_1987-04-27_2010.jpg,greyscale
+dff,91/33224791_1987-04-27_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/05/3426205_1975-05-03_2012.jpg,face too close to the photo edge
+dff,05/3426205_1975-05-03_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/40/12551840_1983-05-28_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/69/716369_1964-04-17_2011.jpg,face too small (< 100px)
+dff,69/716369_1964-04-17_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/36/1093736_1942-04-03_1974.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/32/1576732_1944-02-10_2007.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/77/22621277_1990-10-01_2014.jpg,face too close to the photo edge
+dff,77/22621277_1990-10-01_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/88/23411988_1991-08-18_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/48/3818348_1960-08-22_2010.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/73/38263373_1955-08-19_2014.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/59/8913959_1989-07-07_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/29/36481529_1948-11-15_2013.jpg,face too close to the photo edge
+dff,29/36481529_1948-11-15_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/70/44348070_1969-11-29_2014.jpg,face too close to the photo edge
+dff,70/44348070_1969-11-29_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/42/556242_1899-08-26_1945.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/07/5462307_1915-01-26_1970.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/11/1066611_1963-11-13_2007.jpg,face too close to the photo edge
+dff,11/1066611_1963-11-13_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/64/12296264_1907-05-03_1949.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/74/10736774_1988-06-07_2014.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/87/46381987_1926-03-20_1949.jpg,face too close to the photo edge
+dff,87/46381987_1926-03-20_1949,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/35/40144935_1993-01-19_2012.jpg,face too small (< 100px)
+dff,35/40144935_1993-01-19_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/83/27508483_1993-07-08_2010.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/38/3818138_1972-08-04_2009.jpg,face too small (< 100px)
+dff,38/3818138_1972-08-04_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/04/2982804_1931-03-15_1953.jpg,face too close to the photo edge
+dff,04/2982804_1931-03-15_1953,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/69/39281469_1981-10-26_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/27/39025827_1990-01-30_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/13/10315613_1984-08-14_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/84/18590984_1988-09-21_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/97/21090197_1940-04-08_1968.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/77/2659577_1915-06-08_2009.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/48/3315348_1983-02-26_2008.jpg,greyscale
+dff,48/3315348_1983-02-26_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/13/30726013_1986-08-25_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/40/195440_1957-06-29_2011.jpg,face too close to the photo edge
+dff,40/195440_1957-06-29_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/67/9052867_1884-03-06_1942.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/24/11905624_1959-08-09_2007.jpg,greyscale
+dff,24/11905624_1959-08-09_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/81/1433281_1983-11-24_2008.jpg,greyscale
+dff,81/1433281_1983-11-24_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/44/12694344_1897-11-16_1944.jpg,face too small (< 100px)
+dff,44/12694344_1897-11-16_1944,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/43/17622243_1961-10-13_2009.jpg,face too close to the photo edge
+dff,43/17622243_1961-10-13_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/02/21415402_1959-09-09_2007.jpg,greyscale
+dff,02/21415402_1959-09-09_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/30/13180530_1946-12-17_2006.jpg,face too close to the photo edge
+dff,30/13180530_1946-12-17_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/13/3736313_1982-03-13_2010.jpg,face too small (< 100px)
+dff,13/3736313_1982-03-13_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/28/1685128_1970-09-09_2000.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/54/44178354_1997-01-13_2015.jpg,face too close to the photo edge
+dff,54/44178354_1997-01-13_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/52/19324152_1984-02-06_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/03/3185403_1985-02-01_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/45/332245_1883-02-23_1946.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/64/41080964_1992-08-27_2013.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/95/42596895_1991-01-30_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/23/1122723_1946-12-10_1970.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/94/187794_1943-12-16_1994.jpg,face too close to the photo edge
+dff,94/187794_1943-12-16_1994,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/84/19025784_1931-09-01_1962.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/47/44972347_1926-04-07_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/77/42158577_1981-09-16_2014.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/02/1591602_1978-10-12_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/40/20846340_1989-06-06_2008.jpg,no face detected
+dff,40/20846340_1989-06-06_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/29/1530929_1963-12-27_2008.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/15/17922115_1982-02-26_2012.jpg,face too close to the photo edge
+dff,15/17922115_1982-02-26_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/49/26958749_1957-03-16_2009.jpg,face too close to the photo edge
+dff,49/26958749_1957-03-16_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/62/3958162_1958-01-09_2007.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/11/26385011_1919-04-01_1941.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/42/12072442_1947-01-29_2008.jpg,face too close to the photo edge
+dff,42/12072442_1947-01-29_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/05/6776105_1987-12-09_2015.jpg,face too close to the photo edge
+dff,05/6776105_1987-12-09_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/84/5059884_1986-12-12_2008.jpg,greyscale
+dff,84/5059884_1986-12-12_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/74/554074_1980-03-01_2010.jpg,greyscale
+dff,74/554074_1980-03-01_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/02/3323202_1976-05-06_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/81/5513781_1931-12-05_1952.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/76/14341576_1985-06-16_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/15/44397415_1958-03-07_2008.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/68/2650568_1962-05-14_1990.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/61/27179061_1979-12-30_2012.jpg,greyscale
+dff,61/27179061_1979-12-30_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/03/12523103_1975-06-02_2007.jpg,face too close to the photo edge
+dff,03/12523103_1975-06-02_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/84/17682384_1987-02-21_2007.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/21/10678321_1990-11-11_2015.jpg,face too small (< 100px)
+dff,21/10678321_1990-11-11_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/04/32017004_1987-10-07_2011.jpg,greyscale
+dff,04/32017004_1987-10-07_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/79/1745579_1979-07-18_2015.jpg,face too close to the photo edge
+dff,79/1745579_1979-07-18_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/02/44458702_1998-01-22_2015.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/78/4361578_1974-10-06_2007.jpg,face too close to the photo edge
+dff,78/4361578_1974-10-06_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/07/15910907_1967-09-30_2010.jpg,face too close to the photo edge
+dff,07/15910907_1967-09-30_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/20/21365320_1986-12-20_2011.jpg,greyscale
+dff,20/21365320_1986-12-20_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/69/825869_1962-07-03_2012.jpg,face too close to the photo edge
+dff,69/825869_1962-07-03_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/11/38482111_1947-02-11_2013.jpg,greyscale
+dff,11/38482111_1947-02-11_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/05/29771805_1986-04-14_2009.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/30/5565630_1955-06-28_2009.jpg,face too close to the photo edge
+dff,30/5565630_1955-06-28_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/89/6423289_1982-03-08_2011.jpg,face too close to the photo edge
+inpainting,data/raw/dff/inpainting/inpainting/39/2012439_1979-03-14_2008.jpg,greyscale
+dff,39/2012439_1979-03-14_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/05/1336505_1969-02-23_2009.jpg,face too close to the photo edge
+dff,05/1336505_1969-02-23_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/42/22431442_1982-10-29_2011.jpg,greyscale
+dff,42/22431442_1982-10-29_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/97/4768997_1934-12-25_1962.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/53/43994553_1997-09-18_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/96/6882396_1966-08-10_1997.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/83/31591083_1953-10-17_2014.jpg,face too close to the photo edge
+dff,83/31591083_1953-10-17_2014,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/69/28836569_1993-03-01_2012.jpg,face too small (< 100px)
+dff,69/28836569_1993-03-01_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/63/22186563_1986-11-03_2009.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/27/53327_1959-12-31_2005.jpg,greyscale
+dff,27/53327_1959-12-31_2005,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/94/2145994_1985-07-20_2012.jpg,face too small (< 100px)
+dff,94/2145994_1985-07-20_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/74/921974_1962-05-28_1969.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/71/7052971_1978-08-15_2010.jpg,face too close to the photo edge
+dff,71/7052971_1978-08-15_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/56/39927556_1988-02-24_2014.jpg,greyscale
+dff,56/39927556_1988-02-24_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/03/40767903_1957-06-13_2014.jpg,face too close to the photo edge
+dff,03/40767903_1957-06-13_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/44/19619844_1964-07-09_1983.jpg,face too close to the photo edge
+dff,44/19619844_1964-07-09_1983,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/42/992342_1917-10-06_1964.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/87/36702187_1984-03-06_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/87/391987_1961-07-17_2006.jpg,greyscale
+dff,87/391987_1961-07-17_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/39/874739_1928-10-08_2012.jpg,greyscale
+dff,39/874739_1928-10-08_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/10/6926310_1986-11-17_2011.jpg,face too close to the photo edge
+dff,10/6926310_1986-11-17_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/16/30891816_1928-02-02_1956.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/23/6076823_1982-03-16_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/57/37471457_1937-08-17_1960.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/87/5866887_1951-07-19_1971.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/57/11543657_1947-11-15_1977.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/46/22748746_1980-12-24_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/29/29824729_1979-12-16_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/40/40251840_1995-10-27_2014.jpg,face too close to the photo edge
+dff,40/40251840_1995-10-27_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/90/10504790_1986-07-14_2014.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/26/7385926_1986-06-09_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/21/18632921_1987-01-29_2009.jpg,face too close to the photo edge
+dff,21/18632921_1987-01-29_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/93/418893_1942-11-17_2009.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/84/3242484_1911-04-03_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/30/21791330_1949-08-26_2001.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/19/24307219_1985-04-17_2011.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/03/22569303_1985-10-20_2008.jpg,face too close to the photo edge
+dff,03/22569303_1985-10-20_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/69/35984069_1961-02-06_2011.jpg,face too close to the photo edge
+dff,69/35984069_1961-02-06_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/15/30108615_1902-12-21_1961.jpg,greyscale
+dff,15/30108615_1902-12-21_1961,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/32/104932_1976-02-15_2012.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/12/549612_1966-05-28_2012.jpg,greyscale
+dff,12/549612_1966-05-28_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/25/2476325_1936-01-06_1965.jpg,face too close to the photo edge
+inpainting,data/raw/dff/inpainting/inpainting/33/43438833_1996-05-04_2014.jpg,face too small (< 100px)
+dff,33/43438833_1996-05-04_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/37/28212737_1985-10-07_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/63/29133063_1990-01-17_2010.jpg,face too close to the photo edge
+dff,63/29133063_1990-01-17_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/01/28289901_1991-12-01_2013.jpg,face too close to the photo edge
+dff,01/28289901_1991-12-01_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/33/18433_1924-02-19_1971.jpg,greyscale
+dff,33/18433_1924-02-19_1971,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/17/7976617_1988-09-26_2007.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/70/15347570_1985-06-29_2010.jpg,face too small (< 100px)
+dff,70/15347570_1985-06-29_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/23/13977823_1971-03-15_2010.jpg,greyscale
+dff,23/13977823_1971-03-15_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/86/4874286_1922-08-10_1947.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/62/33444062_1894-08-31_1944.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/22/33200322_1995-06-18_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/56/25818356_1982-11-08_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/16/849816_1926-06-08_1959.jpg,face too close to the photo edge
+dff,16/849816_1926-06-08_1959,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/54/1249454_1946-11-26_2006.jpg,face too close to the photo edge
+dff,54/1249454_1946-11-26_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/80/188080_1937-12-30_2000.jpg,face too close to the photo edge
+dff,80/188080_1937-12-30_2000,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/87/37181387_1988-02-26_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/67/1201767_1909-04-06_1986.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/51/3479251_1972-07-05_2008.jpg,greyscale
+dff,51/3479251_1972-07-05_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/20/21050020_1986-08-28_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/93/20882593_1990-05-01_2015.jpg,face too close to the photo edge
+dff,93/20882593_1990-05-01_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/60/26043360_1981-05-04_2014.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/50/43352750_1976-07-15_2013.jpg,face too close to the photo edge
+dff,50/43352750_1976-07-15_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/56/26056_1932-01-18_1977.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/92/7872992_1988-02-03_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/93/22064193_1986-12-15_2008.jpg,face too close to the photo edge
+dff,93/22064193_1986-12-15_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/75/7370475_1931-09-23_1992.jpg,face too close to the photo edge
+dff,75/7370475_1931-09-23_1992,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/58/16614958_1990-06-05_2012.jpg,face too close to the photo edge
+dff,58/16614958_1990-06-05_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/83/655583_1964-04-12_2012.jpg,face too close to the photo edge
+dff,83/655583_1964-04-12_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/81/39346481_1987-11-23_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/45/42958645_1991-09-29_2013.jpg,face too close to the photo edge
+dff,45/42958645_1991-09-29_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/37/1369337_1882-05-23_1941.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/18/21171918_1972-09-02_2008.jpg,face too close to the photo edge
+dff,18/21171918_1972-09-02_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/14/3772814_1978-02-28_2008.jpg,greyscale
+dff,14/3772814_1978-02-28_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/25/7710525_1939-09-05_1963.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/97/7802697_1948-11-29_2009.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/97/13879997_1924-05-27_1952.jpg,face too close to the photo edge
+dff,97/13879997_1924-05-27_1952,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/28/3349128_1973-12-19_1998.jpg,face too close to the photo edge
+dff,28/3349128_1973-12-19_1998,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/76/38687576_1939-08-29_1961.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/58/16951358_1914-09-17_1948.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/80/1553380_1984-03-30_2011.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/01/3987001_1973-12-22_2012.jpg,face too close to the photo edge
+dff,01/3987001_1973-12-22_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/32/31631132_1963-02-16_2013.jpg,greyscale
+dff,32/31631132_1963-02-16_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/67/241167_1941-08-14_2012.jpg,face too close to the photo edge
+dff,67/241167_1941-08-14_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/65/31215365_1917-08-25_1968.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/75/18634175_1990-08-20_2012.jpg,face too close to the photo edge
+dff,75/18634175_1990-08-20_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/19/26322119_1970-06-26_2006.jpg,face too close to the photo edge
+dff,19/26322119_1970-06-26_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/99/15988999_1981-11-22_2015.jpg,face too small (< 100px)
+dff,99/15988999_1981-11-22_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/19/1225919_1918-01-08_1940.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/76/32320276_1981-06-22_2013.jpg,face too close to the photo edge
+dff,76/32320276_1981-06-22_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/23/31455023_1955-03-28_2013.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/31/40409531_1993-07-18_2015.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/98/6124398_1986-10-02_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/87/804587_1937-03-03_1949.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/89/1637189_1880-02-07_1945.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/89/21294989_1970-05-16_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/24/33626724_1922-02-05_1949.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/72/11009372_1974-12-25_2009.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/83/9078983_1982-01-24_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/05/37463705_1962-06-10_1980.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/24/10401624_1915-08-23_1943.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/00/28886000_1928-01-17_2009.jpg,face too close to the photo edge
+dff,00/28886000_1928-01-17_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/55/544455_1936-12-06_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/13/22573513_1963-10-14_2006.jpg,face too close to the photo edge
+dff,13/22573513_1963-10-14_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/99/1301899_1982-11-12_2011.jpg,face too close to the photo edge
+dff,99/1301899_1982-11-12_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/73/3806273_1978-12-21_2004.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/80/5604580_1978-10-21_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/87/616387_1975-12-23_2012.jpg,face too close to the photo edge
+dff,87/616387_1975-12-23_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/98/1556298_1958-09-22_2014.jpg,face too close to the photo edge
+dff,98/1556298_1958-09-22_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/75/4920175_1969-10-10_2008.jpg,greyscale
+dff,75/4920175_1969-10-10_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/72/46596672_1903-02-19_1942.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/42/42491942_2000-05-30_2014.jpg,face too close to the photo edge
+dff,42/42491942_2000-05-30_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/23/41300423_1994-09-30_2015.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/38/9067938_1986-05-02_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/73/10295473_1985-01-04_2013.jpg,face too close to the photo edge
+dff,73/10295473_1985-01-04_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/29/27302829_1997-11-04_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/74/17094374_1914-01-28_1947.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/29/3275429_1949-12-31_2009.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/95/447395_1973-07-04_2008.jpg,greyscale
+dff,95/447395_1973-07-04_2008,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/20/12726020_1988-03-24_2011.jpg,face too small (< 100px)
+dff,20/12726020_1988-03-24_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/39/5042439_1961-06-16_1983.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/49/8733549_1956-02-06_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/54/2825354_1969-02-14_2005.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/68/12979568_1990-05-24_2015.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/66/9508566_1986-12-30_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/34/1896834_1959-06-27_2008.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/07/27586107_1983-02-27_2013.jpg,face too small (< 100px)
+dff,07/27586107_1983-02-27_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/97/1134197_1978-04-23_2011.jpg,face too close to the photo edge
+dff,97/1134197_1978-04-23_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/98/29629498_1991-10-21_2013.jpg,face too close to the photo edge
+dff,98/29629498_1991-10-21_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/92/34430392_1883-04-20_1948.jpg,greyscale
+inpainting,data/raw/dff/inpainting/inpainting/88/940388_1970-06-23_2007.jpg,face too small (< 100px)
+dff,88/940388_1970-06-23_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/14/36566914_1988-08-11_2014.jpg,face too close to the photo edge
+dff,14/36566914_1988-08-11_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/17/2971717_1936-04-07_1965.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/48/4107348_1953-08-09_1977.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/66/2643566_1943-05-20_2014.jpg,face too close to the photo edge
+dff,66/2643566_1943-05-20_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/42/7755442_1984-12-18_2006.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/25/36289025_1995-12-15_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/86/32478686_1939-10-08_1962.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/26/6511626_1984-11-25_2011.jpg,face too close to the photo edge
+dff,26/6511626_1984-11-25_2011,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/11/36597511_1981-04-18_2012.jpg,face too small (< 100px)
+dff,11/36597511_1981-04-18_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/53/43044253_1982-04-20_2014.jpg,face too close to the photo edge
+dff,53/43044253_1982-04-20_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/60/190460_1886-06-07_1967.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/97/20435997_1985-08-31_2007.jpg,face too small (< 100px)
+dff,97/20435997_1985-08-31_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/57/46656957_1996-09-08_2015.jpg,face too close to the photo edge
+dff,57/46656957_1996-09-08_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/94/1023794_1970-07-16_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/34/651234_1974-11-05_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/17/22740417_1916-02-05_1948.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/12/4505512_1949-05-07_1972.jpg,face too close to the photo edge
+dff,12/4505512_1949-05-07_1972,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/02/2156502_1971-09-12_2013.jpg,face too close to the photo edge
+dff,02/2156502_1971-09-12_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/14/4295614_1924-09-15_1987.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/34/20500734_1950-03-30_2014.jpg,face too close to the photo edge
+dff,34/20500734_1950-03-30_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/98/4202498_1915-05-18_1997.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/08/40782608_1996-08-26_2014.jpg,face too close to the photo edge
+dff,08/40782608_1996-08-26_2014,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/17/2749117_1957-12-27_2006.jpg,face too close to the photo edge
+dff,17/2749117_1957-12-27_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/95/12241595_1914-08-15_1946.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/70/787770_1881-08-08_1940.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/96/45263396_1990-02-19_2015.jpg,face too close to the photo edge
+dff,96/45263396_1990-02-19_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/88/33711888_1925-07-04_2012.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/10/20847210_1987-10-14_2014.jpg,face too close to the photo edge
+dff,10/20847210_1987-10-14_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/58/6828858_1985-02-13_2009.jpg,face too close to the photo edge
+dff,58/6828858_1985-02-13_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/81/30171281_1957-09-19_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/10/4389210_1899-12-13_1952.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/29/26576829_1967-05-11_2012.jpg,face too close to the photo edge
+dff,29/26576829_1967-05-11_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/28/2643528_1976-05-13_2011.jpg,face too close to the photo edge
+dff,28/2643528_1976-05-13_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/48/18816248_1942-12-23_1964.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/38/4896038_1941-04-30_1962.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/14/9716514_1900-04-10_1946.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/65/17461565_1981-06-12_2009.jpg,face too close to the photo edge
+dff,65/17461565_1981-06-12_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/01/9246601_1987-05-16_2013.jpg,face too close to the photo edge
+dff,01/9246601_1987-05-16_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/44/19451544_1988-12-06_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/44/3603144_1911-02-28_1980.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/89/17846889_1988-10-26_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/41/33077741_1962-01-08_2009.jpg,face too close to the photo edge
+dff,41/33077741_1962-01-08_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/59/16381759_1964-11-29_1986.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/63/20364663_1986-07-11_2011.jpg,face too small (< 100px)
+dff,63/20364663_1986-07-11_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/52/3295452_1988-02-25_2014.jpg,face too close to the photo edge
+dff,52/3295452_1988-02-25_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/68/28109968_1927-10-19_1957.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/44/2824044_1956-11-14_1990.jpg,face too close to the photo edge
+dff,44/2824044_1956-11-14_1990,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/85/19645585_1986-10-09_2014.jpg,face too close to the photo edge
+dff,85/19645585_1986-10-09_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/45/35143945_1940-09-12_1964.jpg,face too close to the photo edge
+dff,45/35143945_1940-09-12_1964,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/40/1375140_1975-08-14_2008.jpg,face too close to the photo edge
+dff,40/1375140_1975-08-14_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/89/382789_1951-11-29_2009.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/91/2276891_1954-04-28_2008.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/20/3658720_1977-10-28_2006.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/44/4407544_1985-12-18_2006.jpg,greyscale
+dff,44/4407544_1985-12-18_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/99/22664799_1983-10-17_2010.jpg,face too close to the photo edge
+dff,99/22664799_1983-10-17_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/67/37723767_1992-08-12_2011.jpg,greyscale
+dff,67/37723767_1992-08-12_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/82/3423382_1976-07-10_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/11/5062911_1929-12-02_1987.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/27/36922427_1986-10-24_2008.jpg,greyscale
+dff,27/36922427_1986-10-24_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/65/101865_1900-02-04_1961.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/95/7393495_1971-09-16_2008.jpg,face too close to the photo edge
+dff,95/7393495_1971-09-16_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/33/23315033_1983-02-24_2015.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/02/43700202_1975-07-19_2013.jpg,face too close to the photo edge
+dff,02/43700202_1975-07-19_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/03/41989503_1991-08-05_2012.jpg,face too close to the photo edge
+dff,03/41989503_1991-08-05_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/12/20681612_1925-11-04_1947.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/88/2438388_1930-01-12_1965.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/93/38412893_1931-11-11_1962.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/49/28468049_1978-08-18_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/44/28623344_1957-07-30_2010.jpg,face too small (< 100px)
+dff,44/28623344_1957-07-30_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/42/18591942_1892-03-07_1952.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/93/76593_1938-01-21_1979.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/26/37641326_1997-01-13_2015.jpg,face too close to the photo edge
+dff,26/37641326_1997-01-13_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/01/30308601_1989-04-04_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/64/13224464_1958-11-19_2005.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/19/30390219_1978-04-09_2011.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/16/966016_1934-12-13_1990.jpg,face too close to the photo edge
+dff,16/966016_1934-12-13_1990,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/87/2190887_1959-04-08_1999.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/70/4235770_1962-12-27_2008.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/87/932387_1922-05-07_1960.jpg,face too close to the photo edge
+dff,87/932387_1922-05-07_1960,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/88/418488_1957-10-14_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/96/2604896_1987-10-24_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/38/6197738_1950-12-23_2007.jpg,greyscale
+dff,38/6197738_1950-12-23_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/22/3394322_1969-10-31_2007.jpg,face too close to the photo edge
+dff,22/3394322_1969-10-31_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/35/26258035_1949-01-01_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/60/32393260_1992-06-20_2014.jpg,greyscale
+dff,60/32393260_1992-06-20_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/48/2844848_1952-04-29_2011.jpg,greyscale
+dff,48/2844848_1952-04-29_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/23/660623_1954-12-17_1973.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/74/6817074_1936-10-01_1989.jpg,face too close to the photo edge
+dff,74/6817074_1936-10-01_1989,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/61/10834661_1986-04-07_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/98/11472598_1942-08-07_1968.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/37/24375237_1989-04-06_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/26/11403826_1931-12-01_1965.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/04/32677204_1979-02-20_2013.jpg,face too close to the photo edge
+dff,04/32677204_1979-02-20_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/42/594542_1940-11-25_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/72/31057972_1989-11-20_2013.jpg,face too close to the photo edge
+dff,72/31057972_1989-11-20_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/13/1637713_1976-07-15_2008.jpg,face too close to the photo edge
+dff,13/1637713_1976-07-15_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/98/8231098_1961-01-07_2010.jpg,face too close to the photo edge
+dff,98/8231098_1961-01-07_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/12/1272112_1948-12-31_2009.jpg,face too close to the photo edge
+dff,12/1272112_1948-12-31_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/25/31944025_1985-03-28_2014.jpg,face too close to the photo edge
+dff,25/31944025_1985-03-28_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/65/1053765_1951-04-04_2011.jpg,face too close to the photo edge
+dff,65/1053765_1951-04-04_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/46/33061446_1982-08-26_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/81/40277181_1987-10-17_2008.jpg,face too small (< 100px)
+dff,81/40277181_1987-10-17_2008,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/44/4091644_1979-04-17_2009.jpg,face too small (< 100px)
+dff,44/4091644_1979-04-17_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/10/150210_1946-05-02_2006.jpg,no face detected
+dff,10/150210_1946-05-02_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/94/17706794_1985-04-28_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/81/4774181_1927-02-25_1943.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/48/1590548_1956-07-02_2014.jpg,face too close to the photo edge
+dff,48/1590548_1956-07-02_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/02/6631702_1946-04-22_2007.jpg,face too close to the photo edge
+dff,02/6631702_1946-04-22_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/70/164370_1932-11-10_2007.jpg,face too small (< 100px)
+dff,70/164370_1932-11-10_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/33/19162333_1902-02-21_1958.jpg,greyscale
+dff,33/19162333_1902-02-21_1958,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/89/41887989_1960-12-05_1974.jpg,greyscale
+inpainting,data/raw/dff/inpainting/inpainting/20/39106520_1992-07-26_2013.jpg,face too small (< 100px)
+dff,20/39106520_1992-07-26_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/66/1841466_1923-07-14_1957.jpg,greyscale
+inpainting,data/raw/dff/inpainting/inpainting/26/10222026_1950-11-25_2013.jpg,face too small (< 100px)
+dff,26/10222026_1950-11-25_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/62/23121362_1986-01-24_2014.jpg,greyscale
+dff,62/23121362_1986-01-24_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/76/937876_1982-05-04_2008.jpg,face too close to the photo edge
+dff,76/937876_1982-05-04_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/67/30865167_1972-10-03_2007.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/83/11246383_1923-11-26_2010.jpg,face too close to the photo edge
+dff,83/11246383_1923-11-26_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/62/18151562_1926-05-19_1954.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/04/10772404_1985-12-05_2013.jpg,face too close to the photo edge
+dff,04/10772404_1985-12-05_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/87/24032487_1986-05-16_2009.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/06/3732906_1988-05-02_2014.jpg,face too close to the photo edge
+dff,06/3732906_1988-05-02_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/79/15542879_1985-02-27_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/04/244104_1946-04-08_2010.jpg,greyscale
+dff,04/244104_1946-04-08_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/78/45247978_1993-11-10_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/12/944612_1974-02-26_2014.jpg,face too close to the photo edge
+dff,12/944612_1974-02-26_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/76/44790676_1965-07-16_2010.jpg,face too close to the photo edge
+dff,76/44790676_1965-07-16_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/22/728022_1958-01-10_2009.jpg,face too close to the photo edge
+dff,22/728022_1958-01-10_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/30/34565230_1980-12-21_2010.jpg,greyscale
+dff,30/34565230_1980-12-21_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/65/2437065_1984-05-11_2012.jpg,face too close to the photo edge
+dff,65/2437065_1984-05-11_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/67/30204667_1988-12-15_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/63/584263_1931-06-17_1957.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/07/5964907_1980-09-11_2012.jpg,face too small (< 100px)
+dff,07/5964907_1980-09-11_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/19/24084619_1981-07-01_2012.jpg,greyscale
+dff,19/24084619_1981-07-01_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/68/60368_1930-12-03_1968.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/99/2162199_1925-04-09_1967.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/79/197279_1969-10-09_2014.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/54/4898054_1987-04-03_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/67/58067_1873-11-16_1941.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/04/11932204_1959-09-25_2012.jpg,face too small (< 100px)
+dff,04/11932204_1959-09-25_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/34/42519434_1949-08-09_1980.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/27/1535727_1983-03-10_2012.jpg,face too close to the photo edge
+dff,27/1535727_1983-03-10_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/53/30545653_1981-11-17_2013.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/52/18018252_1983-07-07_2010.jpg,face too close to the photo edge
+dff,52/18018252_1983-07-07_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/38/5845638_1984-05-23_2015.jpg,face too close to the photo edge
+dff,38/5845638_1984-05-23_2015,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/31/38030731_1995-02-18_2013.jpg,face too close to the photo edge
+dff,31/38030731_1995-02-18_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/25/12253225_1917-09-03_1966.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/60/47183060_1983-11-05_2012.jpg,greyscale
+dff,60/47183060_1983-11-05_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/20/285920_1893-11-19_1941.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/35/669035_1961-10-01_2003.jpg,face too close to the photo edge
+dff,35/669035_1961-10-01_2003,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/97/305897_1924-06-18_1945.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/29/1004429_1981-02-13_2007.jpg,greyscale
+dff,29/1004429_1981-02-13_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/10/2625210_1947-06-22_2008.jpg,face too close to the photo edge
+dff,10/2625210_1947-06-22_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/68/4389668_1893-02-10_1945.jpg,face too close to the photo edge
+dff,68/4389668_1893-02-10_1945,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/47/5797147_1982-02-18_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/61/15897861_1989-10-25_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/29/1748529_1941-05-06_1999.jpg,face too close to the photo edge
+dff,29/1748529_1941-05-06_1999,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/06/156506_1949-03-22_2004.jpg,greyscale
+dff,06/156506_1949-03-22_2004,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/23/6109223_1979-12-10_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/33/13229833_1987-12-07_2015.jpg,face too close to the photo edge
+dff,33/13229833_1987-12-07_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/08/40642108_1992-11-05_2013.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/20/12184920_1934-06-09_1967.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/46/4635146_1952-10-13_2007.jpg,face too close to the photo edge
+dff,46/4635146_1952-10-13_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/46/36672746_1985-11-14_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/96/3205696_1977-01-11_2006.jpg,face too close to the photo edge
+dff,96/3205696_1977-01-11_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/09/1570109_1980-12-20_2014.jpg,face too small (< 100px)
+dff,09/1570109_1980-12-20_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/96/3197196_1917-09-09_1975.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/70/320770_1924-08-22_1975.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/68/1970568_1974-04-11_2009.jpg,face too close to the photo edge
+dff,68/1970568_1974-04-11_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/84/31783384_1927-07-20_2009.jpg,manual exclusion: non-photographic (doll/anime-like)
+dff,84/31783384_1927-07-20_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/60/34939260_1954-10-18_2015.jpg,greyscale
+dff,60/34939260_1954-10-18_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/19/3183019_1987-10-06_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/51/20688451_1949-04-05_2009.jpg,face too close to the photo edge
+dff,51/20688451_1949-04-05_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/95/15989595_1987-02-11_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/06/43787906_1991-12-09_2015.jpg,face too close to the photo edge
+dff,06/43787906_1991-12-09_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/06/8802406_1955-10-26_1980.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/68/39529968_1972-04-22_2015.jpg,greyscale
+dff,68/39529968_1972-04-22_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/73/2622273_1957-04-06_2010.jpg,face too close to the photo edge
+dff,73/2622273_1957-04-06_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/32/21607632_1960-02-12_1989.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/57/26913357_1974-02-26_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/29/1267629_1947-10-04_2010.jpg,face too close to the photo edge
+dff,29/1267629_1947-10-04_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/38/4499938_1898-05-16_1951.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/01/23900401_1930-09-28_1966.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/94/9088394_1987-09-21_2014.jpg,face too close to the photo edge
+dff,94/9088394_1987-09-21_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/54/20923354_1983-08-28_2006.jpg,face too close to the photo edge
+dff,54/20923354_1983-08-28_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/48/43848_1950-02-18_1985.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/49/221549_1939-12-08_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/95/9473795_1963-08-07_2009.jpg,face too close to the photo edge
+dff,95/9473795_1963-08-07_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/24/13039424_1940-11-02_2007.jpg,greyscale
+dff,24/13039424_1940-11-02_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/74/40565874_1961-03-28_1998.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/52/27536552_1993-09-27_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/58/3095258_1970-05-25_2006.jpg,face too close to the photo edge
+dff,58/3095258_1970-05-25_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/36/17849136_1986-01-15_2011.jpg,face too close to the photo edge
+dff,36/17849136_1986-01-15_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/37/36336637_1981-03-19_2010.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/00/41577800_1931-03-11_1957.jpg,greyscale
+dff,00/41577800_1931-03-11_1957,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/20/1632820_1899-11-03_1970.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/06/707106_1963-11-10_2008.jpg,face too close to the photo edge
+dff,06/707106_1963-11-10_2008,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/17/24546517_1988-06-09_2009.jpg,face too small (< 100px)
+dff,17/24546517_1988-06-09_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/40/11935140_1983-08-12_2006.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/27/46027_1909-11-24_1945.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/02/620102_1941-05-04_2006.jpg,face too close to the photo edge
+dff,02/620102_1941-05-04_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/43/5698843_1949-06-23_2013.jpg,face too close to the photo edge
+dff,43/5698843_1949-06-23_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/53/6050453_1987-03-06_2011.jpg,greyscale
+dff,53/6050453_1987-03-06_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/14/1927614_1973-12-04_2013.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/35/8907335_1982-07-25_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/38/27208938_1965-11-13_2011.jpg,face too close to the photo edge
+dff,38/27208938_1965-11-13_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/30/6477830_1958-10-06_2007.jpg,greyscale
+dff,30/6477830_1958-10-06_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/95/1020995_1917-05-18_1940.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/35/261035_1981-02-11_2012.jpg,face too close to the photo edge
+dff,35/261035_1981-02-11_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/01/5219101_1969-10-24_2009.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/29/8845529_1922-06-12_1970.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/99/41353599_1945-04-27_1966.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/65/19565_1943-02-05_2014.jpg,greyscale
+dff,65/19565_1943-02-05_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/49/409149_1938-02-25_1960.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/78/4671978_1976-02-21_2009.jpg,face too close to the photo edge
+dff,78/4671978_1976-02-21_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/91/42315591_1995-06-24_2015.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/87/45451987_1988-11-29_2015.jpg,face too small (< 100px)
+dff,87/45451987_1988-11-29_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/07/3829107_1960-08-08_2012.jpg,face too close to the photo edge
+dff,07/3829107_1960-08-08_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/74/6039874_1986-04-22_2007.jpg,face too close to the photo edge
+dff,74/6039874_1986-04-22_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/24/20642624_1943-10-26_2008.jpg,greyscale
+dff,24/20642624_1943-10-26_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/34/1447234_1979-09-14_2010.jpg,greyscale
+dff,34/1447234_1979-09-14_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/40/13436940_1987-10-25_2013.jpg,greyscale
+dff,40/13436940_1987-10-25_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/65/339365_1973-08-24_2007.jpg,face too close to the photo edge
+dff,65/339365_1973-08-24_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/12/24557812_1977-05-08_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/50/3785350_1963-05-02_2013.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/37/36464837_1940-09-13_1970.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/84/43844984_1986-07-16_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/94/10932994_1988-03-08_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/08/9531508_1986-11-02_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/02/25264502_1991-03-20_2013.jpg,greyscale
+dff,02/25264502_1991-03-20_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/59/4314559_1959-09-24_1986.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/60/394660_1908-07-18_1980.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/53/13551353_1980-05-30_2010.jpg,face too close to the photo edge
+dff,53/13551353_1980-05-30_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/93/5226193_1974-03-27_2009.jpg,face too close to the photo edge
+dff,93/5226193_1974-03-27_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/07/25111607_1984-02-06_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/14/3333914_1979-05-14_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/66/31547566_1999-04-09_2014.jpg,face too close to the photo edge
+dff,66/31547566_1999-04-09_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/17/1028217_1970-09-04_2011.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/80/44516380_1974-07-16_2015.jpg,face too close to the photo edge
+dff,80/44516380_1974-07-16_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/94/19614294_1955-01-06_2011.jpg,greyscale
+dff,94/19614294_1955-01-06_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/49/13276549_1934-08-22_1963.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/22/16757822_1910-11-22_1945.jpg,face too close to the photo edge
+dff,22/16757822_1910-11-22_1945,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/55/2538055_1895-11-25_1984.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/34/1347534_1969-04-23_2009.jpg,face too close to the photo edge
+dff,34/1347534_1969-04-23_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/05/34065205_1993-01-19_2012.jpg,face too close to the photo edge
+inpainting,data/raw/dff/inpainting/inpainting/79/1223579_1952-08-24_2011.jpg,face too small (< 100px)
+dff,79/1223579_1952-08-24_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/65/2415765_1977-03-23_2004.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/83/6824683_1945-12-30_1972.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/57/38972957_1970-03-30_2010.jpg,greyscale
+dff,57/38972957_1970-03-30_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/68/46285768_1938-08-25_1958.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/91/1429591_1976-11-03_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/51/41610651_1950-05-12_1974.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/92/36606192_1980-01-31_2013.jpg,greyscale
+dff,92/36606192_1980-01-31_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/23/44409123_1985-03-08_2014.jpg,face too close to the photo edge
+dff,23/44409123_1985-03-08_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/48/15694248_1921-12-23_1950.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/48/35250748_1988-09-15_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/82/18063982_1975-08-19_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/50/495150_1959-04-10_2013.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/04/2484604_1954-02-17_2006.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/97/33719197_1965-07-25_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/20/2112220_1977-10-12_2009.jpg,no face detected
+dff,20/2112220_1977-10-12_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/21/3111921_1970-03-21_2010.jpg,face too close to the photo edge
+dff,21/3111921_1970-03-21_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/71/3312671_1985-08-02_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/10/38252910_1961-06-23_1980.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/62/26367262_1962-02-20_2013.jpg,face too close to the photo edge
+dff,62/26367262_1962-02-20_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/44/5038544_1976-09-06_2010.jpg,no face detected
+dff,44/5038544_1976-09-06_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/44/9709344_1983-10-31_2014.jpg,face too close to the photo edge
+dff,44/9709344_1983-10-31_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/64/2373164_1900-11-03_1954.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/27/34942727_1997-06-11_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/96/2342196_1918-10-26_1948.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/00/10525500_1916-02-14_1951.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/58/21589258_1993-09-10_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/66/326666_1926-04-13_1984.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/61/8709661_1987-05-08_2012.jpg,greyscale
+dff,61/8709661_1987-05-08_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/05/11167205_1977-02-01_2007.jpg,greyscale
+dff,05/11167205_1977-02-01_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/68/897168_1928-02-08_2003.jpg,greyscale
+dff,68/897168_1928-02-08_2003,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/59/29856459_1988-09-18_2014.jpg,no face detected
+dff,59/29856459_1988-09-18_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/31/37038331_1990-08-28_2013.jpg,face too close to the photo edge
+dff,31/37038331_1990-08-28_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/58/5238958_1933-10-25_2006.jpg,face too close to the photo edge
+dff,58/5238958_1933-10-25_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/80/30107980_1967-02-12_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/40/13553240_1962-07-31_2012.jpg,face too close to the photo edge
+dff,40/13553240_1962-07-31_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/65/46309665_1916-08-11_1943.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/93/18502293_1989-06-16_2014.jpg,greyscale
+dff,93/18502293_1989-06-16_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/09/2245609_1985-11-06_2009.jpg,face too close to the photo edge
+dff,09/2245609_1985-11-06_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/48/28082848_1985-03-19_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/72/16722272_1985-04-26_2013.jpg,greyscale
+dff,72/16722272_1985-04-26_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/65/2420165_1946-03-19_2005.jpg,face too close to the photo edge
+dff,65/2420165_1946-03-19_2005,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/82/4546782_1955-10-05_2006.jpg,face too close to the photo edge
+dff,82/4546782_1955-10-05_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/65/21850465_1985-12-14_2011.jpg,face too close to the photo edge
+dff,65/21850465_1985-12-14_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/32/36944532_1991-10-22_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/93/22785793_1984-05-14_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/51/1902451_1975-06-23_2010.jpg,no face detected
+dff,51/1902451_1975-06-23_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/06/4555806_1983-11-08_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/09/27545709_1988-06-19_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/93/2569593_1980-07-03_2003.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/41/30049841_1969-11-04_2015.jpg,face too close to the photo edge
+dff,41/30049841_1969-11-04_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/84/1778784_1947-08-02_1975.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/68/645268_1924-03-22_1945.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/72/10618572_1985-09-26_2014.jpg,face too close to the photo edge
+dff,72/10618572_1985-09-26_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/49/39807049_1989-12-19_2012.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/42/17969042_1985-02-15_2009.jpg,greyscale
+dff,42/17969042_1985-02-15_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/23/9918523_1989-06-20_2014.jpg,face too close to the photo edge
+dff,23/9918523_1989-06-20_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/55/22373955_1968-12-07_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/52/2159352_1974-03-17_2006.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/91/36567891_1989-02-05_2015.jpg,face too close to the photo edge
+dff,91/36567891_1989-02-05_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/11/23197611_1990-04-05_2011.jpg,face too close to the photo edge
+dff,11/23197611_1990-04-05_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/48/36621648_1979-04-01_2014.jpg,greyscale
+dff,48/36621648_1979-04-01_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/54/34149354_1990-09-30_2013.jpg,face too close to the photo edge
+dff,54/34149354_1990-09-30_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/18/36116718_1975-12-23_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/77/642577_1972-01-16_2004.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/04/1809104_1980-12-01_2011.jpg,face too close to the photo edge
+dff,04/1809104_1980-12-01_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/88/37531688_1992-06-17_2014.jpg,face too close to the photo edge
+inpainting,data/raw/dff/inpainting/inpainting/11/675411_1978-01-09_2008.jpg,face too small (< 100px)
+dff,11/675411_1978-01-09_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/06/40721106_1991-11-08_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/49/11117749_1963-06-25_1993.jpg,no face detected
+dff,49/11117749_1963-06-25_1993,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/91/38432191_1995-04-18_2014.jpg,face too close to the photo edge
+dff,91/38432191_1995-04-18_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/62/21357562_1964-12-03_2007.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/51/1975951_1972-02-22_2008.jpg,greyscale
+dff,51/1975951_1972-02-22_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/21/37821021_1979-09-28_2010.jpg,face too close to the photo edge
+dff,21/37821021_1979-09-28_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/80/31918480_1968-10-21_2012.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/60/37836360_1991-01-05_2014.jpg,face too close to the photo edge
+dff,60/37836360_1991-01-05_2014,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/23/928323_1974-02-11_2011.jpg,face too small (< 100px)
+dff,23/928323_1974-02-11_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/34/326834_1897-11-18_1950.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/88/16989288_1962-03-26_2006.jpg,face too close to the photo edge
+dff,88/16989288_1962-03-26_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/68/2774868_1981-10-23_2014.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/14/1458014_1958-03-21_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/14/32444314_1993-12-19_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/59/926859_1954-03-24_2008.jpg,face too close to the photo edge
+dff,59/926859_1954-03-24_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/60/9867960_1943-08-26_2006.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/80/28646880_1991-11-16_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/60/23116760_1990-10-23_2013.jpg,face too close to the photo edge
+dff,60/23116760_1990-10-23_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/18/30733918_1965-04-03_2011.jpg,face too close to the photo edge
+dff,18/30733918_1965-04-03_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/71/43950771_1919-06-21_1941.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/34/12426834_1936-08-16_1961.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/76/38481476_1993-06-05_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/33/33323133_1984-10-25_2007.jpg,face too close to the photo edge
+dff,33/33323133_1984-10-25_2007,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/45/2763445_1958-11-09_1991.jpg,face too small (< 100px)
+dff,45/2763445_1958-11-09_1991,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/58/4711158_1982-08-26_2011.jpg,face too close to the photo edge
+dff,58/4711158_1982-08-26_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/96/10882796_1986-02-07_2013.jpg,greyscale
+dff,96/10882796_1986-02-07_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/45/1644945_1937-07-21_1955.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/92/38975792_1988-05-11_2008.jpg,greyscale
+dff,92/38975792_1988-05-11_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/76/35623176_1994-02-13_2011.jpg,greyscale
+dff,76/35623176_1994-02-13_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/15/16811715_1936-12-07_1980.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/30/19540030_1990-11-14_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/25/201525_1956-10-17_1992.jpg,face too close to the photo edge
+dff,25/201525_1956-10-17_1992,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/78/28235078_1993-07-20_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/02/1094302_1932-02-12_2008.jpg,face too close to the photo edge
+dff,02/1094302_1932-02-12_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/98/10363998_1977-10-04_2011.jpg,greyscale
+dff,98/10363998_1977-10-04_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/25/81425_1942-06-20_2009.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/01/367901_1908-06-16_1946.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/43/9614743_1977-03-28_2009.jpg,face too close to the photo edge
+dff,43/9614743_1977-03-28_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/79/38243279_1958-08-18_1979.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/21/44706021_1977-04-12_2014.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/72/8965172_1984-10-28_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/92/55492_1912-01-07_1975.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/02/32557802_1986-10-12_2012.jpg,face too close to the photo edge
+dff,02/32557802_1986-10-12_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/82/32610482_1982-01-28_2011.jpg,greyscale
+dff,82/32610482_1982-01-28_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/45/3718345_1958-11-18_1986.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/48/45021948_1996-10-27_2013.jpg,face too close to the photo edge
+dff,48/45021948_1996-10-27_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/05/7152305_1984-08-24_2009.jpg,face too close to the photo edge
+dff,05/7152305_1984-08-24_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/92/3958892_1987-01-22_2013.jpg,face too close to the photo edge
+dff,92/3958892_1987-01-22_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/28/862028_1952-11-14_2010.jpg,face too close to the photo edge
+dff,28/862028_1952-11-14_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/04/2629104_1924-11-18_1987.jpg,face too small (< 100px)
+dff,04/2629104_1924-11-18_1987,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/38/558938_1955-06-26_2006.jpg,face too close to the photo edge
+dff,38/558938_1955-06-26_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/29/901229_1985-06-08_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/96/22148596_1974-09-17_2007.jpg,face too close to the photo edge
+dff,96/22148596_1974-09-17_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/22/6864922_1925-01-25_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/81/7777981_1928-09-20_2011.jpg,face too close to the photo edge
+dff,81/7777981_1928-09-20_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/81/8920481_1927-04-03_1956.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/25/633925_1971-12-31_2005.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/08/36388508_1995-01-31_2011.jpg,face too small (< 100px)
+dff,08/36388508_1995-01-31_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/43/8019743_1986-11-17_2007.jpg,greyscale
+dff,43/8019743_1986-11-17_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/68/16477368_1984-10-25_2014.jpg,face too close to the photo edge
+dff,68/16477368_1984-10-25_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/95/6461295_1967-07-22_2008.jpg,face too close to the photo edge
+dff,95/6461295_1967-07-22_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/31/15977931_1930-04-09_1980.jpg,no face detected
+dff,31/15977931_1930-04-09_1980,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/38/251738_1950-04-28_2009.jpg,greyscale
+dff,38/251738_1950-04-28_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/16/2082816_1975-02-13_2009.jpg,greyscale
+dff,16/2082816_1975-02-13_2009,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/35/463535_1959-08-05_2008.jpg,face too close to the photo edge
+dff,35/463535_1959-08-05_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/14/22037414_1987-06-05_2013.jpg,face too close to the photo edge
+dff,14/22037414_1987-06-05_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/30/21963030_1938-06-02_2005.jpg,greyscale
+dff,30/21963030_1938-06-02_2005,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/56/2734456_1951-08-27_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/31/20205931_1989-01-24_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/95/335195_1964-05-13_2014.jpg,face too close to the photo edge
+dff,95/335195_1964-05-13_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/73/21508873_1989-09-22_2013.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/71/1713971_1947-11-18_2011.jpg,greyscale
+dff,71/1713971_1947-11-18_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/26/207926_1930-06-05_2007.jpg,face too close to the photo edge
+dff,26/207926_1930-06-05_2007,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/00/42842300_1994-10-18_2014.jpg,face too small (< 100px)
+dff,00/42842300_1994-10-18_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/13/3029013_1958-05-25_2011.jpg,face too close to the photo edge
+dff,13/3029013_1958-05-25_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/64/6036464_1980-09-30_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/57/1725757_1963-10-20_2011.jpg,face too close to the photo edge
+dff,57/1725757_1963-10-20_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/83/25255983_1949-09-20_2012.jpg,face too close to the photo edge
+dff,83/25255983_1949-09-20_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/37/673537_1948-07-30_2009.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/25/2744025_1983-10-15_2007.jpg,face too close to the photo edge
+dff,25/2744025_1983-10-15_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/50/28140550_1988-07-18_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/07/3104507_1967-01-22_2009.jpg,face too close to the photo edge
+inpainting,data/raw/dff/inpainting/inpainting/95/22390195_1986-04-18_2011.jpg,face too close to the photo edge
+dff,95/22390195_1986-04-18_2011,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/64/43093564_1996-05-09_2014.jpg,face too close to the photo edge
+dff,64/43093564_1996-05-09_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/23/21505323_1991-02-13_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/04/1627404_1980-09-08_2005.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/20/8919720_1985-04-23_2011.jpg,face too close to the photo edge
+dff,20/8919720_1985-04-23_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/44/437544_1956-05-17_2007.jpg,face too close to the photo edge
+dff,44/437544_1956-05-17_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/18/4144218_1982-08-17_2015.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/74/29774_1974-01-23_2010.jpg,face too close to the photo edge
+dff,74/29774_1974-01-23_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/24/17813324_1986-10-05_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/84/2434884_1975-07-17_2010.jpg,face too close to the photo edge
+dff,84/2434884_1975-07-17_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/19/579719_1962-02-07_2009.jpg,greyscale
+dff,19/579719_1962-02-07_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/09/20776209_1939-07-19_1964.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/56/24918856_1987-12-11_2010.jpg,face too close to the photo edge
+dff,56/24918856_1987-12-11_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/98/1086198_1955-01-09_2009.jpg,greyscale
+dff,98/1086198_1955-01-09_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/14/16165314_1988-01-29_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/05/2127805_1984-06-26_2014.jpg,face too close to the photo edge
+dff,05/2127805_1984-06-26_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/83/42298483_1915-05-30_1961.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/97/1395397_1905-04-08_1941.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/67/8968267_1983-08-08_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/74/2509074_1964-04-17_2013.jpg,face too close to the photo edge
+dff,74/2509074_1964-04-17_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/19/20647019_1939-08-01_2003.jpg,face too close to the photo edge
+dff,19/20647019_1939-08-01_2003,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/53/9530153_1961-04-08_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/78/24381078_1944-10-29_2006.jpg,face too close to the photo edge
+dff,78/24381078_1944-10-29_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/27/16027_1965-07-31_2010.jpg,face too close to the photo edge
+dff,27/16027_1965-07-31_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/58/1952958_1967-03-11_2013.jpg,face too small (< 100px)
+dff,58/1952958_1967-03-11_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/76/24188276_1978-11-15_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/76/38958976_1986-04-12_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/41/21086041_1903-11-16_1952.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/45/26787345_1950-06-09_2011.jpg,greyscale
+dff,45/26787345_1950-06-09_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/71/20076571_1981-01-26_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/25/15399725_1973-09-20_2010.jpg,face too close to the photo edge
+dff,25/15399725_1973-09-20_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/66/21589166_1923-06-04_1948.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/92/708892_1970-04-25_2015.jpg,face too close to the photo edge
+dff,92/708892_1970-04-25_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/14/7368014_1960-04-22_2008.jpg,face too close to the photo edge
+dff,14/7368014_1960-04-22_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/83/12220183_1987-05-20_2013.jpg,face too close to the photo edge
+dff,83/12220183_1987-05-20_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/56/797556_1964-08-25_2015.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/46/12153246_1983-07-18_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/16/11822516_1927-07-28_1952.jpg,face too small (< 100px)
+dff,16/11822516_1927-07-28_1952,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/36/41313636_1948-05-12_1972.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/52/13814152_1975-06-07_2007.jpg,greyscale
+dff,52/13814152_1975-06-07_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/53/16204053_1951-03-15_1975.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/56/1460156_1974-05-10_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/00/2470900_1956-06-04_2012.jpg,face too close to the photo edge
+dff,00/2470900_1956-06-04_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/65/201265_1910-02-21_1940.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/80/2459180_1951-06-18_1979.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/97/1023797_1926-07-19_1977.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/94/2114794_1940-11-07_2009.jpg,face too close to the photo edge
+dff,94/2114794_1940-11-07_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/44/18793544_1987-10-11_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/76/21489976_1897-02-25_1942.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/94/18015094_1980-04-23_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/64/10744564_1943-06-07_2008.jpg,face too close to the photo edge
+dff,64/10744564_1943-06-07_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/70/2437870_1975-09-22_2010.jpg,face too close to the photo edge
+dff,70/2437870_1975-09-22_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/02/3451002_1932-07-11_1970.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/60/499860_1951-06-27_1971.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/41/5233541_1980-03-09_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/57/35676957_1984-04-13_2011.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/48/5149248_1961-10-25_2008.jpg,face too small (< 100px)
+dff,48/5149248_1961-10-25_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/99/17079199_1903-12-03_1946.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/50/765450_1903-06-25_1947.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/27/34853027_2012-02-23_2013.jpg,face too close to the photo edge
+dff,27/34853027_2012-02-23_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/65/45396165_1985-06-14_2015.jpg,face too close to the photo edge
+dff,65/45396165_1985-06-14_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/57/6103957_1976-09-24_2006.jpg,face too close to the photo edge
+dff,57/6103957_1976-09-24_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/49/23414249_1988-11-09_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/12/44409712_1994-03-21_2014.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/14/5923814_1958-08-28_1991.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/84/2771284_1971-11-13_2008.jpg,greyscale
+dff,84/2771284_1971-11-13_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/98/45508298_1930-09-24_1990.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/54/1330654_1946-09-24_1975.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/32/15918732_1941-04-15_1964.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/44/408944_1956-05-20_2013.jpg,face too small (< 100px)
+dff,44/408944_1956-05-20_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/28/20326328_1986-04-06_2015.jpg,face too close to the photo edge
+dff,28/20326328_1986-04-06_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/71/44674171_1951-12-14_1974.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/12/442612_1967-04-01_2004.jpg,face too small (< 100px)
+dff,12/442612_1967-04-01_2004,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/44/2524244_1954-05-20_1980.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/46/5872146_1928-05-13_2009.jpg,face too small (< 100px)
+dff,46/5872146_1928-05-13_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/09/1717109_1964-05-19_1987.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/99/15339699_1923-08-31_2004.jpg,face too close to the photo edge
+dff,99/15339699_1923-08-31_2004,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/80/3171980_1978-12-15_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/69/22004569_1989-07-24_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/29/24382329_1982-12-29_2013.jpg,face too close to the photo edge
+dff,29/24382329_1982-12-29_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/90/6521890_1983-10-10_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/43/4722943_1981-11-27_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/80/40563680_1986-09-10_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/39/38480639_1941-09-14_1961.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/76/24755876_1992-05-16_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/76/19816876_1993-03-25_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/63/330263_1971-06-01_2015.jpg,greyscale
+dff,63/330263_1971-06-01_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/34/7442434_1975-09-23_2011.jpg,face too close to the photo edge
+dff,34/7442434_1975-09-23_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/71/14220271_1972-11-30_2008.jpg,face too close to the photo edge
+dff,71/14220271_1972-11-30_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/21/39669421_1974-07-14_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/20/2209720_1962-02-09_1993.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/22/251222_1964-09-25_2005.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/65/1482265_1914-10-19_1950.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/58/233258_1944-09-06_2006.jpg,face too close to the photo edge
+dff,58/233258_1944-09-06_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/54/31538354_1987-06-06_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/81/3664581_1974-12-31_2009.jpg,greyscale
+dff,81/3664581_1974-12-31_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/93/241193_1901-08-26_1946.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/34/2261634_1895-02-17_1951.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/63/32226163_1919-04-26_1941.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/15/2864915_1971-12-27_2007.jpg,face too close to the photo edge
+dff,15/2864915_1971-12-27_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/72/17786572_1983-03-04_2012.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/09/30559709_1962-02-22_1979.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/32/3109032_1929-11-29_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/74/25504674_1995-01-13_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/82/42037082_1991-12-31_2013.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/66/13304666_1948-07-29_2014.jpg,greyscale
+dff,66/13304666_1948-07-29_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/65/12379565_1925-01-25_1964.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/20/41768120_1953-07-27_2014.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/66/22309866_1981-08-02_2013.jpg,face too close to the photo edge
+dff,66/22309866_1981-08-02_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/06/12858106_1981-05-22_2010.jpg,face too close to the photo edge
+dff,06/12858106_1981-05-22_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/26/41300426_1995-11-27_2013.jpg,face too close to the photo edge
+dff,26/41300426_1995-11-27_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/31/23172731_1978-10-30_2012.jpg,face too close to the photo edge
+dff,31/23172731_1978-10-30_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/81/46269881_1983-05-09_2009.jpg,face too small (< 100px)
+dff,81/46269881_1983-05-09_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/60/5259560_1962-11-09_2011.jpg,greyscale
+dff,60/5259560_1962-11-09_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/39/34820739_1990-04-18_2014.jpg,greyscale
+dff,39/34820739_1990-04-18_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/43/30497343_1989-09-08_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/20/43026320_1983-12-23_2014.jpg,greyscale
+dff,20/43026320_1983-12-23_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/01/10221501_1982-07-04_2013.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/21/43116721_1992-11-10_2013.jpg,face too close to the photo edge
+dff,21/43116721_1992-11-10_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/93/31145893_1993-09-22_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/25/265225_1923-01-01_1970.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/73/27452573_1993-07-20_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/39/32222239_1977-05-05_2011.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/22/2528322_1939-04-25_2014.jpg,face too close to the photo edge
+dff,22/2528322_1939-04-25_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/30/449630_1950-12-06_1969.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/28/18516028_1986-07-24_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/12/44940512_1995-03-02_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/92/21160092_1989-03-02_2011.jpg,face too close to the photo edge
+dff,92/21160092_1989-03-02_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/18/8783818_1909-01-05_1985.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/65/3900265_1978-05-26_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/53/41826153_1934-11-08_1956.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/28/19789428_1915-12-27_1960.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/42/17199342_1945-11-25_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/12/25527812_1980-10-11_2011.jpg,face too close to the photo edge
+dff,12/25527812_1980-10-11_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/77/7770677_1985-08-07_2009.jpg,face too close to the photo edge
+dff,77/7770677_1985-08-07_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/34/916034_1950-06-29_2005.jpg,greyscale
+dff,34/916034_1950-06-29_2005,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/43/6352943_1980-05-08_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/70/21964470_1986-08-12_2015.jpg,face too close to the photo edge
+dff,70/21964470_1986-08-12_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/56/18888856_1989-03-19_2012.jpg,face too close to the photo edge
+dff,56/18888856_1989-03-19_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/69/25214969_1990-01-04_2010.jpg,greyscale
+dff,69/25214969_1990-01-04_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/38/872238_1929-04-01_1970.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/26/15419626_1940-08-23_2004.jpg,greyscale
+dff,26/15419626_1940-08-23_2004,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/75/167975_1921-04-16_1973.jpg,face too close to the photo edge
+dff,75/167975_1921-04-16_1973,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/04/16782904_1982-12-22_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/97/6458997_1980-01-25_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/06/2529206_1978-05-23_2010.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/63/9737063_1989-11-06_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/19/577019_1947-10-13_2008.jpg,face too small (< 100px)
+dff,19/577019_1947-10-13_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/32/16770932_1987-11-10_2012.jpg,greyscale
+dff,32/16770932_1987-11-10_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/79/1060879_1976-08-23_2008.jpg,greyscale
+dff,79/1060879_1976-08-23_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/41/21457841_1987-05-15_2015.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/98/9740598_1993-04-07_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/27/2682727_1939-04-11_1976.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/62/7212862_1921-10-06_1961.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/25/2019725_1967-10-09_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/58/2204958_1980-09-07_2014.jpg,face too close to the photo edge
+dff,58/2204958_1980-09-07_2014,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/66/22711666_1985-09-20_2010.jpg,face too small (< 100px)
+dff,66/22711666_1985-09-20_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/04/18694304_1989-03-03_2009.jpg,face too close to the photo edge
+dff,04/18694304_1989-03-03_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/86/31637586_1987-09-24_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/92/237992_1953-11-16_2014.jpg,face too close to the photo edge
+dff,92/237992_1953-11-16_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/14/15171314_1972-11-09_2006.jpg,face too close to the photo edge
+dff,14/15171314_1972-11-09_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/90/38494190_1932-11-07_1956.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/76/42490576_1965-09-03_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/41/14572141_1984-10-15_2010.jpg,face too close to the photo edge
+dff,41/14572141_1984-10-15_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/81/2174081_1920-03-05_1979.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/55/1116555_1909-06-22_1956.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/02/66002_1973-02-16_2008.jpg,face too close to the photo edge
+dff,02/66002_1973-02-16_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/10/35594910_1982-09-25_2011.jpg,greyscale
+dff,10/35594910_1982-09-25_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/58/30066658_1911-10-20_1941.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/27/38466827_1976-01-27_2009.jpg,face too close to the photo edge
+dff,27/38466827_1976-01-27_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/83/1298883_1920-05-09_2002.jpg,face too close to the photo edge
+dff,83/1298883_1920-05-09_2002,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/42/21381242_1919-08-29_1945.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/49/13887149_1948-08-10_1973.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/53/320753_1927-02-20_1964.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/36/36835636_1993-10-30_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/60/14055360_1929-08-02_1994.jpg,greyscale
+dff,60/14055360_1929-08-02_1994,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/98/42198_1922-11-26_1956.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/89/222789_1929-09-28_2008.jpg,face too close to the photo edge
+dff,89/222789_1929-09-28_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/82/73782_1967-08-14_2007.jpg,face too close to the photo edge
+dff,82/73782_1967-08-14_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/77/33073577_1989-12-13_2012.jpg,face too close to the photo edge
+dff,77/33073577_1989-12-13_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/14/35642014_1989-04-27_2012.jpg,face too close to the photo edge
+dff,14/35642014_1989-04-27_2012,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/62/469462_1954-11-27_2008.jpg,face too close to the photo edge
+dff,62/469462_1954-11-27_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/86/5810486_1953-09-13_1984.jpg,greyscale
+dff,86/5810486_1953-09-13_1984,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/21/458921_1906-03-27_1946.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/59/261659_1941-01-21_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/74/25674_1936-06-23_1970.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/32/1774232_1970-02-04_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/09/23394009_1953-04-16_2009.jpg,greyscale
+dff,09/23394009_1953-04-16_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/89/27394289_1980-01-12_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/21/15821_1925-02-08_1968.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/64/846964_1945-04-20_1968.jpg,face too close to the photo edge
+dff,64/846964_1945-04-20_1968,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/60/6460260_1990-10-21_2014.jpg,face too small (< 100px)
+dff,60/6460260_1990-10-21_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/11/25762111_1921-04-20_1961.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/33/3402333_1983-02-15_2015.jpg,face too close to the photo edge
+dff,33/3402333_1983-02-15_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/20/7378720_1932-04-19_1956.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/37/4900937_1987-09-16_2014.jpg,face too close to the photo edge
+dff,37/4900937_1987-09-16_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/96/4704496_1982-07-12_2011.jpg,face too close to the photo edge
+dff,96/4704496_1982-07-12_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/82/2336182_1951-02-04_1992.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/55/33713255_1991-09-20_2013.jpg,face too close to the photo edge
+dff,55/33713255_1991-09-20_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/74/1442174_1966-05-26_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/13/418113_1941-03-16_2004.jpg,face too close to the photo edge
+dff,13/418113_1941-03-16_2004,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/77/31820777_1993-06-17_2014.jpg,face too close to the photo edge
+dff,77/31820777_1993-06-17_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/30/9365830_1963-02-04_2014.jpg,greyscale
+dff,30/9365830_1963-02-04_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/62/12889562_1983-04-29_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/27/12518927_1987-09-19_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/68/2069268_1954-01-28_1994.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/90/535890_1959-12-13_1972.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/10/1726910_1880-09-20_1950.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/75/567875_1951-11-16_2010.jpg,greyscale
+dff,75/567875_1951-11-16_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/78/19220078_1940-06-06_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/73/24079373_1979-07-15_2009.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/55/1074155_1966-02-28_2014.jpg,face too close to the photo edge
+dff,55/1074155_1966-02-28_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/70/32970770_1988-09-11_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/54/849454_1955-04-17_2013.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/58/21252358_1987-06-19_2013.jpg,greyscale
+dff,58/21252358_1987-06-19_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/40/2836040_1933-06-04_1977.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/15/18440815_1984-09-17_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/07/30488307_1980-09-14_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/90/1575590_1948-03-02_1987.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/90/5718390_1971-09-23_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/73/36385473_1962-12-23_1990.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/07/13145007_1990-11-23_2011.jpg,face too close to the photo edge
+dff,07/13145007_1990-11-23_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/37/46572537_1983-06-23_2014.jpg,face too close to the photo edge
+dff,37/46572537_1983-06-23_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/48/762748_1909-07-18_1964.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/98/6837098_1971-07-31_2009.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/80/11124980_1932-07-06_1970.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/66/8223966_1938-04-20_1963.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/79/176479_1949-04-01_1986.jpg,face too close to the photo edge
+dff,79/176479_1949-04-01_1986,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/66/1087766_1973-03-19_2011.jpg,face too close to the photo edge
+dff,66/1087766_1973-03-19_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/24/42561624_1994-06-08_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/28/33082428_1987-04-02_2014.jpg,face too close to the photo edge
+dff,28/33082428_1987-04-02_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/86/1863786_1947-01-09_2005.jpg,face too close to the photo edge
+dff,86/1863786_1947-01-09_2005,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/58/304458_1890-11-16_1989.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/68/41273868_1986-04-12_2014.jpg,face too close to the photo edge
+dff,68/41273868_1986-04-12_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/23/24780423_1969-02-17_2009.jpg,face too close to the photo edge
+dff,23/24780423_1969-02-17_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/83/27083483_1987-03-17_2014.jpg,greyscale
+dff,83/27083483_1987-03-17_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/04/45263404_1982-05-17_2015.jpg,face too close to the photo edge
+dff,04/45263404_1982-05-17_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/28/23510028_1986-11-03_2014.jpg,face too close to the photo edge
+dff,28/23510028_1986-11-03_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/99/43286499_1977-11-28_2012.jpg,face too close to the photo edge
+dff,99/43286499_1977-11-28_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/66/22633666_1916-01-14_1941.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/55/10486955_1937-11-18_1975.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/30/148830_1948-10-02_2012.jpg,face too close to the photo edge
+dff,30/148830_1948-10-02_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/37/163837_1963-07-03_2007.jpg,greyscale
+dff,37/163837_1963-07-03_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/89/2060789_1943-03-15_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/93/628293_1962-06-23_2005.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/72/15677172_1979-10-09_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/59/4718659_1982-12-16_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/29/41714229_1907-09-03_1941.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/41/927441_1979-07-21_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/18/13444218_1952-11-15_2015.jpg,face too close to the photo edge
+dff,18/13444218_1952-11-15_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/16/45187416_1997-09-26_2015.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/39/26275039_1987-04-27_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/86/1174686_1980-10-26_2010.jpg,face too close to the photo edge
+dff,86/1174686_1980-10-26_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/60/837160_1969-11-17_2003.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/74/31759174_1984-08-04_2013.jpg,face too small (< 100px)
+dff,74/31759174_1984-08-04_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/70/22359670_1986-08-18_2011.jpg,face too close to the photo edge
+dff,70/22359670_1986-08-18_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/62/316162_1956-05-01_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/02/7943902_1984-02-02_2009.jpg,face too close to the photo edge
+dff,02/7943902_1984-02-02_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/45/5368345_1989-08-10_2012.jpg,face too close to the photo edge
+dff,45/5368345_1989-08-10_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/80/1690980_1956-07-26_2013.jpg,face too close to the photo edge
+dff,80/1690980_1956-07-26_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/85/24175385_1990-05-24_2013.jpg,face too close to the photo edge
+dff,85/24175385_1990-05-24_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/96/9711596_1985-06-21_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/42/3853642_1982-09-14_2008.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/42/6217642_1984-01-19_2014.jpg,greyscale
+dff,42/6217642_1984-01-19_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/12/30765012_1986-03-31_2012.jpg,greyscale
+dff,12/30765012_1986-03-31_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/74/2516974_1903-03-21_1940.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/73/451073_1951-06-04_1976.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/43/1497643_1916-08-14_1954.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/56/19308456_1981-10-17_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/01/18756801_1990-07-25_2015.jpg,greyscale
+dff,01/18756801_1990-07-25_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/54/12754_1899-07-07_1946.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/81/38697881_1900-02-12_1940.jpg,greyscale
+dff,81/38697881_1900-02-12_1940,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/42/37024342_1977-07-09_2010.jpg,face too close to the photo edge
+dff,42/37024342_1977-07-09_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/27/5137227_1951-12-12_2012.jpg,face too close to the photo edge
+dff,27/5137227_1951-12-12_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/67/19716267_1987-06-14_2012.jpg,face too close to the photo edge
+dff,67/19716267_1987-06-14_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/02/3348502_1984-09-18_2007.jpg,greyscale
+dff,02/3348502_1984-09-18_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/84/2808184_1971-05-09_1998.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/69/163169_1963-09-07_1993.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/44/14347644_1986-08-24_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/26/5642426_1981-04-19_2007.jpg,face too small (< 100px)
+dff,26/5642426_1981-04-19_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/38/41939638_1993-11-29_2014.jpg,greyscale
+dff,38/41939638_1993-11-29_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/17/401017_1972-03-10_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/68/2194568_1953-07-10_2009.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/69/38399969_1993-11-11_2013.jpg,face too close to the photo edge
+dff,69/38399969_1993-11-11_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/34/37904234_1980-09-20_2009.jpg,greyscale
+dff,34/37904234_1980-09-20_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/79/36816979_1964-03-28_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/84/9193184_1935-01-17_1963.jpg,face too close to the photo edge
+dff,84/9193184_1935-01-17_1963,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/96/21451796_1981-12-30_2012.jpg,face too close to the photo edge
+dff,96/21451796_1981-12-30_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/29/1160029_1968-03-30_2006.jpg,face too close to the photo edge
+dff,29/1160029_1968-03-30_2006,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/10/1702410_1948-04-30_1975.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/53/5125853_1972-11-02_2012.jpg,face too close to the photo edge
+dff,53/5125853_1972-11-02_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/98/32601798_1988-10-03_2013.jpg,greyscale
+dff,98/32601798_1988-10-03_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/23/28515223_1991-07-16_2011.jpg,greyscale
+dff,23/28515223_1991-07-16_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/88/22283388_1983-05-11_2009.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/54/36653554_1985-01-08_2008.jpg,face too small (< 100px)
+dff,54/36653554_1985-01-08_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/63/9205563_1967-08-23_1990.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/14/18525814_1976-03-23_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/91/27282291_1924-06-06_1957.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/25/271425_1940-02-28_2010.jpg,face too close to the photo edge
+dff,25/271425_1940-02-28_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/59/46373959_1987-05-22_2011.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/95/32001395_1988-11-23_2011.jpg,face too small (< 100px)
+dff,95/32001395_1988-11-23_2011,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/01/7045301_1974-05-01_2007.jpg,face too small (< 100px)
+dff,01/7045301_1974-05-01_2007,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/35/20355835_1989-09-13_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/60/4492060_1946-12-04_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/10/19556310_1988-08-08_2013.jpg,manual exclusion: non-photographic (painted/figurine-like)
+dff,10/19556310_1988-08-08_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/49/2641349_1956-01-27_2005.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/62/900762_1974-04-01_2007.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/95/23008695_1957-11-13_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/00/28987400_1895-10-14_1945.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/53/42923353_1997-01-10_2015.jpg,greyscale
+dff,53/42923353_1997-01-10_2015,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/08/44098808_1938-03-04_1974.jpg,face too close to the photo edge
+dff,08/44098808_1938-03-04_1974,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/52/25968952_1966-05-20_2014.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/81/1630381_1894-06-11_1989.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/65/17099665_1992-07-04_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/83/1218383_1960-09-08_2008.jpg,face too close to the photo edge
+dff,83/1218383_1960-09-08_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/03/276003_1952-11-06_2007.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/75/30535875_1986-03-14_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/20/411920_1938-06-27_1992.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/75/10470975_1979-05-04_2014.jpg,greyscale
+dff,75/10470975_1979-05-04_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/59/28833659_1990-10-10_2013.jpg,greyscale
+dff,59/28833659_1990-10-10_2013,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/13/7146413_1963-02-06_2010.jpg,face too close to the photo edge
+dff,13/7146413_1963-02-06_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/19/1653119_1957-02-27_2014.jpg,face too close to the photo edge
+dff,19/1653119_1957-02-27_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/28/39168528_1988-01-09_2010.jpg,greyscale
+dff,28/39168528_1988-01-09_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/46/40262146_1954-09-27_1979.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/79/2560679_1978-09-27_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/25/946425_1903-02-17_1951.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/33/1653433_1914-01-31_1968.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/55/12761455_1961-05-02_1985.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/18/38567418_1987-06-19_2009.jpg,greyscale
+dff,18/38567418_1987-06-19_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/46/45415946_1982-12-08_2012.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/67/3202067_1924-04-25_2011.jpg,greyscale
+dff,67/3202067_1924-04-25_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/19/3860619_1910-07-13_1950.jpg,face too close to the photo edge
+dff,19/3860619_1910-07-13_1950,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/84/31462284_1919-10-05_1955.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/84/2458184_1984-05-18_2013.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/81/35677081_1985-08-21_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/65/11885865_1987-03-24_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/15/12251415_1937-09-11_1960.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/51/316151_1948-03-02_1982.jpg,greyscale
+dff,51/316151_1948-03-02_1982,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/05/1226505_1940-04-02_1967.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/06/89606_1939-02-06_2008.jpg,face too close to the photo edge
+dff,06/89606_1939-02-06_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/63/11817863_1962-03-06_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/13/7124513_1983-11-23_2011.jpg,face too close to the photo edge
+dff,13/7124513_1983-11-23_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/79/147079_1932-07-31_2005.jpg,face too close to the photo edge
+dff,79/147079_1932-07-31_2005,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/03/31926803_1992-07-01_2015.jpg,face too close to the photo edge
+dff,03/31926803_1992-07-01_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/67/1660967_1933-09-03_1977.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/78/44770578_1981-01-18_2014.jpg,face too small (< 100px)
+inpainting,data/raw/dff/inpainting/inpainting/51/31633751_1988-03-17_2014.jpg,face too close to the photo edge
+dff,51/31633751_1988-03-17_2014,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/68/628468_1958-07-03_2005.jpg,face too small (< 100px)
+dff,68/628468_1958-07-03_2005,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/94/1629094_1977-09-01_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/70/24452970_1923-03-10_1959.jpg,manual exclusion: non-photographic (engraving-like)
+dff,70/24452970_1923-03-10_1959,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/93/39266993_1929-06-24_2005.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/38/7765138_1986-02-19_2010.jpg,manual exclusion: non-photographic (cartoon/figurine)
+dff,38/7765138_1986-02-19_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/53/2215153_1939-08-27_1975.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/47/35752247_1937-09-30_2011.jpg,greyscale
+dff,47/35752247_1937-09-30_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/19/39836619_1951-06-25_1968.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/85/3840185_1973-12-18_2010.jpg,face too close to the photo edge
+dff,85/3840185_1973-12-18_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/15/20039715_1991-09-05_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/46/24369646_1978-07-12_2012.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/82/1511482_1967-05-24_1991.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/41/4083441_1981-12-29_2011.jpg,face too close to the photo edge
+dff,41/4083441_1981-12-29_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/97/37702397_1985-05-27_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/33/29331033_1908-09-16_1940.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/86/3772886_1969-06-28_1990.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/63/45210963_1988-09-25_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/59/1344659_1949-03-17_2013.jpg,greyscale
+dff,59/1344659_1949-03-17_2013,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/48/23108448_1986-04-11_2012.jpg,face too small (< 100px)
+dff,48/23108448_1986-04-11_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/70/39082970_1986-02-12_2013.jpg,face too close to the photo edge
+dff,70/39082970_1986-02-12_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/57/19516857_1915-10-30_1954.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/78/2662178_1947-01-02_1979.jpg,greyscale
+inpainting,data/raw/dff/inpainting/inpainting/14/6290314_1968-10-05_2011.jpg,face too small (< 100px)
+dff,14/6290314_1968-10-05_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/78/36600678_1990-09-14_2012.jpg,greyscale
+dff,78/36600678_1990-09-14_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/10/5298810_1981-06-18_2006.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/28/5905628_1972-02-25_2007.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/34/43609434_1890-04-13_1940.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/87/15804787_1972-04-06_2004.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/44/37396544_1984-06-14_2014.jpg,no face detected
+dff,44/37396544_1984-06-14_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/60/77860_1944-10-09_1976.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/92/1023592_1937-02-21_2009.jpg,face too close to the photo edge
+dff,92/1023592_1937-02-21_2009,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/82/8699682_1991-12-07_2009.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/69/702069_1946-01-01_1974.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/45/23827845_1992-10-10_2015.jpg,face too close to the photo edge
+dff,45/23827845_1992-10-10_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/31/31852831_1989-05-01_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/38/32215838_1994-08-15_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/61/34372061_1983-07-26_2012.jpg,manual exclusion: non-photographic (comic illustration)
+dff,61/34372061_1983-07-26_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/16/1565916_1940-03-25_1992.jpg,greyscale
+dff,16/1565916_1940-03-25_1992,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/52/4901752_1983-10-01_2012.jpg,face too close to the photo edge
+dff,52/4901752_1983-10-01_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/98/21887498_1984-08-16_2009.jpg,face too close to the photo edge
+dff,98/21887498_1984-08-16_2009,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/52/5293052_1967-09-06_2010.jpg,no face detected
+dff,52/5293052_1967-09-06_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/72/540272_1952-08-28_2012.jpg,face too close to the photo edge
+dff,72/540272_1952-08-28_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/95/21417195_1986-04-19_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/06/17789106_1980-11-03_2012.jpg,greyscale
+dff,06/17789106_1980-11-03_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/01/2655001_1987-09-30_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/94/28226894_1992-11-05_2012.jpg,greyscale
+dff,94/28226894_1992-11-05_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/41/6415141_1910-09-11_1954.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/86/36257086_1990-03-26_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/80/1162980_1955-04-02_2010.jpg,face too close to the photo edge
+dff,80/1162980_1955-04-02_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/30/30175830_1993-07-04_2012.jpg,greyscale
+dff,30/30175830_1993-07-04_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/85/32235685_1963-11-19_2011.jpg,face too close to the photo edge
+dff,85/32235685_1963-11-19_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/87/33186887_1988-06-20_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/40/30859440_1972-07-21_2012.jpg,face too close to the photo edge
+dff,40/30859440_1972-07-21_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/66/2326066_1975-01-28_2009.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/40/42131540_1919-07-04_1955.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/37/6763237_1988-07-22_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/58/1475658_1984-09-19_2013.jpg,face too close to the photo edge
+dff,58/1475658_1984-09-19_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/31/23923731_1984-09-27_2007.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/52/3181552_1986-02-07_2012.jpg,face too close to the photo edge
+dff,52/3181552_1986-02-07_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/29/304429_1943-01-25_2014.jpg,face too close to the photo edge
+dff,29/304429_1943-01-25_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/82/42656582_1989-10-18_2014.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/49/33409249_1994-08-08_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/29/37586529_1937-11-16_1968.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/77/605177_1956-03-01_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/96/7543396_1981-10-03_2011.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/66/423466_1970-10-16_2000.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/16/23800916_1981-02-25_2014.jpg,face too close to the photo edge
+dff,16/23800916_1981-02-25_2014,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/16/47023916_1881-10-11_1947.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/36/4852436_1988-08-05_2014.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/28/36158728_1978-07-23_2015.jpg,face too close to the photo edge
+dff,28/36158728_1978-07-23_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/68/18285768_1991-11-18_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/99/1925799_1967-01-30_2010.jpg,face too close to the photo edge
+dff,99/1925799_1967-01-30_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/18/33039518_1982-06-29_2011.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/24/1382124_1974-03-04_2013.jpg,face too close to the photo edge
+dff,24/1382124_1974-03-04_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/42/446742_1905-07-15_1951.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/71/1790971_1983-04-10_2015.jpg,face too close to the photo edge
+dff,71/1790971_1983-04-10_2015,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/38/30810138_1916-11-21_1960.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/81/2150281_1945-11-08_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/83/27834683_1969-11-04_2014.jpg,face too close to the photo edge
+wiki,data/raw/dff/wiki/wiki/36/35968436_1955-12-04_2005.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/12/38022412_1937-03-22_1961.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/10/26154110_1988-02-04_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/92/34808992_1960-01-03_2013.jpg,face too close to the photo edge
+text2img,data/raw/dff/text2img/text2img/17/35641517_1988-09-30_2012.jpg,face too close to the photo edge
+dff,17/35641517_1988-09-30_2012,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/26/28386826_1982-06-27_2012.jpg,no face detected
+dff,26/28386826_1982-06-27_2012,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/87/61887_1972-03-23_2007.jpg,greyscale
+dff,87/61887_1972-03-23_2007,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/76/3250276_1970-06-06_2008.jpg,greyscale
+dff,76/3250276_1970-06-06_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/61/9741361_1988-11-27_2012.jpg,face too close to the photo edge
+dff,61/9741361_1988-11-27_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/83/163483_1921-10-01_1955.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/82/5530082_1980-03-08_2011.jpg,face too close to the photo edge
+dff,82/5530082_1980-03-08_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/67/42718867_1998-03-11_2015.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/31/4960731_1983-07-28_2011.jpg,greyscale
+dff,31/4960731_1983-07-28_2011,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/58/40600058_1942-05-30_2008.jpg,face too close to the photo edge
+dff,58/40600058_1942-05-30_2008,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/24/42882724_1966-12-26_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/01/17097201_1974-06-06_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/53/7847853_1981-04-26_2008.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/92/24410792_1989-04-04_2009.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/70/242570_1928-06-04_2008.jpg,face too close to the photo edge
+dff,70/242570_1928-06-04_2008,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/59/151959_1936-08-01_1996.jpg,greyscale
+dff,59/151959_1936-08-01_1996,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/02/21178402_1947-02-23_1970.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/58/89458_1930-04-08_1982.jpg,greyscale
+wiki,data/raw/dff/wiki/wiki/73/1467673_1935-07-13_1964.jpg,greyscale
+text2img,data/raw/dff/text2img/text2img/26/3118326_1946-11-08_2009.jpg,greyscale
+dff,26/3118326_1946-11-08_2009,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/72/443772_1961-08-18_2013.jpg,face too close to the photo edge
+dff,72/443772_1961-08-18_2013,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/68/13352868_1982-12-21_2010.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/22/329722_1947-10-01_2010.jpg,face too close to the photo edge
+dff,22/329722_1947-10-01_2010,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/20/12149920_1979-04-15_2014.jpg,face too small (< 100px)
+dff,20/12149920_1979-04-15_2014,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/72/1691972_1933-02-18_1968.jpg,face too close to the photo edge
+dff,72/1691972_1933-02-18_1968,triplet dropped (a member failed)
+inpainting,data/raw/dff/inpainting/inpainting/20/11835420_1961-01-30_2006.jpg,face too close to the photo edge
+dff,20/11835420_1961-01-30_2006,triplet dropped (a member failed)
+text2img,data/raw/dff/text2img/text2img/84/180984_1912-09-22_1943.jpg,greyscale
+dff,84/180984_1912-09-22_1943,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/27/4741727_1989-05-06_2007.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/12/26994312_1987-08-31_2010.jpg,face too close to the photo edge
+dff,12/26994312_1987-08-31_2010,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/14/13138414_1980-12-03_2010.jpg,face too small (< 100px)
+wiki,data/raw/dff/wiki/wiki/51/23666851_1987-06-18_2013.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/17/18294717_1988-04-15_2011.jpg,face too close to the photo edge
+dff,17/18294717_1988-04-15_2011,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/47/1853747_1971-11-19_2009.jpg,face too small (< 100px)
+text2img,data/raw/dff/text2img/text2img/48/26618748_1986-11-24_2012.jpg,face too close to the photo edge
+dff,48/26618748_1986-11-24_2012,triplet dropped (a member failed)
+wiki,data/raw/dff/wiki/wiki/83/225483_1935-07-17_1955.jpg,greyscale

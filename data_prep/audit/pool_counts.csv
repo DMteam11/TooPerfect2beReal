@@ -1,0 +1,10 @@
+subset,native_split,n_files
+ffhq,train,50000
+ffhq,valid,10000
+ffhq,test,10000
+stylegan,train,50000
+stylegan,valid,10000
+stylegan,test,10000
+wiki,none,30000
+text2img,none,30000
+inpainting,none,30000
