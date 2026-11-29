@@ -1,7 +1,7 @@
 {
   "experiment": "performance",
   "model": "cnndetection",
-  "weights": "weights/cnndetection.pth",
+  "weights": "weights/blur_jpg_prob0.5.pth",
   "device": "cpu",
   "manifest": "data/pilot_manifest.csv",
   "split": "pilot",
