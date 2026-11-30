@@ -21,7 +21,7 @@
 
 - Python 3.12.3（`.venv`）
 - torch 2.11.0+cu128、torchvision 0.26.0+cu128、numpy 2.5.4、Pillow 12.3.0、scikit-learn 1.9.1、scipy 1.18.1、ftfy 6.3.1、regex 2026.11.25、tqdm 4.70.1、CLIP（openai/CLIP `d05afc4`）
-- 完整版本見 `requirements-univfd.txt`
+- 上列為原驗證環境。三模型共用安裝方式見 [第一階段整合](PHASE1_INTEGRATION.md)。
 - 測試裝置：CPU；CUDA：NVIDIA GeForce RTX 5060 Laptop GPU（8151 MiB），驅動 610.88
 - **未測：MPS**（本機沒有 Apple 裝置）
 
@@ -63,7 +63,7 @@ patch_nonzero = (grad.permute(1, 0, 2)[:, 1:, :].abs().sum(-1) > 0).float().mean
 
 - CPU、CUDA 皆通過（exit 0）。
 - 分數與 sigmoid(logit) 一致；可微分；輸入梯度可取得；所有 resblock 與 `ln_post` 皆可取得 activation 與梯度。
-- 設定檔：`configs/univfd.interface.json`（CPU）。
+- 原分支驗證使用 UnivFD 專屬測試圖。合併後的 `configs/univfd.interface.json` 改用三模型共用的示範清單（CPU）。
 
 ### 4.3 正常執行模式（spec 第 4 節第 2 項）
 

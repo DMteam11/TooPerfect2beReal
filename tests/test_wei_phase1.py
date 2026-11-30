@@ -60,13 +60,14 @@ class OverlapAuditTests(unittest.TestCase):
 class SyntheticSightIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        weights = Path(__file__).resolve().parents[1] / "weights/syntheticsight.pth"
+        if not weights.is_file():
+            raise unittest.SkipTest("Download official checkpoint first; docs/WEI_PHASE1.md")
+
         import torch
         from models.registry import create_model
 
         torch.set_num_threads(2)
-        weights = Path(__file__).resolve().parents[1] / "weights/syntheticsight.pth"
-        if not weights.is_file():
-            raise unittest.SkipTest("Download official checkpoint first; docs/WEI_PHASE1.md")
         cls.detector = create_model("syntheticsight", weights_path=weights, device="cpu")
 
     def test_official_model_score_batch_input_and_layer_gradients(self):

@@ -25,10 +25,10 @@ shasum -a 256 weights/blur_jpg_prob0.5.pth
 
 ## 設定與執行
 
-`configs/formal.example.json` 是可提交的範本。複製後依手上的資料調整本機設定。`*.local.json`、權重與輸出均由 Git 忽略。
+`configs/cnndetection.example.json` 是可提交的範本。複製後依手上的資料調整本機設定。`*.local.json`、權重與輸出均由 Git 忽略。
 
 ```bash
-cp -n configs/formal.example.json configs/cnndetection.local.json
+cp -n configs/cnndetection.example.json configs/cnndetection.local.json
 ```
 
 | 設定 | 第一階段用法 |
