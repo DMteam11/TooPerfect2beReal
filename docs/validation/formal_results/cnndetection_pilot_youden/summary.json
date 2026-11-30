@@ -1,0 +1,36 @@
+{
+  "model": "cnndetection",
+  "threshold": 1.4847093554593016e-09,
+  "overall": {
+    "count": 2500,
+    "accuracy": 0.6716,
+    "real_accuracy": 0.639,
+    "fake_recall": 0.6933333333333334
+  },
+  "by_source": {
+    "140k": {
+      "count": 1000,
+      "accuracy": 0.808,
+      "real_accuracy": 0.738,
+      "fake_recall": 0.878
+    },
+    "dff_inpainting": {
+      "count": 500,
+      "accuracy": 0.732,
+      "real_accuracy": null,
+      "fake_recall": 0.732
+    },
+    "dff_text2img": {
+      "count": 500,
+      "accuracy": 0.47,
+      "real_accuracy": null,
+      "fake_recall": 0.47
+    },
+    "dff_wiki": {
+      "count": 500,
+      "accuracy": 0.54,
+      "real_accuracy": 0.54,
+      "fake_recall": null
+    }
+  }
+}

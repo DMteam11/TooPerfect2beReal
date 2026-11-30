@@ -1,0 +1,234 @@
+{
+  "status": "pilot_candidates",
+  "manifest": "data/pilot_manifest.csv",
+  "manifest_sha256": "e55fa64c5903d6e47969de0e13fdf51cdfe21715b4dec09f8b0e9416c5da8c48",
+  "criterion": "maximize Youden's J = TPR - FPR (equivalent to maximizing balanced accuracy)",
+  "tie_break": "highest threshold among tied ROC points",
+  "prediction_rule": "score_fake >= threshold",
+  "evaluation": "Metrics are in-sample pilot results. Formal test was not used.",
+  "limitations": [
+    "Pilot 140k draws from valid, used upstream by SyntheticSight for model/threshold selection.",
+    "Thresholds apply to the scored image preprocessing and checkpoint."
+  ],
+  "models": {
+    "cnndetection": {
+      "candidate_threshold": 1.4847093554593016e-09,
+      "youden_j": 0.545,
+      "official_threshold": 0.5,
+      "weights_id": "blur_jpg_prob0.5.pth sha256:3533f3e58a3b82215f21197f2faf4e99b911ec42a4a6e2d7823e04d5f3fd245a",
+      "preprocessing": "共用 EXIF 校正與 RGB uint8；沿用官方 demo.py 預設，不 resize、不裁切；ToTensor (0–1)，ImageNet Normalize mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)",
+      "source_predictions": "results/pilot_cnndetection/predictions.csv",
+      "groups": {
+        "overall": {
+          "roc_auc": 0.8050625,
+          "official": {
+            "tp": 4,
+            "fp": 1,
+            "tn": 199,
+            "fn": 396,
+            "tpr": 0.01,
+            "tnr": 0.995,
+            "balanced_accuracy": 0.5025
+          },
+          "pilot_candidate": {
+            "tp": 310,
+            "fp": 46,
+            "tn": 154,
+            "fn": 90,
+            "tpr": 0.775,
+            "tnr": 0.77,
+            "balanced_accuracy": 0.7725
+          }
+        },
+        "140k": {
+          "roc_auc": 0.9415,
+          "official": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 100,
+            "fn": 196,
+            "tpr": 0.02,
+            "tnr": 1.0,
+            "balanced_accuracy": 0.51
+          },
+          "pilot_candidate": {
+            "tp": 182,
+            "fp": 11,
+            "tn": 89,
+            "fn": 18,
+            "tpr": 0.91,
+            "tnr": 0.89,
+            "balanced_accuracy": 0.9
+          }
+        },
+        "DFF": {
+          "roc_auc": 0.6534,
+          "official": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 99,
+            "fn": 200,
+            "tpr": 0.0,
+            "tnr": 0.99,
+            "balanced_accuracy": 0.495
+          },
+          "pilot_candidate": {
+            "tp": 128,
+            "fp": 35,
+            "tn": 65,
+            "fn": 72,
+            "tpr": 0.64,
+            "tnr": 0.65,
+            "balanced_accuracy": 0.645
+          }
+        }
+      }
+    },
+    "syntheticsight": {
+      "candidate_threshold": 0.10341185331344604,
+      "youden_j": 0.525,
+      "official_threshold": 0.51,
+      "weights_id": "SyntheticSight final epoch=13; sha256:d9a7fd6a692c942b550f9848500dc3ffb10d5809cb0d0091990648bf369ad21c",
+      "preprocessing": "{\"input\": \"RGB uint8; shared loader handles EXIF\", \"resize\": [224, 224], \"interpolation\": \"PIL bilinear\", \"crop\": null, \"scale\": \"1/255\", \"mean\": [0.485, 0.456, 0.406], \"std\": [0.229, 0.224, 0.225]}",
+      "source_predictions": "results/pilot_syntheticsight/predictions.csv",
+      "groups": {
+        "overall": {
+          "roc_auc": 0.8516875,
+          "official": {
+            "tp": 240,
+            "fp": 19,
+            "tn": 181,
+            "fn": 160,
+            "tpr": 0.6,
+            "tnr": 0.905,
+            "balanced_accuracy": 0.7525
+          },
+          "pilot_candidate": {
+            "tp": 264,
+            "fp": 27,
+            "tn": 173,
+            "fn": 136,
+            "tpr": 0.66,
+            "tnr": 0.865,
+            "balanced_accuracy": 0.7625
+          }
+        },
+        "140k": {
+          "roc_auc": 0.99995,
+          "official": {
+            "tp": 200,
+            "fp": 1,
+            "tn": 99,
+            "fn": 0,
+            "tpr": 1.0,
+            "tnr": 0.99,
+            "balanced_accuracy": 0.995
+          },
+          "pilot_candidate": {
+            "tp": 200,
+            "fp": 1,
+            "tn": 99,
+            "fn": 0,
+            "tpr": 1.0,
+            "tnr": 0.99,
+            "balanced_accuracy": 0.995
+          }
+        },
+        "DFF": {
+          "roc_auc": 0.5504,
+          "official": {
+            "tp": 40,
+            "fp": 18,
+            "tn": 82,
+            "fn": 160,
+            "tpr": 0.2,
+            "tnr": 0.82,
+            "balanced_accuracy": 0.51
+          },
+          "pilot_candidate": {
+            "tp": 64,
+            "fp": 26,
+            "tn": 74,
+            "fn": 136,
+            "tpr": 0.32,
+            "tnr": 0.74,
+            "balanced_accuracy": 0.53
+          }
+        }
+      }
+    },
+    "univfd": {
+      "candidate_threshold": 0.014538735151290894,
+      "youden_j": 0.5875,
+      "official_threshold": 0.5,
+      "weights_id": "univfd-head-477100745713-clipL14-b8cca3fd41ae",
+      "preprocessing": "官方 validate.py：CenterCrop(224)，不 resize；ToTensor 後以 CLIP mean/std 正規化",
+      "source_predictions": "results/pilot_univfd/predictions.csv",
+      "groups": {
+        "overall": {
+          "roc_auc": 0.8798875,
+          "official": {
+            "tp": 145,
+            "fp": 4,
+            "tn": 196,
+            "fn": 255,
+            "tpr": 0.3625,
+            "tnr": 0.98,
+            "balanced_accuracy": 0.67125
+          },
+          "pilot_candidate": {
+            "tp": 349,
+            "fp": 57,
+            "tn": 143,
+            "fn": 51,
+            "tpr": 0.8725,
+            "tnr": 0.715,
+            "balanced_accuracy": 0.79375
+          }
+        },
+        "140k": {
+          "roc_auc": 0.87915,
+          "official": {
+            "tp": 68,
+            "fp": 3,
+            "tn": 97,
+            "fn": 132,
+            "tpr": 0.34,
+            "tnr": 0.97,
+            "balanced_accuracy": 0.655
+          },
+          "pilot_candidate": {
+            "tp": 179,
+            "fp": 29,
+            "tn": 71,
+            "fn": 21,
+            "tpr": 0.895,
+            "tnr": 0.71,
+            "balanced_accuracy": 0.8025
+          }
+        },
+        "DFF": {
+          "roc_auc": 0.8779,
+          "official": {
+            "tp": 77,
+            "fp": 1,
+            "tn": 99,
+            "fn": 123,
+            "tpr": 0.385,
+            "tnr": 0.99,
+            "balanced_accuracy": 0.6875
+          },
+          "pilot_candidate": {
+            "tp": 170,
+            "fp": 28,
+            "tn": 72,
+            "fn": 30,
+            "tpr": 0.85,
+            "tnr": 0.72,
+            "balanced_accuracy": 0.7849999999999999
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "experiment": "performance",
+  "model": "syntheticsight",
+  "device": "cpu",
+  "manifest": "data/test_manifest.csv",
+  "split": "test",
+  "sample_count": 2500,
+  "threshold": 0.10341185331344604,
+  "python_version": "3.11.15",
+  "weights_id": "SyntheticSight final epoch=13; sha256:d9a7fd6a692c942b550f9848500dc3ffb10d5809cb0d0091990648bf369ad21c",
+  "weights_path": "weights/syntheticsight.pth",
+  "preprocessing": "{\"input\": \"RGB uint8; shared loader handles EXIF\", \"resize\": [224, 224], \"interpolation\": \"PIL bilinear\", \"crop\": null, \"scale\": \"1/255\", \"mean\": [0.485, 0.456, 0.406], \"std\": [0.229, 0.224, 0.225]}",
+  "threshold_source": "Pilot Youden's J, higher threshold on ties, score_fake >= threshold",
+  "torch_version": "2.15.0",
+  "derived_from": "../syntheticsight/predictions.csv",
+  "source_predictions_sha256": "7a5553f2d317bb582fa508e8b72178654e63cb4ca03207b587f365b74f2ce65f",
+  "threshold_selection_file": "../pilot_thresholds_youden.json",
+  "threshold_selection_manifest_sha256": "e55fa64c5903d6e47969de0e13fdf51cdfe21715b4dec09f8b0e9416c5da8c48",
+  "test_manifest_sha256": "3d55a9c41e66b9c26976cafd39484ca2a512effecdb8055da11767a67fd03867"
+}

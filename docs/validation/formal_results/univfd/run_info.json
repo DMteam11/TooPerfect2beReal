@@ -1,0 +1,15 @@
+{
+  "experiment": "performance",
+  "model": "univfd",
+  "device": "cpu",
+  "manifest": "data/test_manifest.csv",
+  "split": "test",
+  "sample_count": 2500,
+  "threshold": 0.5,
+  "python_version": "3.11.15",
+  "weights_id": "univfd-head-477100745713-clipL14-b8cca3fd41ae",
+  "weights_path": "weights/univfd_fc_weights.pth",
+  "preprocessing": "官方 validate.py：CenterCrop(224)，不 resize；ToTensor 後以 CLIP mean/std 正規化",
+  "threshold_source": "官方 validate.py：sigmoid(fake logit) 以 0.5 判斷真假",
+  "torch_version": "2.15.0"
+}

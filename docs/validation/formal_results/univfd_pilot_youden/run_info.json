@@ -1,0 +1,20 @@
+{
+  "experiment": "performance",
+  "model": "univfd",
+  "device": "cpu",
+  "manifest": "data/test_manifest.csv",
+  "split": "test",
+  "sample_count": 2500,
+  "threshold": 0.014538735151290894,
+  "python_version": "3.11.15",
+  "weights_id": "univfd-head-477100745713-clipL14-b8cca3fd41ae",
+  "weights_path": "weights/univfd_fc_weights.pth",
+  "preprocessing": "官方 validate.py：CenterCrop(224)，不 resize；ToTensor 後以 CLIP mean/std 正規化",
+  "threshold_source": "Pilot Youden's J, higher threshold on ties, score_fake >= threshold",
+  "torch_version": "2.15.0",
+  "derived_from": "../univfd/predictions.csv",
+  "source_predictions_sha256": "c02a7c23aed3c1d2a581c5ecdd26029923debcccf9f23af82753874a8b602e28",
+  "threshold_selection_file": "../pilot_thresholds_youden.json",
+  "threshold_selection_manifest_sha256": "e55fa64c5903d6e47969de0e13fdf51cdfe21715b4dec09f8b0e9416c5da8c48",
+  "test_manifest_sha256": "3d55a9c41e66b9c26976cafd39484ca2a512effecdb8055da11767a67fd03867"
+}

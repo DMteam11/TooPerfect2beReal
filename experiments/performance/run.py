@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import time
 from collections import defaultdict
 from pathlib import Path
 
@@ -29,7 +30,11 @@ def run(model: FaceDetector, samples: list[Sample], output_dir: Path) -> None:
         raise ValueError("效能實驗至少需要一張影像")
     output_dir.mkdir(parents=True, exist_ok=True)
     rows: list[dict] = []
-    for sample in samples:
+    total = len(samples)
+    start_time = time.monotonic()
+    last_update = start_time
+    print(f"開始推論：{model.name} / {total} 張", flush=True)
+    for index, sample in enumerate(samples, start=1):
         image = load_rgb_image(sample.path)
         score = float(model.score_fake(image))
         try:
@@ -48,6 +53,16 @@ def run(model: FaceDetector, samples: list[Sample], output_dir: Path) -> None:
             "threshold": model.threshold,
             "predicted_label": predicted_label,
         })
+        now = time.monotonic()
+        if index == 1 or index == total or index % 100 == 0 or now - last_update >= 10:
+            elapsed = now - start_time
+            remaining = elapsed / index * (total - index)
+            print(
+                f"{model.name}：{index}/{total} ({index / total:.1%})"
+                f" | 已用 {elapsed:.0f} 秒 | 預估剩餘 {remaining:.0f} 秒",
+                flush=True,
+            )
+            last_update = now
 
     # 每個模型每張圖一列。跨模型彙整用 (model, sample_id)，接特徵表用 sample_id。
     with (output_dir / "predictions.csv").open("w", newline="", encoding="utf-8") as file:

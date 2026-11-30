@@ -1,0 +1,15 @@
+{
+  "experiment": "performance",
+  "model": "syntheticsight",
+  "device": "cpu",
+  "manifest": "data/test_manifest.csv",
+  "split": "test",
+  "sample_count": 2500,
+  "threshold": 0.51,
+  "python_version": "3.11.15",
+  "weights_id": "SyntheticSight final epoch=13; sha256:d9a7fd6a692c942b550f9848500dc3ffb10d5809cb0d0091990648bf369ad21c",
+  "weights_path": "weights/syntheticsight.pth",
+  "preprocessing": "{\"input\": \"RGB uint8; shared loader handles EXIF\", \"resize\": [224, 224], \"interpolation\": \"PIL bilinear\", \"crop\": null, \"scale\": \"1/255\", \"mean\": [0.485, 0.456, 0.406], \"std\": [0.229, 0.224, 0.225]}",
+  "threshold_source": "Official final checkpoint: validation Fake F1 selection; threshold=0.51",
+  "torch_version": "2.15.0"
+}

@@ -1,0 +1,15 @@
+{
+  "experiment": "performance",
+  "model": "cnndetection",
+  "device": "cpu",
+  "manifest": "data/test_manifest.csv",
+  "split": "test",
+  "sample_count": 2500,
+  "threshold": 0.5,
+  "python_version": "3.11.15",
+  "weights_id": "blur_jpg_prob0.5.pth sha256:3533f3e58a3b82215f21197f2faf4e99b911ec42a4a6e2d7823e04d5f3fd245a",
+  "weights_path": "weights/blur_jpg_prob0.5.pth",
+  "preprocessing": "共用 EXIF 校正與 RGB uint8；沿用官方 demo.py 預設，不 resize、不裁切；ToTensor (0–1)，ImageNet Normalize mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)",
+  "threshold_source": "CNNDetection demo_dir.py 的 0.5；等於門檻時依共用規格判為假圖（>=）",
+  "torch_version": "2.15.0"
+}
