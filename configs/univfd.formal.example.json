@@ -1,0 +1,9 @@
+{
+  "experiment": "performance",
+  "model": "univfd",
+  "weights": "weights/univfd_fc_weights.pth",
+  "device": "cpu",
+  "manifest": "data/test_manifest.csv",
+  "split": "test",
+  "output_dir": "results/formal_univfd"
+}

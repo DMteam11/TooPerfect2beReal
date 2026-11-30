@@ -1,0 +1,9 @@
+{
+  "experiment": "performance",
+  "model": "cnndetection",
+  "weights": "weights/blur_jpg_prob0.5.pth",
+  "device": "cpu",
+  "manifest": "data/test_manifest.csv",
+  "split": "test",
+  "output_dir": "results/formal_cnndetection"
+}

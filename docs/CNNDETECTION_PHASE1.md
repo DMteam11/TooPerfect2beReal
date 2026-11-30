@@ -73,4 +73,4 @@ upstream_real,real.png,0,cnndetection_examples,smoke,
 upstream_fake,fake.png,1,cnndetection_examples,smoke,unknown
 ```
 
-共用 pilot 尚待 YUZI 的清單和影像。此環境的 PyTorch 構建含 MPS，但執行時回報無可用 MPS 裝置，本次結果因此來自 CPU。
+上述驗收環境的 PyTorch 含 MPS，但沒有可用裝置，因此使用 CPU。YUZI 的共用人臉 smoke 與 600 張 pilot 已另在 ARM64 CPU 完成，結果見 [三模型整合報告](PHASE1_INTEGRATION.md#yuzi-共用清單驗收與-pilot)。

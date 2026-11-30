@@ -6,7 +6,7 @@
 
 - 已完成：官方 final ResNet-50 checkpoint 接入、registry、設定範例、可微分輸出、可 hook 中間層、權重下載驗證工具、重疊檢查工具。
 - 已驗證：官方推論數值一致、CPU 分數與梯度驗收、逐圖 CSV 與執行紀錄輸出。
-- 尚待資料：YUZI 的真／假人臉共用小清單、140k train/validation 影像與對照清單。現有驗收使用人工像素測試圖，不能代表真實人臉效能，也不代表 DA 已完成團隊共同驗收。
+- 個別驗收使用人工像素測試圖。YUZI 的共用人臉 smoke 和 600 張 pilot 已由 DA 另行完成。[三模型整合報告](PHASE1_INTEGRATION.md#yuzi-共用清單驗收與-pilot)
 - 140k 重疊狀態：**未完成逐張核對**；已查明官方訓練／驗證範圍並備妥工具。無參考資料時，工具明確輸出 `unverified_no_reference`。
 
 ## 官方來源與模型設定
@@ -98,8 +98,7 @@ git -C ../SyntheticSight-upstream checkout 8d4c81c9f5cac65d66f2ddebd02f2111f0f1c
 python -m tools.verify_syntheticsight_upstream --upstream-root ../SyntheticSight-upstream --output results/syntheticsight_parity.json
 ```
 
-## 尚未完成的共同驗收
+## 後續查核
 
-1. YUZI 提供有真、假人臉的同一份共用小清單，以正式 adapter 重跑介面驗收及逐圖輸出。
-2. 取得官方 train/validation 影像或完整身分對照，產出實際重疊清單；未核實部分保留標記。
-3. DA 在團隊目標裝置／環境確認整合結果。尚未執行三模型比較、600 張 pilot、GPU 效能或第二階段 XAI。
+1. 取得官方 train/validation 影像或完整身分對照，產出實際重疊清單，未核實部分保留標記。
+2. DA 在團隊預定 GPU 環境確認三模型整合。第二階段的 XAI 工作見 [工作計畫](PHASE2_PLAN.md)。
