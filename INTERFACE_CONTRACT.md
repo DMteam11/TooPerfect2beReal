@@ -1,4 +1,4 @@
-# Interface Contract｜第一階段共用規格
+# Interface Contract｜兩階段共用規格
 
 這份文件定義資料、模型與結果如何接在一起。安裝、執行與交付步驟請看 [GUIDELINES.md](GUIDELINES.md)。
 
@@ -59,12 +59,36 @@
 
 `summary.json` 目前提供整體及來源別的樣本數、Accuracy、真人正確率和假圖召回率。缺少必要類別的指標用 `null`。正式指標及信賴區間由 YUZI 根據逐圖分數計算，分組 AUC 需要同時含真圖與假圖。`run_info.json` 記錄清單、切分、模型、裝置和門檻，正式模型另記權重、前處理、門檻來源與 PyTorch 版本。
 
-第二階段的特徵表以 `sample_id` 對接，一張圖只算一次，並用 `roi_failed` 保留臉部定位失敗。HSIANG 的 ROI／Mask 工具交給 DA 後，DA 負責特徵計算，YUZI 使用表格做統計。特徵欄位與統計程式由第二階段定義。
-
 ## 4. 第一階段驗收
 
 1. YUZI 提供包含真、假圖的同一份小清單。模型負責人逐一核對官方權重、前處理、真假分數方向與門檻來源。
 2. DA 用共用入口的 `--check-interface` 驗證真、假圖都能讀取和評分，分數與 fake logit 一致，單張與批次介面可用，且能取得輸入及至少一個中間層的梯度。再用正常執行模式確認三個模型能各自寫出相同欄位的逐圖結果。
 3. 各模型負責人記錄項目、權重版本、裝置、套件版本、候選層和測試結果，交 DA 整合。驗收用的幾張圖只用來確認介面，效能比較使用定版的獨立測試集。
 
-目前 workspace 已提供共用介面、demo 與驗收入口。三個正式 adapter、權重及正式資料仍由分工負責人接入。
+三個正式 adapter 已接入，共用 10 張 smoke 已通過，600 張 pilot 已完成推論。環境與結果見 [第一階段整合報告](docs/PHASE1_INTEGRATION.md#yuzi-共用清單驗收與-pilot)。
+
+## 5. 第二階段交付格式
+
+下列格式供第二階段實作。CSV 使用 UTF-8，樣本以定版清單的 `sample_id` 對接。跨機器依清單解析影像路徑，因為現有 `predictions.csv` 的 `path` 可能含執行者的絕對路徑。`label` 和分數方向沿用前述模型介面。布林欄填 `0` 或 `1`，無值的數字欄留空。各交付一併記錄設定及版本。
+
+### ROI 與遮罩
+
+HSIANG 交給 DA 的工具接收 `load_rgb_image(path)` 回傳的 RGB 影像，使用與該影像相同的 `H × W` 像素座標。原點在左上角，索引為 `[y, x]`。ROI 在各模型做裁切或縮放之前產生。每張圖回傳 `roi_failed` 和按區域名稱索引的布林遮罩，`True` 代表該區域內的像素。共用區域名稱為 `eyes`、`mouth`、`cheeks`、`skin`、`background`。保存遮罩時可用單通道 PNG，區域內為 `255`，區域外為 `0`。
+
+無法定位共用 ROI 時回傳 `roi_failed=1` 和空的遮罩集合。下游保留該 `sample_id` 與失敗標記，受影響的結果欄留空。HSIANG 和 DA 用同一小批 pilot 影像確認定位成功與失敗的行為，並記錄 ROI 設定版本。
+
+### 逐圖結果
+
+| 交付 | 主責與接收 | 最少欄位與列鍵 |
+| --- | --- | --- |
+| `predictions.csv` | DA → YUZI、WEI | 沿用第 3 節，每個 `(model, sample_id)` 一列，同一批三個模型的樣本集合一致。 |
+| `features.csv` | DA → YUZI | `sample_id,roi_failed,symmetry_score,skin_smoothness,texture_score`。每張圖一列。交付時記錄三個指標的算法、單位與數值方向。 |
+| `perturbations.csv` | HSIANG → DA、WEI | `sample_id,model,perturbation_id,region,method,strength,seed,roi_failed,score_original,score_modified,delta_score,threshold_id,threshold,label_flipped`。列鍵為 `(sample_id, model, perturbation_id, threshold_id)`。 |
+| `error_cases.csv` | YUZI → WEI | `sample_id,model,label,source,score_fake,threshold_id,threshold,predicted_label,error_type`。列鍵為 `(sample_id, model, threshold_id)`，`error_type` 填 `FP` 或 `FN`。 |
+| 熱圖索引 | WEI → HSIANG | 至少記錄 `sample_id,model,method,settings_id,artifact_path`。同一設定記錄目標 logit、層、baseline 或擾動參數，讓熱圖能對照遮擋分數。 |
+
+`delta_score = score_modified - score_original`。`label_flipped` 用同一門檻比較兩邊的分類，分類規則沿用 `score >= threshold`。同一樣本的相同擾動跨模型使用相同的 `perturbation_id`，以便比較；失敗的 ROI 擾動仍留列，受影響的結果欄留空。`threshold_id` 用 `official` 指官方門檻，經同意並列 pilot 候選時用 `pilot_youden`。候選與官方門檻都可用同一份原始分數在分析端計算。
+
+### 執行紀錄
+
+每次正式交付記錄程式 commit、清單檔名與 SHA-256、切分、影像版本、種子、裝置、模型權重版本、前處理和採用的門檻。以現有 `run_info.json` 為基礎，將尚未由 CLI 產生的欄位記在一併交付的執行紀錄。正式推論前確認三模型使用同一清單，並將所有結果放在可識別本次執行的共用位置。

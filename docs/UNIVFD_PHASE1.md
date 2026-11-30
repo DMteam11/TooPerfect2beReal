@@ -91,19 +91,19 @@ CUDA 上 batch 8 的 forward+backward 峰值為 4475 MiB，8 GB 顯卡可以承�
 
 - MPS（見第 2 節）
 - 真實人臉的效能與準確率：屬於第二階段與 YUZI 的工作
-- YUZI 真假人臉小清單的驗收：見第 6 節
+- YUZI 真假人臉小清單的後續共同驗收見第 6 節。
 
 ## 5. 交接
 
 - **DA**（spec 第 4 節第 3 項；分工表 UnivFD 共用驗收）：本記錄、權重版本與雜湊、前處理設定、可微分輸出與層資訊、`configs/univfd.interface.json`、`--check-interface` 與正常執行的輸出。
 - **WEI**（分工表 UnivFD 的 ViT Grad-CAM）：第 3 節的層名、形狀、Token 重排方式與梯度測例；特別注意 `resblocks.23` 沒有 patch 梯度。
 
-## 6. 待辦（YUZI 清單到位後）
+## 6. 後續共同驗收
 
-- 用 YUZI 的真假人臉小清單重跑 `--check-interface` 與正常執行模式（spec 第 4 節第 1、2 項），結果附在本記錄後面。
+- YUZI 的共用人臉 smoke 已在 ARM64 CPU 通過 `--check-interface` 和正常執行，並完成 600 張 pilot 推論。[三模型整合報告](PHASE1_INTEGRATION.md#yuzi-共用清單驗收與-pilot)
 
 ## 7. 工時（分工表：W1-W2 記錄投入與剩餘預估工時）
 
 - 今日投入：約 3 小時（估計；前段約 2 小時，後段約 1 小時）
-- Phase 1 剩餘：約 1 小時（推送後等 YUZI 清單，重跑 3.3、3.4，更新本記錄）
+- 第一階段當時預估剩餘工時約 1 小時，用於 YUZI 清單到位後的共同驗收。
 - Phase 2 預估：約 5 小時以上（依分工表 3/5 對 5/5 的比例粗估，尚未細分）
