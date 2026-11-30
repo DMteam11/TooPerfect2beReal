@@ -23,19 +23,19 @@ def _create_syntheticsight(*, weights_path: Path | None, device: str) -> FaceDet
     from models.syntheticsight import create_syntheticsight
 
     return create_syntheticsight(weights_path=weights_path, device=device)
-  
+
+
 def _create_univfd(*, weights_path: Path | None, device: str) -> FaceDetector:
     if weights_path is None:
         raise ValueError("univfd 需要指定 weights")
-        
     from models.univfd import UnivFDDetector
 
     return UnivFDDetector(weights_path=weights_path, device=device)
-  
+
+
 def _create_cnndetection(*, weights_path: Path | None, device: str) -> FaceDetector:
     if weights_path is None:
         raise ValueError("cnndetection 需要指定 weights")
-
     from models.cnndetection import CNNDetection
 
     return CNNDetection(weights_path=weights_path, device=device)
