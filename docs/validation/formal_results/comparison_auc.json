@@ -1,0 +1,62 @@
+{
+  "description": "ROC-AUC by manifest comparison; fake is positive; ties count half",
+  "results": [
+    {
+      "model": "cnndetection",
+      "manifest": "data/test_manifest.csv",
+      "manifest_sha256": "3d55a9c41e66b9c26976cafd39484ca2a512effecdb8055da11767a67fd03867",
+      "predictions": "docs/validation/formal_results/cnndetection/predictions.csv",
+      "predictions_sha256": "7ea2bff8730917c19a699884f08716131e6ecca229db927d6fc9307ca9b69307",
+      "groups": {
+        "DFF": {
+          "real": 500,
+          "fake": 1000,
+          "roc_auc": 0.600102
+        },
+        "GAN": {
+          "real": 500,
+          "fake": 500,
+          "roc_auc": 0.912708
+        }
+      }
+    },
+    {
+      "model": "syntheticsight",
+      "manifest": "data/test_manifest.csv",
+      "manifest_sha256": "3d55a9c41e66b9c26976cafd39484ca2a512effecdb8055da11767a67fd03867",
+      "predictions": "docs/validation/formal_results/syntheticsight/predictions.csv",
+      "predictions_sha256": "7a5553f2d317bb582fa508e8b72178654e63cb4ca03207b587f365b74f2ce65f",
+      "groups": {
+        "DFF": {
+          "real": 500,
+          "fake": 1000,
+          "roc_auc": 0.516642
+        },
+        "GAN": {
+          "real": 500,
+          "fake": 500,
+          "roc_auc": 1.0
+        }
+      }
+    },
+    {
+      "model": "univfd",
+      "manifest": "data/test_manifest.csv",
+      "manifest_sha256": "3d55a9c41e66b9c26976cafd39484ca2a512effecdb8055da11767a67fd03867",
+      "predictions": "docs/validation/formal_results/univfd/predictions.csv",
+      "predictions_sha256": "c02a7c23aed3c1d2a581c5ecdd26029923debcccf9f23af82753874a8b602e28",
+      "groups": {
+        "DFF": {
+          "real": 500,
+          "fake": 1000,
+          "roc_auc": 0.846074
+        },
+        "GAN": {
+          "real": 500,
+          "fake": 500,
+          "roc_auc": 0.903212
+        }
+      }
+    }
+  ]
+}

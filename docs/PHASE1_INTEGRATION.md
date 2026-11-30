@@ -42,6 +42,8 @@ done
 
 圖左的 140k 包含 100 張 FFHQ 真人與 200 張 StyleGAN 假圖；DFF 包含 100 張 wiki 真人和各 100 張 text2img、inpainting 假圖。兩組 AUC 使用各組真人作對照。圖右使用全部 400 假／200 真，斜線柱為真人被判為假圖的比例。圖中的 SyntheticSight 140k AUC 四捨五入為 1.000，實際為 0.99995。
 
+正式 test 已另依 manifest 的 `comparison` 分組計算 ROC-AUC，表格、分析圖及可重算指令見 [正式測試結果](validation/formal_results/README.md)。
+
 ### 官方門檻下的 pilot
 
 | 模型 | 門檻 | 判對／總數 | 假圖召回 | 真人判對 | 140k AUC | DFF AUC |
