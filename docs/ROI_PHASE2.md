@@ -39,6 +39,16 @@
 - 有 6 張只超出 1–3 像素（`text2img_3e8687e2cc`、`inpainting_0a16c2e2ed`、`inpainting_ea3b6e0d2a`、`inpainting_c4c0c17802`、`inpainting_e6e4e34dd6`、`inpainting_4a4f720181`），這些屬於規則下的失敗，但臉幾乎都在畫面內。
 - 1 張（`inpainting_917cb0f3f7`）為側臉，偵測不到臉。
 
+## 2.5 遮罩格式與座標（spec 第 5 節）
+
+- **輸入**：`load_rgb_image(path)` 回傳的 RGB 影像。
+- **座標**：與該影像相同的 `H × W` 像素座標，原點在左上角，索引為 `[y, x]`。
+- **輸出**：`roi_failed`（0 或 1），以及按區域名稱索引的布林遮罩 `masks[name]`，`dtype=bool`、形狀為 `(H, W)`，`True` 代表該區域內的像素。
+- **區域名稱**：`eyes`、`mouth`、`cheeks`、`skin`、`background`，沒有其他鍵。
+- **失敗時**：`roi_failed=1`，`masks` 為空。
+- **PNG**：spec 允許以單通道 PNG 保存（區域內 255、區域外 0）。`roi.py` 的 `--save-png` 選項可以產生，但只用於目視檢查，不作為交付內容。
+- **產生時機**：在各模型裁切或縮放之前產生。
+
 ## 3. 我們自己決定的內容（spec 未規定）
 
 1. **關鍵點**：`face_alignment`，CPU，`face_detector="sfd"`，`flip_input=False`，`compile=False`，偵測時大圖縮到最長邊 800，只取最大的臉（與 YUZI 的 `Landmarker` 一致）。
