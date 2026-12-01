@@ -225,7 +225,7 @@ def main(argv: list[str] | None = None) -> None:
     import torch
 
     started = time.time()
-    failed, control_failed, digests = [], {}, []
+    failed, control_failed, control_excluded, digests = [], {}, {}, []
     ok = 0
     for s in samples:
         digests.append((s.sample_id, _sha256_file(s.path)))
@@ -236,7 +236,8 @@ def main(argv: list[str] | None = None) -> None:
             continue
         ok += 1
         for name, reason in res.control_failures:
-            control_failed[name] = control_failed.get(name, 0) + 1
+            bucket = control_excluded if reason == "excluded" else control_failed
+            bucket[name] = bucket.get(name, 0) + 1
         if args.save_png:
             from PIL import Image as _Image
 
@@ -268,6 +269,7 @@ def main(argv: list[str] | None = None) -> None:
         "roi_failed": len(failed),
         "failure_reasons": reasons,
         "failed_samples": failed,
+        "control_excluded_by_region": control_excluded,
         "control_failures_by_region": control_failed,
         "elapsed_seconds": round(time.time() - started, 1),
     }
