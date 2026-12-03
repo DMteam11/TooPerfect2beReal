@@ -1,0 +1,64 @@
+{
+  "created": "2026-12-03T14:46:25+00:00",
+  "manifest": "data/test_manifest.csv",
+  "manifest_sha256": "9e6baad7953c49fdf86777b4306cedd292b5ced59dd4f7191cb6fc283c3c4e6f",
+  "predictions": {
+    "cnndetection/official": {
+      "path": "docs/validation/formal_results/cnndetection/predictions.csv",
+      "sha256": "c46de091f3adfe156e3b572f02bed86585b28ac5f23aa1e497bb85c80217a614"
+    },
+    "cnndetection/pilot_youden": {
+      "path": "docs/validation/formal_results/cnndetection_pilot_youden/predictions.csv",
+      "sha256": "2db2040355bd608d257095e689c33350ec0bbec7d1c47fc0d98fb489873c6380"
+    },
+    "syntheticsight/official": {
+      "path": "docs/validation/formal_results/syntheticsight/predictions.csv",
+      "sha256": "54b0545a9b0df149982808d0ecd52a8f641fcf1f4299d575bf1e27647dfc7b17"
+    },
+    "syntheticsight/pilot_youden": {
+      "path": "docs/validation/formal_results/syntheticsight_pilot_youden/predictions.csv",
+      "sha256": "bf80d3ce5d8aafd61fcf2a962208b875aebcac40b6db3afea8ff6e0f2e393a2e"
+    },
+    "univfd/official": {
+      "path": "docs/validation/formal_results/univfd/predictions.csv",
+      "sha256": "9cd1b052b238f1d17e6429fc4fc11167c702aa481ff56cf1102f1af5568afcfa"
+    },
+    "univfd/pilot_youden": {
+      "path": "docs/validation/formal_results/univfd_pilot_youden/predictions.csv",
+      "sha256": "17c25cac8994746aeea93ca7620b68d2bd7db193bc2e1ea7183e0c88aa8ae9e8"
+    }
+  },
+  "bootstrap": 2000,
+  "seed": 2026,
+  "ci": "percentile 95%; cluster bootstrap on identity_key; 140k stratified by subset",
+  "prediction_rule": "score_fake >= threshold",
+  "positive_class": "fake (label 1)",
+  "auc_ties": "counted as half (sklearn roc_auc_score)",
+  "groups": {
+    "GAN": [
+      "ffhq",
+      "stylegan"
+    ],
+    "DFF_text2img": [
+      "wiki",
+      "text2img"
+    ],
+    "DFF_inpainting": [
+      "wiki",
+      "inpainting"
+    ],
+    "DFF_all": [
+      "wiki",
+      "text2img",
+      "inpainting"
+    ],
+    "overall": [
+      "ffhq",
+      "stylegan",
+      "wiki",
+      "text2img",
+      "inpainting"
+    ]
+  },
+  "wiki420": "wiki restricted to originals with chroma subsampling 4:2:0"
+}
