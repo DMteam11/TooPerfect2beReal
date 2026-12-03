@@ -1,0 +1,15 @@
+{
+  "created": "2026-12-03T15:36:08+00:00",
+  "manifest": "data/test_manifest.csv",
+  "manifest_sha256": "9e6baad7953c49fdf86777b4306cedd292b5ced59dd4f7191cb6fc283c3c4e6f",
+  "roi_tool": "experiments/occlusion/roi.py (roi_v1)",
+  "limit": null,
+  "yaw": "nose tip 30 vs jaw 0/16 distance ratio",
+  "roll": "eye-centre line angle",
+  "thresholds": [
+    10,
+    15,
+    20
+  ],
+  "roll_max": 15.0
+}

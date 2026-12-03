@@ -66,23 +66,25 @@
 
 ## 模型間 AUC 差（配對 bootstrap）
 
-| 組別 | A − B | 差 [95% CI] | bootstrap p |
-|---|---|---|---|
-| GAN | cnndetection − syntheticsight | -0.087 [-0.104, -0.071] | 0.000 |
-| GAN | cnndetection − univfd | +0.009 [-0.013, +0.034] | 0.438 |
-| GAN | syntheticsight − univfd | +0.097 [+0.080, +0.116] | 0.000 |
-| DFF_text2img | cnndetection − syntheticsight | +0.043 [+0.004, +0.082] | 0.031 |
-| DFF_text2img | cnndetection − univfd | -0.279 [-0.316, -0.240] | 0.000 |
-| DFF_text2img | syntheticsight − univfd | -0.321 [-0.366, -0.279] | 0.000 |
-| DFF_inpainting | cnndetection − syntheticsight | +0.124 [+0.092, +0.155] | 0.000 |
-| DFF_inpainting | cnndetection − univfd | -0.213 [-0.239, -0.185] | 0.000 |
-| DFF_inpainting | syntheticsight − univfd | -0.337 [-0.369, -0.306] | 0.000 |
-| DFF_all | cnndetection − syntheticsight | +0.083 [+0.052, +0.115] | 0.000 |
-| DFF_all | cnndetection − univfd | -0.246 [-0.274, -0.219] | 0.000 |
-| DFF_all | syntheticsight − univfd | -0.329 [-0.360, -0.300] | 0.000 |
-| overall | cnndetection − syntheticsight | -0.052 [-0.069, -0.035] | 0.000 |
-| overall | cnndetection − univfd | -0.134 [-0.154, -0.116] | 0.000 |
-| overall | syntheticsight − univfd | -0.082 [-0.099, -0.066] | 0.000 |
+p 值的解析度是 1/2000；bootstrap 中沒有任何一次方向相反時記為「< 0.001」。Holm 校正針對 5 個組別 × 3 組模型配對共 15 個比較。
+
+| 組別 | A − B | 差 [95% CI] | bootstrap p | Holm p |
+|---|---|---|---|---|
+| GAN | cnndetection − syntheticsight | -0.087 [-0.104, -0.071] | < 0.001 | < 0.001 |
+| GAN | cnndetection − univfd | +0.009 [-0.013, +0.034] | 0.438 | 0.438 |
+| GAN | syntheticsight − univfd | +0.097 [+0.080, +0.116] | < 0.001 | < 0.001 |
+| DFF_text2img | cnndetection − syntheticsight | +0.043 [+0.004, +0.082] | 0.031 | 0.062 |
+| DFF_text2img | cnndetection − univfd | -0.279 [-0.316, -0.240] | < 0.001 | < 0.001 |
+| DFF_text2img | syntheticsight − univfd | -0.321 [-0.366, -0.279] | < 0.001 | < 0.001 |
+| DFF_inpainting | cnndetection − syntheticsight | +0.124 [+0.092, +0.155] | < 0.001 | < 0.001 |
+| DFF_inpainting | cnndetection − univfd | -0.213 [-0.239, -0.185] | < 0.001 | < 0.001 |
+| DFF_inpainting | syntheticsight − univfd | -0.337 [-0.369, -0.306] | < 0.001 | < 0.001 |
+| DFF_all | cnndetection − syntheticsight | +0.083 [+0.052, +0.115] | < 0.001 | < 0.001 |
+| DFF_all | cnndetection − univfd | -0.246 [-0.274, -0.219] | < 0.001 | < 0.001 |
+| DFF_all | syntheticsight − univfd | -0.329 [-0.360, -0.300] | < 0.001 | < 0.001 |
+| overall | cnndetection − syntheticsight | -0.052 [-0.069, -0.035] | < 0.001 | < 0.001 |
+| overall | cnndetection − univfd | -0.134 [-0.154, -0.116] | < 0.001 | < 0.001 |
+| overall | syntheticsight − univfd | -0.082 [-0.099, -0.066] | < 0.001 | < 0.001 |
 
 ## FP/FN 數量（error_cases.csv）
 

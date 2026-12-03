@@ -17,6 +17,7 @@
                             Mann-Whitney U、Cliff's delta [95% CI]；wiki vs inpainting 另做配對 Wilcoxon
     confounds.csv           特徵與 upscale（DFF 放大倍率）、原圖 JPEG 品質的 Spearman
     score_correlation.csv   三模型 score_fake 與特徵的 Spearman（在每個 subset 內，Holm 校正）
+    within_source_frontal.csv   （有 --pose 時）只看正臉的同來源比較
     violin_<feature>.png    五個 subset 的 violin plot
     summary.md              報告用的主要表格
     run_info.json           輸入檔 SHA-256 與設定
@@ -188,12 +189,21 @@ def main() -> None:
     ap.add_argument("--bootstrap", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--no-plots", action="store_true")
+    ap.add_argument("--pose", default=None,
+                    help="experiments.features.pose 的 pose.csv；提供時加做姿勢干擾檢查與只看正臉的同來源比較")
     args = ap.parse_args()
     rng = np.random.default_rng(args.seed)
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
     df, features, files = load(args)
     df["family"] = df.subset.map(FAMILY)
+    if args.pose:
+        pp = Path(args.pose)
+        pp = pp if pp.is_absolute() else ROOT / pp
+        pose = pd.read_csv(pp)[["sample_id", "yaw_dev", "roll_deg", "pose_ok_15"]]
+        df = df.merge(pose, on="sample_id", how="left")
+        df["abs_roll"] = df.roll_deg.abs()
+        files["pose"] = {"path": str(args.pose), "sha256": sha256(pp)}
 
     # ---- missingness
     miss = []
@@ -257,6 +267,25 @@ def main() -> None:
         ws["paired_p_holm"] = holm(ws.paired_wilcoxon_p)
     ws.to_csv(out / "within_source.csv", index=False)
 
+    # ---- same comparison on frontal faces only (pose_ok_15 == 1)
+    ws_pose = pd.DataFrame()
+    if args.pose:
+        rows_p = []
+        fr = df[df.pose_ok_15 == 1]
+        for comp, a, b in WITHIN:
+            for f in features:
+                x = fr.loc[fr.subset == b, f].dropna().to_numpy()
+                y = fr.loc[fr.subset == a, f].dropna().to_numpy()
+                if len(x) < 2 or len(y) < 2:
+                    continue
+                lo, hi = boot_delta(x, y, args.bootstrap, rng)
+                rows_p.append(dict(comparison=f"{a} vs {b}", feature=f, n_real=len(y), n_fake=len(x),
+                                   mwu_p=stats.mannwhitneyu(x, y, alternative="two-sided").pvalue,
+                                   cliffs_delta_fake_vs_real=cliffs_delta(x, y), delta_ci_low=lo, delta_ci_high=hi))
+        ws_pose = pd.DataFrame(rows_p)
+        ws_pose["mwu_p_holm"] = holm(ws_pose.mwu_p)
+        ws_pose.to_csv(out / "within_source_frontal.csv", index=False)
+
     # ---- confounds: upscaling (DFF crops) and original JPEG quality (wiki)
     cf = []
     for f in features:
@@ -265,6 +294,12 @@ def main() -> None:
             if len(g) > 10:
                 r = stats.spearmanr(g[f], g.upscale)
                 cf.append(dict(feature=f, subset=s, covariate="upscale", rho=r.statistic, p=r.pvalue, n=len(g)))
+        for cov in (("yaw_dev", "abs_roll") if args.pose else ()):
+            for s_ in SUBSETS:
+                g = df[df.subset == s_][[f, cov]].dropna()
+                if len(g) > 10:
+                    r = stats.spearmanr(g[f], g[cov])
+                    cf.append(dict(feature=f, subset=s_, covariate=cov, rho=r.statistic, p=r.pvalue, n=len(g)))
         g = df[df.subset == "wiki"][[f, "jpeg_q_est"]].dropna()
         if len(g) > 10:
             r = stats.spearmanr(g[f], g.jpeg_q_est)
@@ -292,7 +327,7 @@ def main() -> None:
         for f in features:
             violin(df, f, out)
 
-    write_summary(miss, fisher, kw, ws, cf, sc, features, out)
+    write_summary(miss, fisher, kw, ws, cf, sc, features, out, ws_pose)
     (out / "run_info.json").write_text(json.dumps(dict(
         created=datetime.now(timezone.utc).isoformat(timespec="seconds"), inputs=files,
         features=features, bootstrap=args.bootstrap, seed=args.seed,
@@ -303,7 +338,7 @@ def main() -> None:
     print(f"輸出：{out.relative_to(ROOT).as_posix()}/")
 
 
-def write_summary(miss, fisher, kw, ws, cf, sc, features, out):
+def write_summary(miss, fisher, kw, ws, cf, sc, features, out, ws_pose=None):
     L = ["# 臉部特徵統計（正式 test）", "", "## ROI 定位失敗", "",
          miss[["subset", "n", "roi_failed", "roi_failed_rate"]].round(3).to_markdown(index=False), "",
          pd.DataFrame(fisher).round(4).to_markdown(index=False), "",
@@ -314,6 +349,13 @@ def write_summary(miss, fisher, kw, ws, cf, sc, features, out):
     for _, r in ws.iterrows():
         L.append(f"| {r.comparison} | {r.feature} | {r.direction} | {r.median_real:.4g} → {r.median_fake:.4g} | "
                  f"{r.cliffs_delta_fake_vs_real:+.3f} [{r.delta_ci_low:+.3f}, {r.delta_ci_high:+.3f}] | {r.mwu_p_holm:.3g} |")
+    if ws_pose is not None and len(ws_pose):
+        L += ["", "## 同來源比較：只看正臉（pose_ok_15）", "",
+              "若這裡的效果量明顯小於上表，代表上表的差異有一部分來自頭部姿勢。", "",
+              "| 比較 | 特徵 | n real / fake | Cliff's δ [95% CI] | MWU p (Holm) |", "|---|---|---|---|---|"]
+        for _, r in ws_pose.iterrows():
+            L.append(f"| {r.comparison} | {r.feature} | {r.n_real} / {r.n_fake} | {r.cliffs_delta_fake_vs_real:+.3f} "
+                     f"[{r.delta_ci_low:+.3f}, {r.delta_ci_high:+.3f}] | {r.mwu_p_holm:.3g} |")
     fam = kw[kw.level == "family"]
     L += ["", "## Kruskal-Wallis（真人／GAN／Diffusion）", "",
           fam[["feature", "H", "p_holm", "epsilon_sq", "median_real", "median_GAN", "median_diffusion"]]

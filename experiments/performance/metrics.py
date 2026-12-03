@@ -204,7 +204,14 @@ def main() -> None:
 
     long = pd.DataFrame(rows)
     long.to_csv(out / "metrics_long.csv", index=False)
-    pd.DataFrame(diffs).to_csv(out / "auc_differences.csv", index=False)
+    diffs = pd.DataFrame(diffs)
+    # Holm over the 15 main comparisons (5 groups x 3 pairs); the wiki420 checks separately
+    main = ~diffs.group.str.endswith("_wiki420")
+    diffs["p_holm"] = np.nan
+    diffs.loc[main, "p_holm"] = holm(diffs.loc[main, "bootstrap_p"].to_numpy())
+    diffs.loc[~main, "p_holm"] = holm(diffs.loc[~main, "bootstrap_p"].to_numpy())
+    diffs["p_resolution"] = 1 / args.bootstrap
+    diffs.to_csv(out / "auc_differences.csv", index=False)
 
     # FP/FN list (contract §5) + extra columns WEI can sort / filter on
     err = []
@@ -222,7 +229,7 @@ def main() -> None:
                                         ascending=[True, True, True, False])
     err.to_csv(out / "error_cases.csv", index=False, float_format="%.17g")
 
-    write_summary(long, pd.DataFrame(diffs), err, out)
+    write_summary(long, diffs, err, out, args.bootstrap)
     (out / "run_info.json").write_text(json.dumps(dict(
         created=datetime.now(timezone.utc).isoformat(timespec="seconds"),
         manifest=args.manifest, manifest_sha256=sha256(manifest_path), predictions=files,
@@ -234,11 +241,25 @@ def main() -> None:
     print(f"\n輸出：{out.relative_to(ROOT).as_posix()}/")
 
 
+def holm(p: np.ndarray) -> np.ndarray:
+    order = np.argsort(p)
+    adj, running = np.empty(len(p)), 0.0
+    for rank, i in enumerate(order):
+        running = max(running, (len(p) - rank) * p[i])
+        adj[i] = min(1.0, running)
+    return adj
+
+
+def fmt_p(p: float, B: int) -> str:
+    """A bootstrap p of 0 only means 'smaller than the resolution 1/B'."""
+    return f"< {max(1 / B, 0.001):.3g}" if p < max(1 / B, 0.001) else f"{p:.3f}"
+
+
 def fmt(r) -> str:
     return f"{r.estimate:.3f} [{r.ci_low:.3f}, {r.ci_high:.3f}]"
 
 
-def write_summary(long: pd.DataFrame, diffs: pd.DataFrame, err: pd.DataFrame, out: Path) -> None:
+def write_summary(long: pd.DataFrame, diffs: pd.DataFrame, err: pd.DataFrame, out: Path, B: int) -> None:
     lines = ["# 三模型效能（正式 test，2500 張）", "",
              "估計值 [95% CI]；CI 為以 identity_key 分群的 bootstrap。AUC、AP 與門檻無關。", ""]
     main_groups = ["GAN", "DFF_text2img", "DFF_inpainting", "DFF_all", "overall"]
@@ -268,10 +289,12 @@ def write_summary(long: pd.DataFrame, diffs: pd.DataFrame, err: pd.DataFrame, ou
             b = auc[(auc.model == m) & (auc.group == f"{g}_wiki420")].iloc[0]
             lines.append(f"| {m} | {g} | {fmt(a)} | {fmt(b)} (real n={b.n_real}) |")
     lines += ["", "## 模型間 AUC 差（配對 bootstrap）", "",
-              "| 組別 | A − B | 差 [95% CI] | bootstrap p |", "|---|---|---|---|"]
+              f"p 值的解析度是 1/{B}；bootstrap 中沒有任何一次方向相反時記為「< 0.001」。"
+              "Holm 校正針對 5 個組別 × 3 組模型配對共 15 個比較。", "",
+              "| 組別 | A − B | 差 [95% CI] | bootstrap p | Holm p |", "|---|---|---|---|---|"]
     for _, r in diffs[diffs.group.isin(main_groups)].iterrows():
         lines.append(f"| {r.group} | {r.model_a} − {r.model_b} | {r.auc_a_minus_b:+.3f} "
-                     f"[{r.ci_low:+.3f}, {r.ci_high:+.3f}] | {r.bootstrap_p:.3f} |")
+                     f"[{r.ci_low:+.3f}, {r.ci_high:+.3f}] | {fmt_p(r.bootstrap_p, B)} | {fmt_p(r.p_holm, B)} |")
     cnt = err.groupby(["model", "threshold_id", "error_type"]).size().unstack(fill_value=0)
     lines += ["", "## FP/FN 數量（error_cases.csv）", "", cnt.to_markdown()]
     (out / "metrics_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
