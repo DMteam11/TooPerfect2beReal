@@ -1,0 +1,78 @@
+{
+  "version": "roi_v1",
+  "description": "HSIANG 共用 ROI／Mask 設定。座標為載入後原圖的 H×W，原點左上，索引 [y, x]。區域名稱依 INTERFACE_CONTRACT.md 第 5 節。",
+  "landmarks": {
+    "library": "face_alignment",
+    "library_version": "1.5.0",
+    "landmarks_type": "TWO_D",
+    "face_detector": "sfd",
+    "flip_input": false,
+    "compile": false,
+    "device": "cpu",
+    "detect_max_side": 800,
+    "points": 68
+  },
+  "face_selection": "largest_bbox_area",
+  "failure_rules": {
+    "no_face": "偵測不到臉",
+    "not_68_points": "關鍵點不是 68 點",
+    "out_of_bounds": "任一關鍵點超出影像範圍",
+    "face_too_small": "68 點外接框的較長邊小於 min_face_side_px"
+  },
+  "min_face_side_px": 100,
+  "dilate_px": 4,
+  "regions": {
+    "eyes": {
+      "rule": "union_of_dilated_polygons",
+      "polygons": [[36, 37, 38, 39, 40, 41], [42, 43, 44, 45, 46, 47]]
+    },
+    "mouth": {
+      "rule": "dilated_polygon",
+      "polygons": [[48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]]
+    },
+    "cheeks": {
+      "rule": "union_of_polygons_minus_eyes_mouth_and_intersect_skin",
+      "polygons": [
+        [2, 3, 4, 5, 48, 31, 39, 40, 41],
+        [14, 13, 12, 11, 54, 35, 42, 47, 46]
+      ],
+      "minus": ["eyes", "mouth"],
+      "subset_of": "skin"
+    },
+    "skin": {
+      "rule": "convex_hull_minus",
+      "hull_points": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+      "minus": ["eyes", "mouth", "nose", "brows"]
+    },
+    "background": {
+      "rule": "complement_of_face_hull_and_eyes_mouth",
+      "face_hull_points": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+      "minus": ["eyes", "mouth"]
+    }
+  },
+  "nose": {
+    "rule": "dilated_convex_hull",
+    "points": [27, 28, 29, 30, 31, 32, 33, 34, 35],
+    "dilate": true
+  },
+  "brows": {
+    "rule": "dilated_convex_hull",
+    "points": [17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+    "dilate": true
+  },
+  "control": {
+    "seed_rule": "int(sha256(sample_id + '|' + region)[:8], 16)",
+    "rng": "numpy.random.default_rng",
+    "shift": "random integer (dx, dy) such that the shifted region stays inside the image",
+    "require_no_overlap_with_original": true,
+    "max_tries": 200,
+    "area_preserved": true,
+    "exclude_regions": ["skin", "background"],
+    "exclude_reason": "skin 與 background 面積大，在留在影像內且不與原區域重疊的前提下無法平移（smoke 上 skin 已確認 no_valid_shift）"
+  },
+  "output": {
+    "masks_dtype": "bool",
+    "mask_shape": "(H, W) same as input image",
+    "save_png_optional": {"inside": 255, "outside": 0}
+  }
+}
