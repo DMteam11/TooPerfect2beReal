@@ -7,7 +7,7 @@
 | 三模型辨識表現、95% CI | `experiments/performance/metrics.py` | DA 的正式 `predictions.csv`（官方與 pilot Youden 門檻） | 可執行 |
 | FP/FN 清單（交 WEI） | 同上，輸出 `error_cases.csv` | 同上 | 可執行 |
 | 頭部姿勢檢查（對稱度的干擾因素） | `experiments/features/pose.py` | 正式 test 影像、HSIANG 的 ROI 工具 | 可執行（CPU 約 30 分鐘） |
-| 臉部特徵組間差異、特徵與分數相關 | `experiments/features/stats.py` | DA 的 `features.csv`（face_features_v1），可加 `--pose` | 等 DA 交付特徵表 |
+| 臉部特徵組間差異、特徵與分數相關 | `experiments/features/stats.py` | DA 的 `features.csv`（face_features_v1），可加 `--pose` | 已完成，結果見第 5 節 |
 
 ## 1. 效能指標
 
@@ -66,11 +66,11 @@ python -m experiments.features.pose              # 正式 test 2500 張
 
 ## 3. 特徵統計
 
-DA 交付 `features.csv` 後執行：
-
 ```powershell
-python -m experiments.features.stats --features results/features_test_v1/features.csv --pose results/pose_test/pose.csv
+python -m experiments.features.stats --features results/features_test_v1/features.csv --manifest results/test_manifest_2302.csv --pose results/pose_test/pose.csv
 ```
+
+DA 的 `features.csv` 涵蓋原始 2,500 張；加上 `--manifest` 後只取 2,302 張清單內的圖。輸出在 `results/features_stats/`，已複製到 `docs/validation/features_stats/`。
 
 | 分析 | 方法 |
 |---|---|
@@ -80,25 +80,113 @@ python -m experiments.features.stats --features results/features_test_v1/feature
 | 干擾因素 | 特徵與 `upscale`（DFF 裁切的放大倍率）、wiki 原圖 JPEG 品質的 Spearman 相關；有 `--pose` 時加上特徵與 `yaw_dev`、\|roll\| 的相關 |
 | 只看正臉 | 有 `--pose` 時，同來源比較再只用 `pose_ok_15` 的圖做一次；效果量明顯變小代表原本的差異有一部分來自頭部姿勢 |
 | 分數相關 | 三個模型的 `score_fake` 與各特徵在每個 subset 內做 Spearman 相關，再做 Holm 校正 |
-| 圖 | 每個特徵一張五組 violin plot |
+| 圖 | 每個特徵一張五組 violin plot；全為正值且長尾很長的特徵（如 `shape_symmetry`、`proportion_typicality`）自動用 log10 刻度 |
 
 兩個真人來源（FFHQ、wiki）本身差異很大，所以「真 vs 假」的結論以同來源比較為主。分數相關在 subset 內計算，因為該 subset 的真假標籤固定，避免把真假差異誤當成「特徵與分數相關」。
 
 ## 4. 目前的結果
 
-正式 test，2000 次 bootstrap。
+正式 test 使用 WEI 的 140k 重疊稽核篩選後的清單（PR #12，2,302 張：992 真、1,310 假，清單 SHA-256 `24fedac1…`）。三模型沿用原始 2,500 張批次的逐圖分數，只保留清單內的 `sample_id`。2000 次 bootstrap。
+
+| 組別 | 真 | 假 |
+|---|---|---|
+| GAN | 493（FFHQ） | 312（StyleGAN） |
+| DFF_text2img | 499（wiki） | 499 |
+| DFF_inpainting | 499（wiki） | 499 |
 
 | 模型 | GAN | DFF_text2img | DFF_inpainting |
 |---|---|---|---|
-| CNNDetection | 0.913 [0.896, 0.929] | 0.519 [0.483, 0.555] | 0.681 [0.659, 0.703] |
-| SyntheticSight | 1.000 [1.000, 1.000] | 0.476 [0.441, 0.512] | 0.557 [0.529, 0.584] |
-| UnivFD | 0.903 [0.884, 0.920] | 0.798 [0.772, 0.824] | 0.894 [0.876, 0.912] |
+| CNNDetection | 0.922 [0.903, 0.938] | 0.519 [0.482, 0.555] | 0.681 [0.659, 0.705] |
+| SyntheticSight | 1.000 [1.000, 1.000] | 0.476 [0.440, 0.513] | 0.556 [0.529, 0.583] |
+| UnivFD | 0.903 [0.882, 0.923] | 0.798 [0.771, 0.825] | 0.894 [0.875, 0.912] |
 
 1. **SyntheticSight**：在自己的訓練分布（FFHQ vs StyleGAN）上完美，但在 text2img 上接近隨機（AUC 0.476，CI 涵蓋 0.5）。
 2. **UnivFD**：唯一能泛化到 Diffusion 的模型。在三個 DFF 組別上都顯著優於另外兩個模型，配對 bootstrap 的 AUC 差 CI 都不含 0，Holm 校正後 p < 0.001。
-   - DFF_text2img 上 CNNDetection 比 SyntheticSight 高 0.043 [0.004, 0.082]，未校正 p = 0.031，Holm 校正後 p = 0.062，不視為顯著。
+   - GAN 組 CNNDetection 與 UnivFD 沒有顯著差異：+0.019 [−0.007, +0.044]，Holm p = 0.140。
+   - DFF_text2img 上 CNNDetection 比 SyntheticSight 高 0.043 [0.003, 0.081]，未校正 p = 0.036，Holm 校正後 p = 0.072，不視為顯著。
 3. **inpainting 比 text2img 容易偵測**：三個模型都一樣。inpainting 的臉部常有明顯變形，而且是貼回原照片的。
-4. **門檻**：官方門檻下，CNNDetection 幾乎全判為真（正式 test 只抓到 19 張假圖）；UnivFD 的 recall 也只有 0.35。改用 pilot Youden 門檻後，整體 balanced accuracy：CNNDetection 0.506 → 0.666、UnivFD 0.670 → 0.771；SyntheticSight 只從 0.675 到 0.691。結論是 AUC 可以排序，但分數沒有校準。
-5. **壓縮格式**：wiki 只留 4:2:0 時，UnivFD 的結果幾乎不變；CNNDetection 在 DFF 上略降（inpainting 0.681 → 0.646），但兩個 CI 有重疊。目前沒有證據顯示 chroma subsampling 是主要線索。
+4. **門檻**：官方門檻下，CNNDetection 幾乎全判為真（1,310 張假圖只抓到 14 張）；UnivFD 的 recall 也只有 0.35。改用 pilot Youden 門檻後，整體 balanced accuracy：CNNDetection 0.505 → 0.655、UnivFD 0.671 → 0.767；SyntheticSight 只從 0.635 到 0.655。結論是 AUC 可以排序，但分數沒有校準。
+5. **壓縮格式**：wiki 只留 4:2:0 時，UnivFD 的結果幾乎不變（text2img 0.798 → 0.799）；CNNDetection 在 DFF 上略降（inpainting 0.681 → 0.645），但兩個 CI 有重疊。目前沒有證據顯示 chroma subsampling 是主要線索。
+6. **頭部姿勢**：三組同來源比較都是假圖比較正面（正臉比例，yaw 門檻 0.15）：
 
-**ROI 失敗率**（HSIANG 的 roi_v1，正式 test）：inpainting 是 51/500（10.2%），其他組都 ≤ 2/500。wiki vs inpainting 的 Fisher p < 0.001。所以 inpainting 的特徵統計是在「臉部定位得到的」子集上做的，被排除的多半是臉部變形最嚴重的圖，報告中要註明這個選擇偏誤。
+   | 比較 | 真 → 假 | yaw 的 Cliff's δ | p |
+   |---|---|---|---|
+   | FFHQ vs StyleGAN | 65.2% → 78.1% | −0.11 | < 0.001（Fisher） |
+   | wiki vs text2img | 52.9% → 82.8% | −0.38 | < 0.001 |
+   | wiki vs inpainting | 52.9% → 60.1% | −0.11 | 0.026 |
+
+   門檻換成 0.10、0.20 結論相同，只有 inpainting 在 0.20 時 p = 0.085。頭部傾斜（roll）在 wiki vs inpainting 沒有差異（p = 0.42），符合「同一張照片只重繪臉」的預期，可視為測量方法的驗證。inpainting 的小差異可能部分來自 ROI 失敗的排除（見下）。roll 只能在同來源內比較，因為 140k 經過對齊，wiki 沒有。
+
+**ROI 失敗率**（HSIANG 的 roi_v1，2,302 張）：inpainting 50/499（10.0%），FFHQ 1、StyleGAN 1、wiki 2、text2img 0。wiki vs inpainting 的 Fisher p < 0.001。所以 inpainting 的特徵統計是在「臉部定位得到的」子集上做的，被排除的多半是臉部變形最嚴重或頭轉最多的圖，報告中要註明這個選擇偏誤。
+
+## 5. 臉部特徵分析
+
+輸入：DA 的 `features.csv`（`face_features_v1`、`roi_v1`，比例參考組為 pilot 的 200 張真人照），2,302 張清單，1000 次 bootstrap。完整表格在 [`docs/validation/features_stats/summary.md`](validation/features_stats/summary.md)。
+
+**總結：大部分「假圖比較完美」的差異來自拍攝條件（頭有沒有轉、照片有沒有被放大），不是臉本身。唯一穩定支持「太完美」假設的是 StyleGAN 的五官比例。**
+
+以下 δ 是 Cliff's delta（假 − 真），p 是 Holm 校正後的 Mann-Whitney U。「只看正臉」是只用 `pose_ok_15` 的圖重做一次。
+
+### 5.1 對稱度：假臉比較對稱，主要是因為比較常正對鏡頭
+
+| 比較 | 特徵 | 全部 δ | 只看正臉 δ |
+|---|---|---|---|
+| FFHQ vs StyleGAN | shape_symmetry（越低越對稱） | −0.17 [−0.24, −0.09]，p < 0.001 | −0.06，p = 1 |
+| FFHQ vs StyleGAN | image_symmetry（越高越對稱） | +0.19 [+0.11, +0.27]，p < 0.001 | +0.15 [+0.05, +0.25]，p = 0.041 |
+| wiki vs text2img | shape_symmetry | −0.36 [−0.42, −0.29]，p < 0.001 | −0.07，p = 1 |
+| wiki vs text2img | image_symmetry | +0.15 [+0.07, +0.21]，p < 0.001 | −0.003，p = 1 |
+| wiki vs inpainting | 兩者 | 無差異 | 無差異 |
+
+- `shape_symmetry` 與頭部左右轉動 `yaw_dev` 的相關在五個 subset 都是 ρ = 0.87–0.97。這個指標測到的幾乎就是頭轉了多少：臉轉向一邊時，左右兩半在照片上本來就不一樣大。
+- 只看正臉後，Diffusion 的對稱度差異完全消失；StyleGAN 只剩像素層面的 `image_symmetry` 還有小差異。
+- 所以「假臉比較對稱」主要是「AI 比較常生成正臉」（第 4 節第 6 點）。
+
+### 5.2 皮膚平滑度：方向與假設相反，而且主要反映照片清晰度
+
+| 比較 | skin_smoothness δ（越低越平滑） | 只看正臉 |
+|---|---|---|
+| FFHQ vs StyleGAN | −0.14 [−0.22, −0.06]，p = 0.010 | −0.10，p = 0.55 |
+| wiki vs text2img | **+0.16** [+0.09, +0.23]，p < 0.001（臉頰 +0.24） | +0.11，p = 0.27（臉頰 +0.18，p = 0.002） |
+| wiki vs inpainting | −0.02，p = 1（額頭 −0.19，p < 0.001） | 額頭 −0.23，p < 0.001 |
+
+- text2img 的皮膚紋理比 wiki 真人照片**更多**，不是更平滑。
+- 三個 Laplacian variance 指標與 `upscale`（DFF 裁切時的放大倍率）的相關是 ρ = −0.51 到 −0.71：被放大越多的照片越模糊，看起來就越「平滑」。這些指標主要在測照片解析度，不是皮膚質感。
+- inpainting 的額頭比較平滑，在只看正臉時仍然顯著，比較像重繪區域本身的痕跡。
+
+### 5.3 膚色均勻度：Diffusion 假圖反而比較不均勻
+
+- **wiki vs text2img**：skin_tone_uniformity δ = +0.51 [+0.45, +0.57]，臉頰 +0.55，只看正臉仍為 +0.49（p < 0.001）。這是所有特徵中最大、最穩定的差異：SD 生成的臉光影對比較強、顏色變化較大。
+- wiki vs inpainting：+0.21 [+0.14, +0.28]，只看正臉 +0.24，都顯著。
+- FFHQ vs StyleGAN：−0.13，StyleGAN 稍均勻，但只看正臉後不顯著（p = 0.42）。
+
+### 5.4 五官比例：StyleGAN 真的「太標準」
+
+- **FFHQ vs StyleGAN**：proportion_typicality δ = −0.21 [−0.29, −0.14]，只看正臉 −0.20 [−0.29, −0.11]，p = 0.001。StyleGAN 的五官位置比真人更接近平均比例，而且不受頭部姿勢影響。這是唯一穩定支持「太完美」假設的結果。
+- **wiki vs inpainting**：+0.50 [+0.44, +0.56]，只看正臉 +0.60。重繪後五官位置偏離正常比例。
+- wiki vs text2img：無顯著差異。
+
+**ROI 失敗**：特徵表中 inpainting 51/499（10.2%）定位失敗，wiki 2/499，Fisher p < 0.001。姿勢分析是另外定位的，為 50 張。和 5.4 一致：有些 inpainting 的臉被重繪到連臉部偵測都找不到，所以 inpainting 的特徵統計會低估真正的變形程度。
+
+### 5.5 模型分數與特徵的關係
+
+在每個 subset 內（真假固定）計算 `score_fake` 與特徵的 Spearman 相關：
+
+| 模型 | wiki（真） | text2img | inpainting |
+|---|---|---|---|
+| CNNDetection | skin_smoothness ρ = −0.48 | −0.48 | −0.46 |
+| SyntheticSight | −0.28 | −0.43 | −0.13 |
+| UnivFD | −0.18 | −0.47 | −0.15 |
+
+（以上 Holm p 皆 < 0.05。負相關＝照片越平滑／模糊，判為假的分數越高。）
+
+- **CNNDetection**：照片越模糊，越容易被判成假的，**連真人 wiki 照片也一樣**。它對「照片清不清楚」很敏感。text2img 其實比 wiki 清晰（5.2），這解釋了它在 DFF_text2img 的 AUC 只有 0.519。
+- **SyntheticSight**：同樣的模式，在 text2img 最強。
+- **UnivFD**：在 text2img 也有相關，但在真人 wiki 上弱很多，比較不會因為照片模糊就把真人判成假的，與它在 DFF 表現最好一致。另外在 StyleGAN 內，臉越正、越對稱，分數越高（shape_symmetry ρ = −0.33）。
+- 這些是相關，不是因果；而且平滑度本身與 `upscale` 高度相關。最保守的說法是：CNNDetection 和 SyntheticSight 的分數受照片解析度／放大程度強烈影響。
+
+### 5.6 限制
+
+- Kruskal-Wallis 三組比較（`kruskal.csv`）只作參考：「真人」組混合了 FFHQ 和 wiki，兩者解析度不同，組間差異大多是資料集差異（例如額頭平滑度 ε² = 0.19）。主要結論以同來源比較為準。
+- `shape_symmetry` 沒有校正 yaw，所以應該搭配只看正臉的結果解讀。
+- 平滑度指標與 `upscale` 綁在一起，無法單獨解釋為皮膚質感。
+
