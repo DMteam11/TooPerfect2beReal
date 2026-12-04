@@ -1,0 +1,25 @@
+{
+  "baseline_commit": "ec93978e6e68c78d776458058f3b14039f476869",
+  "manifest": "data/test_manifest.csv",
+  "baseline_manifest_sha256": "3d55a9c41e66b9c26976cafd39484ca2a512effecdb8055da11767a67fd03867",
+  "filtered_manifest_sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443",
+  "manifest_hash_scope": "Git blob bytes",
+  "split": "test",
+  "retained": 2302,
+  "excluded": 198,
+  "decision_table": "decisions.csv",
+  "pair_evidence_table": "near_copy_findings.csv",
+  "copy_index": {
+    "train_images": 100000,
+    "validation_images": 20000,
+    "model": "sscd_disc_mixup",
+    "weight_sha256": "9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56",
+    "calibration_seed": 2026,
+    "device": "NVIDIA GeForce RTX 5070 Laptop GPU"
+  },
+  "facial_similarity": {
+    "model": "FaceNet InceptionResnetV1 VGGFace2",
+    "weight_sha256": "281cebca8662831adb987a874bdcb36e73f5b1c6dc5ee5878f305e985625d99b",
+    "usage": "candidate evidence only"
+  }
+}

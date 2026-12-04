@@ -14,16 +14,16 @@ def read_rows(path):
         return list(csv.DictReader(stream))
 
 
-def calculate(manifest_path, prediction_path):
+def calculate(manifest_path, prediction_path, allow_extra_predictions=False):
     manifest_rows = read_rows(manifest_path)
     prediction_rows = read_rows(prediction_path)
     manifest = {row["sample_id"]: row for row in manifest_rows}
     predictions = {row["sample_id"]: row for row in prediction_rows}
     if len(manifest) != len(manifest_rows) or len(predictions) != len(prediction_rows):
         raise ValueError("sample_id 重複")
-    if set(manifest) != set(predictions):
+    if set(manifest) - set(predictions) or (not allow_extra_predictions and set(predictions) - set(manifest)):
         raise ValueError("預測與 manifest 的 sample_id 不一致")
-    models = {row["model"] for row in prediction_rows}
+    models = {predictions[sample_id]["model"] for sample_id in manifest}
     if len(models) != 1:
         raise ValueError("每份預測必須只有一個模型")
 
@@ -63,6 +63,8 @@ def calculate(manifest_path, prediction_path):
         "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
         "predictions": str(prediction_path),
         "predictions_sha256": hashlib.sha256(prediction_path.read_bytes()).hexdigest(),
+        "prediction_rows_used": len(manifest),
+        "prediction_rows_total": len(prediction_rows),
         "groups": result,
     }
 
@@ -71,8 +73,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--predictions", required=True, type=Path)
+    parser.add_argument("--allow-extra-predictions", action="store_true", help="依 manifest 篩選原始預測")
     args = parser.parse_args()
-    print(json.dumps(calculate(args.manifest, args.predictions), ensure_ascii=False, indent=2))
+    print(json.dumps(calculate(args.manifest, args.predictions, args.allow_extra_predictions), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

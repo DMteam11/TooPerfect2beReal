@@ -8,9 +8,9 @@
 |---|---|
 | 驗收用小清單（真、假圖都有） | `data/smoke_manifest.csv`（split `pilot`，10 張） |
 | Pilot 清單 | `data/pilot_manifest.csv`（split `pilot`，600 張） |
-| 定版獨立測試清單 | `data/test_manifest.csv`（split `test`，2500 張） |
+| 定版獨立測試清單 | `data/test_manifest.csv`（split `test`，2,302 張） |
 | 抽樣 seed | 2026；設定見 `data_prep/audit/run_pilot.json`、`run_formal.json` |
-| 重疊稽核表 | `data_prep/audit/overlap_audit.csv`（草稿，WEI 確認中） |
+| 重疊稽核表 | [140k 逐張查核與篩選紀錄](audit/140k_overlap_v2/README.md) |
 | 格式稽核表 | `data_prep/audit/format_audit_summary.md`、`.csv`；逐檔資料在 `format_audit_images.csv` |
 | 排除紀錄 | `data_prep/audit/rejects_pilot.csv`、`rejects_formal.csv`、`manual_exclude.csv` |
 | 原圖及對照版本 | 每列都有 `path`（一致處理版）、`path_jpeg90`（壓縮控制版）、`path_orig`（原圖來源） |
@@ -21,11 +21,11 @@
 
 | comparison | source | generator | label | pilot | test |
 |---|---|---|---|---|---|
-| GAN | `140k`（FFHQ） | 空白 | 0 | 100 | 500 |
-| GAN | `140k`（StyleGAN） | `stylegan` | 1 | 200 | 500 |
-| DFF | `dff_wiki`（IMDB-WIKI） | 空白 | 0 | 100 | 500 |
-| DFF | `dff_text2img` | `sd_text2img` | 1 | 100 | 500 |
-| DFF | `dff_inpainting` | `sd_inpainting` | 1 | 100 | 500 |
+| GAN | `140k`（FFHQ） | 空白 | 0 | 100 | 493 |
+| GAN | `140k`（StyleGAN） | `stylegan` | 1 | 200 | 312 |
+| DFF | `dff_wiki`（IMDB-WIKI） | 空白 | 0 | 100 | 499 |
+| DFF | `dff_text2img` | `sd_text2img` | 1 | 100 | 499 |
+| DFF | `dff_inpainting` | `sd_inpainting` | 1 | 100 | 499 |
 
 - **計算分組 AUC 時用 `comparison` 欄位分組**：GAN 組是 FFHQ vs StyleGAN，DFF 組是 wiki vs text2img／inpainting。兩組的真圖來源不同，不要混在一起計算。
 - inpainting 只重新生成臉部，背景和原圖相同，結果要和 text2img 分開報告。
@@ -47,7 +47,7 @@
 1. **先切分、再抽樣**：
    - 140k：valid → pilot，test → 正式測試；train 一律不用，因為它是 SyntheticSight 的訓練資料。
    - DFF：依 IMDB-WIKI 檔名開頭的人物 ID，以 seed 雜湊做 50/50 切分。
-   - 正式測試與 pilot 沒有共用的人物或檔案。
+   - Pilot 與正式測試依上述原始切分抽樣。跨切分近似影像和身分線索的查核範圍見 [140k 稽核紀錄](audit/140k_overlap_v2/README.md)。
 2. **DFF 用三元組抽樣**：同一檔名鍵的 wiki、text2img、inpainting 三個版本一起抽，任一張不合格就整組替換。
    - inpainting 和 wiki 是真正的配對：同一張照片，只有臉部重新生成。
    - text2img 只是名義上的配對：人物和構圖都和 wiki 原圖不同。三元組的作用是讓三組張數相同、切分一致。
@@ -64,7 +64,7 @@
    - 人工排除：非照片風格的 text2img，例如漫畫、卡通、繪畫、公仔，pilot 3 張、正式 5 張。
 5. **Landmarks**：face_alignment 68 點，不做左右翻轉平均。翻轉平均會讓臉看起來比實際更對稱。
 
-## 篩選結果（正式測試清單）
+## 第一階段抽樣紀錄（原始 2,500 張）
 
 | 組別 | 臉太小 | 黑白 | 太靠邊 | 偵測不到臉 | 人工排除 | 合計 |
 |---|---|---|---|---|---|---|
@@ -76,7 +76,7 @@
 
 共嘗試 1756 組，通過 500 組（約 28.5%）。保留的真實影像偏向高解析度、彩色、臉部清楚的照片；保留的 text2img 偏向取景較寬的生成結果。結論只適用於這類條件良好的影像。
 
-## 格式稽核（原圖，每組 500 張）
+## 第一階段格式稽核（原始清單，每組 500 張）
 
 | | ffhq | stylegan | wiki | text2img | inpainting |
 |---|---|---|---|---|---|
@@ -113,4 +113,4 @@ python data_prep\qa_manifest.py --stage formal --review text2img   # 人工檢�
 python data_prep\export_manifest.py --repo <repo>    # 轉成契約格式並複製影像
 ```
 
-140k 需要先從 Kaggle 下載到 `data/raw/140k`。
+140k 需要先從 Kaggle 下載到 `data/raw/140k`。以上步驟重現第一階段抽樣。正式評估另依 [140k 稽核紀錄](audit/140k_overlap_v2/README.md) 的逐張決策篩選。
