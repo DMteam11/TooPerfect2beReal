@@ -156,8 +156,11 @@ def violin(df, feature, out):
                                        "Arial Unicode MS", "DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
     data = [df.loc[df.subset == s, feature].dropna().to_numpy() for s in SUBSETS]
-    use_log = all(len(d) and (d > 0).all() for d in data) and \
-        np.nanpercentile(np.concatenate(data), 99) / max(np.nanpercentile(np.concatenate(data), 1), 1e-12) > 100
+    allv = np.concatenate(data)
+    # 全為正值且「範圍很寬」或「長尾很長」時改用 log10，避免少數極端值把小提琴壓扁
+    use_log = all(len(d) and (d > 0).all() for d in data) and (
+        np.nanpercentile(allv, 99) / max(np.nanpercentile(allv, 1), 1e-12) > 100
+        or np.nanmax(allv) / max(np.nanmedian(allv), 1e-12) > 20)
     plot = [np.log10(d) if use_log else d for d in data]
     fig, ax = plt.subplots(figsize=(7, 4), dpi=150)
     parts = ax.violinplot([p if len(p) else [np.nan] for p in plot], showextrema=False, widths=0.8)

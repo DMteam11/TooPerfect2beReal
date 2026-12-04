@@ -1,0 +1,47 @@
+{
+  "created": "2026-12-04T07:31:52+00:00",
+  "inputs": {
+    "features": {
+      "path": "results/features_test_v1/features.csv",
+      "sha256": "a684feaf47c23c88a93d659bd8d6cfdf7e23a2c2e37c1c90e9f8850564b70a46"
+    },
+    "manifest": {
+      "path": "results/test_manifest_2302.csv",
+      "sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443"
+    },
+    "cnndetection": {
+      "path": "docs/validation/formal_results/cnndetection/predictions.csv",
+      "sha256": "c46de091f3adfe156e3b572f02bed86585b28ac5f23aa1e497bb85c80217a614"
+    },
+    "syntheticsight": {
+      "path": "docs/validation/formal_results/syntheticsight/predictions.csv",
+      "sha256": "54b0545a9b0df149982808d0ecd52a8f641fcf1f4299d575bf1e27647dfc7b17"
+    },
+    "univfd": {
+      "path": "docs/validation/formal_results/univfd/predictions.csv",
+      "sha256": "9cd1b052b238f1d17e6429fc4fc11167c702aa481ff56cf1102f1af5568afcfa"
+    },
+    "pose": {
+      "path": "results/pose_test/pose.csv",
+      "sha256": "e2b2231b7dbb9c1ace9f737d2a175dea7fb965c6a92a1d917012ff85e1b9e621"
+    }
+  },
+  "features": [
+    "shape_symmetry",
+    "image_symmetry",
+    "proportion_typicality",
+    "skin_smoothness",
+    "cheek_laplacian_variance",
+    "forehead_laplacian_variance",
+    "skin_tone_uniformity",
+    "cheek_lab_std",
+    "forehead_lab_std"
+  ],
+  "bootstrap": 1000,
+  "seed": 2026,
+  "notes": [
+    "roi_failed rows excluded per feature; see missingness.csv",
+    "Cliff's delta = P(fake > real) - P(fake < real)",
+    "Holm: kruskal within level; dunn within level x feature; within_source across all rows; score_correlation within model x subset"
+  ]
+}
