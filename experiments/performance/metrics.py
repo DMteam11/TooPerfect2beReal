@@ -75,8 +75,14 @@ def load(manifest_path: Path, results_dir: Path):
         for tid, pattern in THRESHOLD_DIRS.items():
             path = results_dir / pattern.format(model=model) / "predictions.csv"
             p = pd.read_csv(path, keep_default_na=False)
-            if set(p.sample_id) != set(man.sample_id) or not p.sample_id.is_unique:
-                raise ValueError(f"{path} 的 sample_id 與清單不一致")
+            if not p.sample_id.is_unique:
+                raise ValueError(f"{path} 的 sample_id 重複")
+            missing = set(man.sample_id) - set(p.sample_id)
+            if missing:
+                raise ValueError(f"{path} 缺少清單中的 {len(missing)} 個 sample_id")
+            # 既有分數對應原始 2,500 張批次；現行清單（140k 稽核後）是它的子集，只保留清單內的列
+            dropped = len(p) - int(p.sample_id.isin(man.sample_id).sum())
+            p = p[p.sample_id.isin(man.sample_id)]
             if (p.model != model).any():
                 raise ValueError(f"{path} 的 model 欄不是 {model}")
             check = p.merge(man[["sample_id", "label"]], on="sample_id", suffixes=("", "_m"))
@@ -85,7 +91,8 @@ def load(manifest_path: Path, results_dir: Path):
             p = p.assign(threshold_id=tid, threshold=p.threshold.astype(float),
                          score_fake=p.score_fake.astype(float))
             frames.append(p[["sample_id", "model", "threshold_id", "threshold", "score_fake"]])
-            files[f"{model}/{tid}"] = {"path": path.relative_to(ROOT).as_posix(), "sha256": sha256(path)}
+            files[f"{model}/{tid}"] = {"path": path.relative_to(ROOT).as_posix(), "sha256": sha256(path),
+                                       "rows_in_file": int(len(p) + dropped), "rows_used": int(len(p))}
     pred = pd.concat(frames, ignore_index=True)
     # 同一模型的兩組門檻必須是同一份分數
     wide = pred.pivot_table(index=["model", "sample_id"], columns="threshold_id", values="score_fake")
@@ -260,7 +267,9 @@ def fmt(r) -> str:
 
 
 def write_summary(long: pd.DataFrame, diffs: pd.DataFrame, err: pd.DataFrame, out: Path, B: int) -> None:
-    lines = ["# 三模型效能（正式 test，2500 張）", "",
+    n_real = int(long.loc[long.group == "overall", "n_real"].iloc[0])
+    n_fake = int(long.loc[long.group == "overall", "n_fake"].iloc[0])
+    lines = [f"# 三模型效能（正式 test，{n_real + n_fake} 張：{n_real} 真、{n_fake} 假）", "",
              "估計值 [95% CI]；CI 為以 identity_key 分群的 bootstrap。AUC、AP 與門檻無關。", ""]
     main_groups = ["GAN", "DFF_text2img", "DFF_inpainting", "DFF_all", "overall"]
     auc = long[(long.metric == "roc_auc") & (long.threshold_id == "official")]
