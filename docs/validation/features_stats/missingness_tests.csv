@@ -1,0 +1,4 @@
+comparison,failed_a,failed_b,fisher_p
+ffhq vs stylegan,1,1,1.0
+wiki vs text2img,2,0,0.49949849548645936
+wiki vs inpainting,2,51,9.14476255815821e-14
