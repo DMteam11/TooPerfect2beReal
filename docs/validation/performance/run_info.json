@@ -1,31 +1,43 @@
 {
-  "created": "2026-12-03T15:39:37+00:00",
-  "manifest": "data/test_manifest.csv",
-  "manifest_sha256": "9e6baad7953c49fdf86777b4306cedd292b5ced59dd4f7191cb6fc283c3c4e6f",
+  "created": "2026-12-04T07:18:17+00:00",
+  "manifest": "results/test_manifest_2302.csv",
+  "manifest_sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443",
   "predictions": {
     "cnndetection/official": {
       "path": "docs/validation/formal_results/cnndetection/predictions.csv",
-      "sha256": "c46de091f3adfe156e3b572f02bed86585b28ac5f23aa1e497bb85c80217a614"
+      "sha256": "c46de091f3adfe156e3b572f02bed86585b28ac5f23aa1e497bb85c80217a614",
+      "rows_in_file": 2500,
+      "rows_used": 2302
     },
     "cnndetection/pilot_youden": {
       "path": "docs/validation/formal_results/cnndetection_pilot_youden/predictions.csv",
-      "sha256": "2db2040355bd608d257095e689c33350ec0bbec7d1c47fc0d98fb489873c6380"
+      "sha256": "2db2040355bd608d257095e689c33350ec0bbec7d1c47fc0d98fb489873c6380",
+      "rows_in_file": 2500,
+      "rows_used": 2302
     },
     "syntheticsight/official": {
       "path": "docs/validation/formal_results/syntheticsight/predictions.csv",
-      "sha256": "54b0545a9b0df149982808d0ecd52a8f641fcf1f4299d575bf1e27647dfc7b17"
+      "sha256": "54b0545a9b0df149982808d0ecd52a8f641fcf1f4299d575bf1e27647dfc7b17",
+      "rows_in_file": 2500,
+      "rows_used": 2302
     },
     "syntheticsight/pilot_youden": {
       "path": "docs/validation/formal_results/syntheticsight_pilot_youden/predictions.csv",
-      "sha256": "bf80d3ce5d8aafd61fcf2a962208b875aebcac40b6db3afea8ff6e0f2e393a2e"
+      "sha256": "bf80d3ce5d8aafd61fcf2a962208b875aebcac40b6db3afea8ff6e0f2e393a2e",
+      "rows_in_file": 2500,
+      "rows_used": 2302
     },
     "univfd/official": {
       "path": "docs/validation/formal_results/univfd/predictions.csv",
-      "sha256": "9cd1b052b238f1d17e6429fc4fc11167c702aa481ff56cf1102f1af5568afcfa"
+      "sha256": "9cd1b052b238f1d17e6429fc4fc11167c702aa481ff56cf1102f1af5568afcfa",
+      "rows_in_file": 2500,
+      "rows_used": 2302
     },
     "univfd/pilot_youden": {
       "path": "docs/validation/formal_results/univfd_pilot_youden/predictions.csv",
-      "sha256": "17c25cac8994746aeea93ca7620b68d2bd7db193bc2e1ea7183e0c88aa8ae9e8"
+      "sha256": "17c25cac8994746aeea93ca7620b68d2bd7db193bc2e1ea7183e0c88aa8ae9e8",
+      "rows_in_file": 2500,
+      "rows_used": 2302
     }
   },
   "bootstrap": 2000,

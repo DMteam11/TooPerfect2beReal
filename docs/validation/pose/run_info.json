@@ -1,7 +1,7 @@
 {
-  "created": "2026-12-03T15:36:08+00:00",
-  "manifest": "data/test_manifest.csv",
-  "manifest_sha256": "9e6baad7953c49fdf86777b4306cedd292b5ced59dd4f7191cb6fc283c3c4e6f",
+  "created": "2026-12-04T07:18:19+00:00",
+  "manifest": "results/test_manifest_2302.csv",
+  "manifest_sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443",
   "roi_tool": "experiments/occlusion/roi.py (roi_v1)",
   "limit": null,
   "yaw": "nose tip 30 vs jaw 0/16 distance ratio",
