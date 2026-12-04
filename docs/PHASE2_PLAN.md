@@ -1,6 +1,6 @@
 # 第二階段工作計畫
 
-三模型已在 ARM64 CPU 通過 10 張真／假人臉 smoke，並完成 600 張 pilot 推論。正式清單目前有 2,500 張，使用 `split=test`。各人可以用 pilot 開發與驗收流程。正式評估使用共同定版的清單、權重、前處理和門檻。[第一階段驗收與 pilot](PHASE1_INTEGRATION.md#yuzi-共用清單驗收與-pilot) · [正式清單來源](../data_prep/README.md#清單內容)
+三模型已在 ARM64 CPU 通過 10 張真／假人臉 smoke，並完成 600 張 pilot 推論。正式清單目前有 2,302 張，使用 `split=test`。各人可以用 pilot 開發與驗收流程。正式評估使用共同定版的清單、權重、前處理和門檻。[第一階段驗收與 pilot](PHASE1_INTEGRATION.md#yuzi-共用清單驗收與-pilot) · [正式清單來源](../data_prep/README.md#清單內容)
 
 ## 四人的工作區
 
