@@ -82,7 +82,7 @@ HSIANG 交給 DA 的工具接收 `load_rgb_image(path)` 回傳的 RGB 影像，�
 | 交付 | 主責與接收 | 最少欄位與列鍵 |
 | --- | --- | --- |
 | `predictions.csv` | DA → YUZI、WEI | 沿用第 3 節，每個 `(model, sample_id)` 一列，同一批三個模型的樣本集合一致。 |
-| `features.csv` | DA → YUZI | `sample_id,roi_failed,symmetry_score,skin_smoothness,texture_score`。每張圖一列。交付時記錄三個指標的算法、單位與數值方向。 |
+| `features.csv` | DA → YUZI | 每張圖一列，以 `sample_id` 接表。保留 `roi_failed`。五項指標的算法、欄位與數值方向見 [逐圖特徵](docs/ROI_PHASE2.md#7-逐圖特徵)。 |
 | `perturbations.csv` | HSIANG → DA、WEI | `sample_id,model,perturbation_id,region,method,strength,seed,roi_failed,score_original,score_modified,delta_score,threshold_id,threshold,label_flipped`。列鍵為 `(sample_id, model, perturbation_id, threshold_id)`。 |
 | `error_cases.csv` | YUZI → WEI | `sample_id,model,label,source,score_fake,threshold_id,threshold,predicted_label,error_type`。列鍵為 `(sample_id, model, threshold_id)`，`error_type` 填 `FP` 或 `FN`。 |
 | 熱圖索引 | WEI → HSIANG | 至少記錄 `sample_id,model,method,settings_id,artifact_path`。同一設定記錄目標 logit、層、baseline 或擾動參數，讓熱圖能對照遮擋分數。 |

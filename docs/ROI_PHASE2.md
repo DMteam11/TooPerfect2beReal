@@ -91,3 +91,39 @@
 - 遮擋與擾動的分數（HSIANG 的後續工作，`experiments/occlusion/run.py`）
 - 特徵計算（DA）
 - 模型分數（`predictions.csv`）
+
+## 7. 逐圖特徵
+
+`face_features_v1` 使用 `roi_v1` 的 68 點和共用臉部遮罩。用雙眼中心的連線確定左右方向。額頭下緣沿眉毛輪廓上移 0.04 倍眼距，左右各延伸 0.08 倍眼距。上緣採圓弧，中央向上延伸約眼睛到下巴距離的 40%，限制在 0.55 至 0.90 倍眼距之間。
+
+額頭幾何範圍與原 ROI 的背景及 MediaPipe 的 `face-skin` 遮罩取交集。分割在本機執行。用 `forehead_visible_fraction` 記錄取交集後的面積比例，並用 `forehead_valid_pixels` 記錄排除 Laplacian 邊界後的像素數。[MediaPipe SelfieMulticlass 模型](https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter#multi-class_selfie_segmentation_model)
+
+| 欄位 | 算法與數值方向 |
+| --- | --- |
+| `shape_symmetry` | 沿雙眼中點的垂線鏡射 68 點，計算對應點的平均距離，再除以眼距。越低越對稱。 |
+| `image_symmetry` | 沿同一軸鏡射灰階影像，在兩側都屬於臉部遮罩的像素上計算 Pearson 相關。越高越對稱。 |
+| `proportion_typicality` | 以五個臉部比例的 Mahalanobis 距離衡量。四項以臉頰外側點間距為分母，分子為眼距、鼻樑到下巴的距離、鼻翼寬及嘴寬。第五項為眼睛到嘴部中心距離除以鼻樑到下巴的距離。越低越接近參考分布。預設用 pilot 真人樣本估計均值和正則化共變異矩陣，排除與待評估資料共用的樣本 ID 或影像路徑。 |
+| `cheek_laplacian_variance`、`forehead_laplacian_variance` | 在原圖轉成 0–1 灰階後算四鄰域 Laplacian，各區只取四個鄰點都在遮罩內的像素計算變異數。數值越小，局部亮度紋理越平滑。臉頰至少需 16 個有效像素。額頭同時需至少 32 個有效像素，以及幾何範圍有效像素數的 10%。兩區各自判定。 |
+| `skin_smoothness` | 臉頰和額頭的 Laplacian variance 按各區有效像素數加權。越低越平滑。 |
+| `cheek_lab_std`、`forehead_lab_std` | 分別取臉頰和露出額頭的 CIELAB 三通道標準差之均方根，越低越均勻。額頭沿用有效面積門檻。 |
+| `skin_tone_uniformity` | 將兩區 LAB 數值按實際取樣的色彩像素數加權。越低越均勻。 |
+
+兩個皮膚綜合指標只加權有有效數值的區域。額頭不足時保留額頭欄空值，若臉頰有效，綜合指標會使用臉頰值。CSV 另記錄各區加權用的像素數。正面對稱度與比例的解讀會受臉部姿態和 landmarks 定位誤差影響。
+
+ROI 定位失敗時保留 `sample_id`、`roi_failed` 和 `roi_failure_reason`，指標和額頭面積欄留空。跑 demo 前需在專案的環境內安裝分割依賴，並把官方模型下載到 `weights/`。
+
+```bash
+python -m pip install -r requirements-features.txt
+mkdir -p weights
+curl -fL -o weights/selfie_multiclass_256x256.tflite \
+  https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite
+```
+
+正式清單會輸出 `features.csv` 和 `skin_run.json`。終端機會分別顯示參考集與正式樣本的進度和預估剩餘時間。
+
+```bash
+python -m experiments.features.run \
+  --manifest data/test_manifest.csv --split test \
+  --reference-manifest data/pilot_manifest.csv --reference-split pilot \
+  --out results/features_test_v1
+```
