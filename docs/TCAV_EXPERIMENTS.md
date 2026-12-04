@@ -1,5 +1,7 @@
 # CNNDetection 皮膚平滑度 CAV 實驗紀錄
 
+最新固定 LR 的 layer1–3、雙邊／頻帶、真／假／混合共 18 組結果見 [最終比較](TCAV_FIXED_LR18.md)。本頁保留前期探索與調參紀錄。
+
 研究問題是 CNNDetection 的 fake logit 是否會對皮膚平滑變化產生反應。現在的 pilot 檢查 CAV 能否在留出影像上辨識這個概念，以及重抽樣後的方向是否一致。正式 TCAV 還需要在獨立圖像上計算 fake logit 沿 CAV 的方向導數，並與非皮膚區平滑及隨機對照比較。[TCAV 原論文](https://proceedings.mlr.press/v80/kim18d.html)
 
 ## 概念影像與前處理

@@ -124,16 +124,16 @@ def select_training(rows, rng):
     return selections
 
 
-def bootstrap_indices(rows, indices, rng):
+def bootstrap_indices(rows, indices, rng, count=BOOTSTRAPS):
     blocks = defaultdict(list)
     for index in indices:
         blocks[rows[index]["group"]].append(index)
     blocks = list(blocks.values())
     return [[index for block in rng.integers(len(blocks), size=len(blocks))
-             for index in blocks[block]] for _ in range(BOOTSTRAPS)]
+             for index in blocks[block]] for _ in range(count)]
 
 
-def fit(data, indices, holdouts=None):
+def fit(data, indices, holdouts=None, l2=L2, epochs=EPOCHS):
     """Fit the original layer3 LR recipe and record holdout BCE at matching epochs."""
     pairs = data[indices][:, [0, 3]]
     raw = np.concatenate([pairs[:, 0], pairs[:, 1]])
@@ -151,17 +151,17 @@ def fit(data, indices, holdouts=None):
     intercept = torch.nn.Parameter(torch.zeros(()))
     optimizer = torch.optim.Adam([weights, intercept], lr=.01)
     history = []
-    for epoch in range(EPOCHS + 1):
+    for epoch in range(epochs + 1):
         optimizer.zero_grad()
         bce = F.binary_cross_entropy_with_logits(features @ weights + intercept, labels)
-        objective = bce + .5 * L2 * weights.square().sum()
+        objective = bce + .5 * l2 * weights.square().sum()
         if validation and epoch % 10 == 0:
             with torch.no_grad():
                 losses = {name: F.binary_cross_entropy_with_logits(x @ weights + intercept, y).item()
                           for name, (x, y) in validation.items()}
             history.append({"epoch": epoch, "train_bce": bce.item(),
                             "train_objective": objective.item(), **losses})
-        if epoch < EPOCHS:
+        if epoch < epochs:
             objective.backward()
             optimizer.step()
     raw_weights = weights.detach().numpy() / scale
@@ -192,6 +192,7 @@ def plot_loss(output, histories):
               fill="#333333", font=font)
     lines = (("train_bce", "#1768b2"), ("heldout_real_bce", "#267e52"),
              ("heldout_fake_bce", "#812da0"), ("heldout_bce", "#d55828"))
+    epochs = max(item["epoch"] for history in histories.values() for item in history)
     top_loss = max(item[field] for history in histories.values() for item in history for field, _ in lines)
     ceiling = np.ceil(max(.7, top_loss) * 10) / 10
     for index, ((domain, method), history) in enumerate(histories.items()):
@@ -204,18 +205,19 @@ def plot_loss(output, histories):
             grid_y = y + height * tick / 4
             draw.line((x, grid_y, x + width, grid_y), fill="#dddddd", width=1)
             draw.text((x - 45, grid_y - 8), f"{ceiling * (1 - tick / 4):.2f}", fill="black", font=font)
-        for epoch in (0, 200, 400, 600, 800):
-            draw.text((x + width * epoch / EPOCHS - 6, y + height + 7),
+        for epoch in np.linspace(0, epochs, 5, dtype=int):
+            draw.text((x + width * epoch / epochs - 6, y + height + 7),
                       str(epoch), fill="black", font=font)
         for field, color in lines:
-            points = [(x + width * item["epoch"] / EPOCHS, y + height * (1 - item[field] / ceiling))
+            points = [(x + width * item["epoch"] / epochs, y + height * (1 - item[field] / ceiling))
                       for item in history]
             draw.line(points, fill=color, width=3)
     canvas.save(output)
 
 
 def plot_stability(output, runs):
-    canvas = Image.new("RGB", (1050, 695), "white")
+    height = 131 + len(runs) * 47
+    canvas = Image.new("RGB", (1050, height), "white")
     draw = ImageDraw.Draw(canvas)
     font = ImageFont.load_default(size=16)
     draw.text((25, 15), "Bootstrap cosine similarity to the full training CAV",
@@ -226,8 +228,8 @@ def plot_stability(output, runs):
     for tick in range(5):
         value = -1 + tick / 2
         x = left + (right - left) * tick / 4
-        draw.line((x, 82, x, 650), fill="#dddddd")
-        draw.text((x - 13, 655), f"{value:.1f}", fill="black", font=font)
+        draw.line((x, 82, x, height - 45), fill="#dddddd")
+        draw.text((x - 13, height - 40), f"{value:.1f}", fill="black", font=font)
     for index, (name, stats) in enumerate(runs.items()):
         y = 100 + index * 47
         color = "#1768b2" if name.endswith("bilateral") else "#d55828"
@@ -242,7 +244,7 @@ def plot_stability(output, runs):
 
 
 def plot_projections(output, runs):
-    canvas = Image.new("RGB", (1160, 670), "white")
+    canvas = Image.new("RGB", (1160, 190 + len(runs) * 40), "white")
     draw = ImageDraw.Draw(canvas)
     font = ImageFont.load_default(size=16)
     draw.text((25, 15), "Held-out projection checks | fraction of images",
@@ -272,14 +274,15 @@ def plot_projections(output, runs):
     canvas.save(output)
 
 
-def analyze(output, legacy_path):
+def analyze(output, legacy_path, l2=L2, epochs=EPOCHS, bootstraps=BOOTSTRAPS):
     torch.set_num_threads(2)
     rng = np.random.default_rng(SEED)
     inputs = json.loads((output / "extraction_inputs.json").read_text())
+    layers = inputs.get("layers", LAYERS)
     if inputs["files"][str(MANIFEST)] != digest(MANIFEST):
         raise ValueError("Current pilot manifest does not match activation provenance")
     rows = []
-    vectors = {layer: {method: [] for method in METHODS} for layer in LAYERS}
+    vectors = {layer: {method: [] for method in METHODS} for layer in layers}
     for row in read_rows(MANIFEST):
         sample = row["sample_id"]
         rows.append({key: row[key] for key in ("sample_id", "source", "subset", "label",
@@ -288,7 +291,7 @@ def analyze(output, legacy_path):
             rows[-1]["eligible"] = "failure" not in record
             rows[-1]["failure"] = "" if rows[-1]["eligible"] else str(record["failure"].item())
             if rows[-1]["eligible"]:
-                for layer in LAYERS:
+                for layer in layers:
                     for method in METHODS:
                         names = [f"{layer}_original"] + [f"{layer}_{method}_{s}" for s in STRENGTHS[1:]]
                         vectors[layer][method].append(np.stack([record[name] for name in names]))
@@ -304,7 +307,10 @@ def analyze(output, legacy_path):
     order = [positions[row["sample_id"]] for row in eligible]
     heldout = [i for i, row in enumerate(eligible) if row["split"] == "heldout"]
     selections = select_training(eligible, rng)
-    boots = {key: bootstrap_indices(eligible, value, rng) for key, value in selections.items()}
+    boots = {key: bootstrap_indices(eligible, value, rng, bootstraps) for key, value in selections.items()}
+    resamples = {key: [[eligible[index]["sample_id"] for index in draw] for draw in draws]
+                 for key, draws in boots.items()}
+    (output / "bootstrap_samples.json").write_text(json.dumps(resamples, indent=2) + "\n")
     selected = {key: {eligible[i]["sample_id"] for i in value} for key, value in selections.items()}
     for row in rows:
         for key in DOMAINS:
@@ -327,13 +333,19 @@ def analyze(output, legacy_path):
         "audit_sha256": inputs["audit_sha256"], "excluded_ids_checked": inputs["excluded_ids_checked"],
         "weights_sha256": inputs["files"]["weights/blur_jpg_prob0.5.pth"],
         "legacy_split_sha256": digest(legacy_path) if legacy_path is not None else None,
-        "layer_dimensions": LAYERS, "epochs": EPOCHS, "l2": L2, "bootstrap_runs": BOOTSTRAPS,
+        "layer_dimensions": layers, "epochs": epochs, "l2": l2, "bootstrap_runs": bootstraps,
+        "optimizer": "Adam", "learning_rate": .01,
+        "scaling": "training-only per-channel mean/std, std floor 1e-4",
+        "activation_inputs_sha256": digest(output / "extraction_inputs.json"),
+        "bootstrap_samples_sha256": digest(output / "bootstrap_samples.json"),
+        "analysis_script_sha256": digest(Path(__file__)),
+        "smoothing_parameters": {key: inputs[key] for key in ("filters", "blend", "feather_pixels")},
         "eligible_by_subset": dict(Counter(row["subset"] for row in eligible)),
         "failures": dict(Counter(row["failure"] for row in rows if not row["eligible"])),
         "training_counts": {key: dict(Counter(eligible[i]["subset"] for i in value))
                             for key, value in selections.items()},
         "heldout_counts": {group: len(indices) for group, indices in holdout_groups.items()},
-        "runs": {}, "between_training_domains_cosine": {},
+        "runs": {}, "between_training_domains_cosine": {}, "between_smoothing_methods_cosine": {},
     }
     all_projections = []
     all_history = []
@@ -345,15 +357,17 @@ def analyze(output, legacy_path):
             for method, values in data.items():
                 name = f"{layer}/{domain}/{method}"
                 print(f"Fitting {name} on {len(indices)} pairs", flush=True)
-                cav, weights, intercept, history = fit(values, indices, loss_holdouts)
+                cav, weights, intercept, history = fit(values, indices, loss_holdouts, l2, epochs)
                 fitted[method][domain] = cav
                 cosine = []
                 weights_boot = []
                 for draw in boots[domain]:
-                    boot_cav, _, _, _ = fit(values, draw)
+                    boot_cav, _, _, _ = fit(values, draw, l2=l2, epochs=epochs)
                     cosine.append(float(boot_cav @ cav))
                     weights_boot.append(boot_cav)
                 bootstrap = np.stack(weights_boot)
+                pairwise = bootstrap @ bootstrap.T
+                pairwise_values = pairwise[np.triu_indices(bootstraps, k=1)]
                 np.savez(output / f"{name.replace('/', '_')}_cav.npz", cav=cav,
                          lr_weights=weights, lr_intercept=intercept, bootstrap_cavs=bootstrap)
                 logits = values[heldout][:, [0, 3]] @ weights + intercept
@@ -361,6 +375,8 @@ def analyze(output, legacy_path):
                 stats = {
                     "train_pairs": len(indices), "final_losses": history[-1],
                     "bootstrap_cosines": cosine, "bootstrap_median": float(np.median(cosine)),
+                    "bootstrap_pairwise_cosine_median": float(np.median(pairwise_values)) if len(pairwise_values) else None,
+                    "bootstrap_pairwise_cosine_min": float(pairwise_values.min()) if len(pairwise_values) else None,
                     "heldout_accuracy": {key: float(correct[ids].mean()) for key, ids in holdout_groups.items()},
                     "projections": {},
                 }
@@ -391,6 +407,10 @@ def analyze(output, legacy_path):
                      for first, second in (("real", "fake"), ("real", "mixed"), ("fake", "mixed"))}
             for method, cavs in fitted.items()
         }
+        report["between_smoothing_methods_cosine"][layer] = {
+            domain: float(fitted["bilateral"][domain] @ fitted["frequency"][domain])
+            for domain in DOMAINS
+        }
         plot_loss(output / f"{layer}_loss.png", curves)
 
     write_csv(output / "loss.csv", all_history)
@@ -407,8 +427,13 @@ def main():
     parser.add_argument("--legacy-split", type=Path,
                         default=LEGACY_SPLIT if LEGACY_SPLIT.exists() else None,
                         help="optional archived layer3 split to verify against the rebuilt split")
+    parser.add_argument("--l2", type=float, default=L2)
+    parser.add_argument("--epochs", type=int, default=EPOCHS)
+    parser.add_argument("--bootstraps", type=int, default=BOOTSTRAPS)
     args = parser.parse_args()
-    analyze(args.output, args.legacy_split)
+    if args.l2 < 0 or args.epochs < 1 or args.bootstraps < 1:
+        parser.error("l2 must be nonnegative, epochs and bootstraps must be positive")
+    analyze(args.output, args.legacy_split, args.l2, args.epochs, args.bootstraps)
 
 
 if __name__ == "__main__":

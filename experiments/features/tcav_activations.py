@@ -38,7 +38,8 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def extract(output, audit_path):
+def extract(output, audit_path, layers=None):
+    layers = LAYERS if layers is None else layers
     samples = load_manifest(MANIFEST, "pilot", require_generator=True)
     audit = read_rows(audit_path)
     if not audit or any(row["primary_keep"] not in {"0", "1"} for row in audit):
@@ -68,6 +69,7 @@ def extract(output, audit_path):
         "filters": FILTER_PARAMETERS,
         "blend": AMOUNTS,
         "feather_pixels": 6,
+        "layers": layers,
     }))
     cache.mkdir(parents=True, exist_ok=True)
     if path.exists():
@@ -90,13 +92,14 @@ def extract(output, audit_path):
             pending[layer] = tensor.mean(dim=(-2, -1)).cpu().numpy()[0]
         return hook
 
-    for layer, module in model.get_target_layers().items():
+    for layer in layers:
+        module = getattr(model.model, layer)
         hooks.append(module.register_forward_hook(capture(layer)))
 
     def save_activation(image, variant, record):
         with torch.inference_mode():
             model.forward_logits(model.preprocess_tensor(image))
-        for layer, size in LAYERS.items():
+        for layer, size in layers.items():
             vector = pending[layer]
             if vector.shape != (size,) or not np.isfinite(vector).all():
                 raise ValueError(f"Invalid {layer} activation")
@@ -155,8 +158,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", type=Path, default=EXCLUSION_AUDIT)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--layers", nargs="+", choices=("layer1", "layer2", "layer3", "layer4"),
+                        default=list(LAYERS))
     args = parser.parse_args()
-    extract(args.output, args.audit)
+    dimensions = {"layer1": 256, "layer2": 512, "layer3": 1024, "layer4": 2048}
+    extract(args.output, args.audit, {layer: dimensions[layer] for layer in args.layers})
 
 
 if __name__ == "__main__":
