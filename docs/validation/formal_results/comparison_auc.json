@@ -4,37 +4,41 @@
     {
       "model": "cnndetection",
       "manifest": "data/test_manifest.csv",
-      "manifest_sha256": "3d55a9c41e66b9c26976cafd39484ca2a512effecdb8055da11767a67fd03867",
+      "manifest_sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443",
       "predictions": "docs/validation/formal_results/cnndetection/predictions.csv",
       "predictions_sha256": "7ea2bff8730917c19a699884f08716131e6ecca229db927d6fc9307ca9b69307",
+      "prediction_rows_used": 2302,
+      "prediction_rows_total": 2500,
       "groups": {
         "DFF": {
-          "real": 500,
-          "fake": 1000,
-          "roc_auc": 0.600102
+          "real": 499,
+          "fake": 998,
+          "roc_auc": 0.6001983927775391
         },
         "GAN": {
-          "real": 500,
-          "fake": 500,
-          "roc_auc": 0.912708
+          "real": 493,
+          "fake": 312,
+          "roc_auc": 0.9220107140999636
         }
       }
     },
     {
       "model": "syntheticsight",
       "manifest": "data/test_manifest.csv",
-      "manifest_sha256": "3d55a9c41e66b9c26976cafd39484ca2a512effecdb8055da11767a67fd03867",
+      "manifest_sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443",
       "predictions": "docs/validation/formal_results/syntheticsight/predictions.csv",
       "predictions_sha256": "7a5553f2d317bb582fa508e8b72178654e63cb4ca03207b587f365b74f2ce65f",
+      "prediction_rows_used": 2302,
+      "prediction_rows_total": 2500,
       "groups": {
         "DFF": {
-          "real": 500,
-          "fake": 1000,
-          "roc_auc": 0.516642
+          "real": 499,
+          "fake": 998,
+          "roc_auc": 0.5159155987325352
         },
         "GAN": {
-          "real": 500,
-          "fake": 500,
+          "real": 493,
+          "fake": 312,
           "roc_auc": 1.0
         }
       }
@@ -42,19 +46,21 @@
     {
       "model": "univfd",
       "manifest": "data/test_manifest.csv",
-      "manifest_sha256": "3d55a9c41e66b9c26976cafd39484ca2a512effecdb8055da11767a67fd03867",
+      "manifest_sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443",
       "predictions": "docs/validation/formal_results/univfd/predictions.csv",
       "predictions_sha256": "c02a7c23aed3c1d2a581c5ecdd26029923debcccf9f23af82753874a8b602e28",
+      "prediction_rows_used": 2302,
+      "prediction_rows_total": 2500,
       "groups": {
         "DFF": {
-          "real": 500,
-          "fake": 1000,
-          "roc_auc": 0.846074
+          "real": 499,
+          "fake": 998,
+          "roc_auc": 0.8459845542788985
         },
         "GAN": {
-          "real": 500,
-          "fake": 500,
-          "roc_auc": 0.903212
+          "real": 493,
+          "fake": 312,
+          "roc_auc": 0.9027929474176939
         }
       }
     }
