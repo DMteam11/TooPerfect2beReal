@@ -1,0 +1,1115 @@
+{
+  "manifest": "data/pilot_manifest.csv",
+  "split": "pilot",
+  "sample_count": 600,
+  "verification": {
+    "complete": true,
+    "images": 600,
+    "models_methods": {
+      "syntheticsight/gradcam": {
+        "images": 600,
+        "threshold_decision_mismatches": 0,
+        "max_absolute_score_difference": 0.0
+      },
+      "cnndetection/gradcam": {
+        "images": 600,
+        "threshold_decision_mismatches": 0,
+        "max_absolute_score_difference": 0.0
+      },
+      "syntheticsight/ig": {
+        "images": 600,
+        "threshold_decision_mismatches": 0,
+        "max_absolute_score_difference": 0.0
+      },
+      "cnndetection/ig": {
+        "images": 600,
+        "threshold_decision_mismatches": 0,
+        "max_absolute_score_difference": 0.0
+      },
+      "univfd/ig": {
+        "images": 600,
+        "threshold_decision_mismatches": 0,
+        "max_absolute_score_difference": 0.0
+      },
+      "syntheticsight/lime": {
+        "images": 600,
+        "threshold_decision_mismatches": 0,
+        "max_absolute_score_difference": 0.0
+      },
+      "cnndetection/lime": {
+        "images": 600,
+        "threshold_decision_mismatches": 0,
+        "max_absolute_score_difference": 0.0
+      },
+      "univfd/lime": {
+        "images": 600,
+        "threshold_decision_mismatches": 0,
+        "max_absolute_score_difference": 0.0
+      }
+    },
+    "heatmaps": 4800,
+    "roi_success": 588,
+    "roi_failed": {
+      "out_of_bounds": 11,
+      "no_face": 1
+    }
+  },
+  "forehead_extension": {
+    "roi_ok": 588,
+    "forehead_qa_ok": 558,
+    "definition": "DA PR #10 face_features_v1: forehead_mask(landmarks) & roi_v1.background & MediaPipe SelfieMulticlass face-skin (category 3); QA gate >= max(32, 10% eroded candidate interior) and >= 16 px in central 224x224."
+  },
+  "jobs_all": {
+    "syntheticsight/gradcam": {
+      "n": 600,
+      "prediction_mismatches": 0,
+      "roi_positive_attribution_enrichment": {
+        "eyes": {
+          "n": 582,
+          "median": 0.912842,
+          "fraction_above_uniform": 0.441581
+        },
+        "mouth": {
+          "n": 582,
+          "median": 0.3328,
+          "fraction_above_uniform": 0.386598
+        },
+        "cheeks": {
+          "n": 582,
+          "median": 0.667791,
+          "fraction_above_uniform": 0.257732
+        },
+        "skin": {
+          "n": 582,
+          "median": 0.824795,
+          "fraction_above_uniform": 0.365979
+        },
+        "background": {
+          "n": 582,
+          "median": 1.066099,
+          "fraction_above_uniform": 0.621993
+        }
+      },
+      "roi_with_forehead_positive_enrichment": {
+        "eyes": {
+          "n": 582,
+          "median": 0.9128,
+          "iqr": [
+            0.1861,
+            1.375
+          ],
+          "frac_gt_1": 0.4416
+        },
+        "mouth": {
+          "n": 582,
+          "median": 0.3328,
+          "iqr": [
+            0.0,
+            1.4534
+          ],
+          "frac_gt_1": 0.3866
+        },
+        "cheeks": {
+          "n": 582,
+          "median": 0.6678,
+          "iqr": [
+            0.1813,
+            1.01
+          ],
+          "frac_gt_1": 0.2577
+        },
+        "forehead": {
+          "n": 552,
+          "median": 0.7612,
+          "iqr": [
+            0.222,
+            1.2157
+          ],
+          "frac_gt_1": 0.3442
+        },
+        "skin": {
+          "n": 582,
+          "median": 0.8248,
+          "iqr": [
+            0.3354,
+            1.1113
+          ],
+          "frac_gt_1": 0.366
+        },
+        "skin_plus_forehead": {
+          "n": 582,
+          "median": 0.9059,
+          "iqr": [
+            0.485,
+            1.0963
+          ],
+          "frac_gt_1": 0.3591
+        },
+        "background_non_forehead": {
+          "n": 582,
+          "median": 1.0539,
+          "iqr": [
+            0.9175,
+            1.3509
+          ],
+          "frac_gt_1": 0.6168
+        },
+        "background": {
+          "n": 582,
+          "median": 1.0661,
+          "iqr": [
+            0.9354,
+            1.2984
+          ],
+          "frac_gt_1": 0.622
+        }
+      }
+    },
+    "syntheticsight/ig": {
+      "n": 600,
+      "prediction_mismatches": 0,
+      "median_ig_abs_residual": 0.287345,
+      "p95_ig_abs_residual": 0.933374,
+      "roi_positive_attribution_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 1.637856,
+          "fraction_above_uniform": 0.909864
+        },
+        "mouth": {
+          "n": 588,
+          "median": 1.304618,
+          "fraction_above_uniform": 0.826531
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.928681,
+          "fraction_above_uniform": 0.384354
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.988212,
+          "fraction_above_uniform": 0.472789
+        },
+        "background": {
+          "n": 588,
+          "median": 0.946956,
+          "fraction_above_uniform": 0.306122
+        }
+      },
+      "roi_negative_attribution_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 1.633816,
+          "fraction_above_uniform": 0.887755
+        },
+        "mouth": {
+          "n": 588,
+          "median": 1.348265,
+          "fraction_above_uniform": 0.858844
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.925942,
+          "fraction_above_uniform": 0.389456
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.976249,
+          "fraction_above_uniform": 0.454082
+        },
+        "background": {
+          "n": 588,
+          "median": 0.943679,
+          "fraction_above_uniform": 0.304422
+        }
+      },
+      "roi_with_forehead_positive_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 1.6379,
+          "iqr": [
+            1.295,
+            1.9976
+          ],
+          "frac_gt_1": 0.9099
+        },
+        "mouth": {
+          "n": 588,
+          "median": 1.3046,
+          "iqr": [
+            1.0592,
+            1.6055
+          ],
+          "frac_gt_1": 0.8265
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.9287,
+          "iqr": [
+            0.7777,
+            1.0897
+          ],
+          "frac_gt_1": 0.3844
+        },
+        "forehead": {
+          "n": 558,
+          "median": 0.8656,
+          "iqr": [
+            0.6721,
+            1.0692
+          ],
+          "frac_gt_1": 0.3333
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.9882,
+          "iqr": [
+            0.8511,
+            1.1255
+          ],
+          "frac_gt_1": 0.4728
+        },
+        "skin_plus_forehead": {
+          "n": 588,
+          "median": 0.96,
+          "iqr": [
+            0.832,
+            1.0863
+          ],
+          "frac_gt_1": 0.4167
+        },
+        "background_non_forehead": {
+          "n": 588,
+          "median": 0.9513,
+          "iqr": [
+            0.8652,
+            1.047
+          ],
+          "frac_gt_1": 0.3724
+        },
+        "background": {
+          "n": 588,
+          "median": 0.947,
+          "iqr": [
+            0.8811,
+            1.0164
+          ],
+          "frac_gt_1": 0.3061
+        }
+      }
+    },
+    "syntheticsight/lime": {
+      "n": 600,
+      "prediction_mismatches": 0,
+      "median_lime_r2": 0.327315,
+      "lime_r2_below_0_4": 382,
+      "lime_r2_at_least_0_5": 147,
+      "roi_positive_attribution_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 1.593454,
+          "fraction_above_uniform": 0.80102
+        },
+        "mouth": {
+          "n": 588,
+          "median": 0.900211,
+          "fraction_above_uniform": 0.44898
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.878802,
+          "fraction_above_uniform": 0.358844
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.957913,
+          "fraction_above_uniform": 0.418367
+        },
+        "background": {
+          "n": 588,
+          "median": 0.981311,
+          "fraction_above_uniform": 0.445578
+        }
+      },
+      "roi_negative_attribution_enrichment": {
+        "eyes": {
+          "n": 512,
+          "median": 0.0,
+          "fraction_above_uniform": 0.109375
+        },
+        "mouth": {
+          "n": 512,
+          "median": 0.554927,
+          "fraction_above_uniform": 0.394531
+        },
+        "cheeks": {
+          "n": 512,
+          "median": 0.866201,
+          "fraction_above_uniform": 0.462891
+        },
+        "skin": {
+          "n": 512,
+          "median": 1.004012,
+          "fraction_above_uniform": 0.503906
+        },
+        "background": {
+          "n": 512,
+          "median": 1.0232,
+          "fraction_above_uniform": 0.537109
+        }
+      },
+      "roi_with_forehead_positive_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 1.5935,
+          "iqr": [
+            1.1019,
+            2.2795
+          ],
+          "frac_gt_1": 0.801
+        },
+        "mouth": {
+          "n": 588,
+          "median": 0.9002,
+          "iqr": [
+            0.4202,
+            1.2957
+          ],
+          "frac_gt_1": 0.449
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.8788,
+          "iqr": [
+            0.6463,
+            1.1042
+          ],
+          "frac_gt_1": 0.3588
+        },
+        "forehead": {
+          "n": 558,
+          "median": 1.0082,
+          "iqr": [
+            0.6715,
+            1.3648
+          ],
+          "frac_gt_1": 0.5072
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.9579,
+          "iqr": [
+            0.7627,
+            1.1175
+          ],
+          "frac_gt_1": 0.4184
+        },
+        "skin_plus_forehead": {
+          "n": 588,
+          "median": 0.9817,
+          "iqr": [
+            0.8305,
+            1.1169
+          ],
+          "frac_gt_1": 0.4575
+        },
+        "background_non_forehead": {
+          "n": 588,
+          "median": 0.9737,
+          "iqr": [
+            0.875,
+            1.0883
+          ],
+          "frac_gt_1": 0.4252
+        },
+        "background": {
+          "n": 588,
+          "median": 0.9813,
+          "iqr": [
+            0.891,
+            1.0678
+          ],
+          "frac_gt_1": 0.4456
+        }
+      }
+    },
+    "cnndetection/gradcam": {
+      "n": 600,
+      "prediction_mismatches": 0,
+      "roi_positive_attribution_enrichment": {
+        "eyes": {
+          "n": 537,
+          "median": 0.0,
+          "fraction_above_uniform": 0.150838
+        },
+        "mouth": {
+          "n": 537,
+          "median": 0.0,
+          "fraction_above_uniform": 0.102421
+        },
+        "cheeks": {
+          "n": 537,
+          "median": 0.04659,
+          "fraction_above_uniform": 0.119181
+        },
+        "skin": {
+          "n": 537,
+          "median": 0.231761,
+          "fraction_above_uniform": 0.18622
+        },
+        "background": {
+          "n": 537,
+          "median": 1.365893,
+          "fraction_above_uniform": 0.802607
+        }
+      },
+      "roi_with_forehead_positive_enrichment": {
+        "eyes": {
+          "n": 537,
+          "median": 0.0,
+          "iqr": [
+            0.0,
+            0.2208
+          ],
+          "frac_gt_1": 0.1508
+        },
+        "mouth": {
+          "n": 537,
+          "median": 0.0,
+          "iqr": [
+            0.0,
+            0.0468
+          ],
+          "frac_gt_1": 0.1024
+        },
+        "cheeks": {
+          "n": 537,
+          "median": 0.0466,
+          "iqr": [
+            0.0,
+            0.3078
+          ],
+          "frac_gt_1": 0.1192
+        },
+        "skin": {
+          "n": 537,
+          "median": 0.2318,
+          "iqr": [
+            0.0055,
+            0.7602
+          ],
+          "frac_gt_1": 0.1862
+        },
+        "skin_plus_forehead": {
+          "n": 537,
+          "median": 0.2995,
+          "iqr": [
+            0.0335,
+            0.8491
+          ],
+          "frac_gt_1": 0.2123
+        },
+        "background_non_forehead": {
+          "n": 537,
+          "median": 1.455,
+          "iqr": [
+            1.116,
+            1.6139
+          ],
+          "frac_gt_1": 0.797
+        },
+        "background": {
+          "n": 537,
+          "median": 1.3659,
+          "iqr": [
+            1.13,
+            1.4509
+          ],
+          "frac_gt_1": 0.8026
+        },
+        "forehead": {
+          "n": 512,
+          "median": 0.027,
+          "iqr": [
+            0.0,
+            0.4996
+          ],
+          "frac_gt_1": 0.1719
+        }
+      }
+    },
+    "cnndetection/ig": {
+      "n": 600,
+      "prediction_mismatches": 0,
+      "median_ig_abs_residual": 0.144498,
+      "p95_ig_abs_residual": 0.44623,
+      "roi_positive_attribution_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 1.599224,
+          "fraction_above_uniform": 0.931973
+        },
+        "mouth": {
+          "n": 588,
+          "median": 1.169708,
+          "fraction_above_uniform": 0.678571
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.823913,
+          "fraction_above_uniform": 0.215986
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.882219,
+          "fraction_above_uniform": 0.270408
+        },
+        "background": {
+          "n": 588,
+          "median": 0.991912,
+          "fraction_above_uniform": 0.469388
+        }
+      },
+      "roi_negative_attribution_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 1.735008,
+          "fraction_above_uniform": 0.937075
+        },
+        "mouth": {
+          "n": 588,
+          "median": 1.163128,
+          "fraction_above_uniform": 0.685374
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.816563,
+          "fraction_above_uniform": 0.197279
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.87449,
+          "fraction_above_uniform": 0.241497
+        },
+        "background": {
+          "n": 588,
+          "median": 0.995094,
+          "fraction_above_uniform": 0.479592
+        }
+      },
+      "roi_with_forehead_positive_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 1.5992,
+          "iqr": [
+            1.3011,
+            1.992
+          ],
+          "frac_gt_1": 0.932
+        },
+        "mouth": {
+          "n": 588,
+          "median": 1.1697,
+          "iqr": [
+            0.9352,
+            1.4188
+          ],
+          "frac_gt_1": 0.6786
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.8239,
+          "iqr": [
+            0.7002,
+            0.9707
+          ],
+          "frac_gt_1": 0.216
+        },
+        "forehead": {
+          "n": 558,
+          "median": 0.7312,
+          "iqr": [
+            0.5685,
+            0.8893
+          ],
+          "frac_gt_1": 0.172
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.8822,
+          "iqr": [
+            0.7549,
+            1.0086
+          ],
+          "frac_gt_1": 0.2704
+        },
+        "skin_plus_forehead": {
+          "n": 588,
+          "median": 0.8458,
+          "iqr": [
+            0.7392,
+            0.9536
+          ],
+          "frac_gt_1": 0.1735
+        },
+        "background_non_forehead": {
+          "n": 588,
+          "median": 1.0285,
+          "iqr": [
+            0.9546,
+            1.0979
+          ],
+          "frac_gt_1": 0.6037
+        },
+        "background": {
+          "n": 588,
+          "median": 0.9919,
+          "iqr": [
+            0.9332,
+            1.0564
+          ],
+          "frac_gt_1": 0.4694
+        }
+      }
+    },
+    "cnndetection/lime": {
+      "n": 600,
+      "prediction_mismatches": 0,
+      "median_lime_r2": 0.181801,
+      "lime_r2_below_0_4": 600,
+      "lime_r2_at_least_0_5": 0,
+      "roi_positive_attribution_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 0.92469,
+          "fraction_above_uniform": 0.401361
+        },
+        "mouth": {
+          "n": 588,
+          "median": 0.982148,
+          "fraction_above_uniform": 0.479592
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.932099,
+          "fraction_above_uniform": 0.341837
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.965957,
+          "fraction_above_uniform": 0.394558
+        },
+        "background": {
+          "n": 588,
+          "median": 1.018014,
+          "fraction_above_uniform": 0.620748
+        }
+      },
+      "roi_negative_attribution_enrichment": {
+        "eyes": {
+          "n": 233,
+          "median": 1.142306,
+          "fraction_above_uniform": 0.545064
+        },
+        "mouth": {
+          "n": 233,
+          "median": 0.755996,
+          "fraction_above_uniform": 0.454936
+        },
+        "cheeks": {
+          "n": 233,
+          "median": 0.944884,
+          "fraction_above_uniform": 0.472103
+        },
+        "skin": {
+          "n": 233,
+          "median": 1.057465,
+          "fraction_above_uniform": 0.515021
+        },
+        "background": {
+          "n": 233,
+          "median": 0.938209,
+          "fraction_above_uniform": 0.39485
+        }
+      },
+      "roi_with_forehead_positive_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 0.9247,
+          "iqr": [
+            0.677,
+            1.0997
+          ],
+          "frac_gt_1": 0.4014
+        },
+        "mouth": {
+          "n": 588,
+          "median": 0.9821,
+          "iqr": [
+            0.712,
+            1.1522
+          ],
+          "frac_gt_1": 0.4796
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.9321,
+          "iqr": [
+            0.8295,
+            1.0523
+          ],
+          "frac_gt_1": 0.3418
+        },
+        "forehead": {
+          "n": 558,
+          "median": 0.9639,
+          "iqr": [
+            0.8108,
+            1.1061
+          ],
+          "frac_gt_1": 0.4158
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.966,
+          "iqr": [
+            0.8682,
+            1.0461
+          ],
+          "frac_gt_1": 0.3946
+        },
+        "skin_plus_forehead": {
+          "n": 588,
+          "median": 0.9655,
+          "iqr": [
+            0.8763,
+            1.0347
+          ],
+          "frac_gt_1": 0.3554
+        },
+        "background_non_forehead": {
+          "n": 588,
+          "median": 1.0242,
+          "iqr": [
+            0.9767,
+            1.0814
+          ],
+          "frac_gt_1": 0.6446
+        },
+        "background": {
+          "n": 588,
+          "median": 1.018,
+          "iqr": [
+            0.9774,
+            1.0622
+          ],
+          "frac_gt_1": 0.6207
+        }
+      }
+    },
+    "univfd/ig": {
+      "n": 600,
+      "prediction_mismatches": 0,
+      "median_ig_abs_residual": 0.634771,
+      "p95_ig_abs_residual": 2.248686,
+      "roi_positive_attribution_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 2.268309,
+          "fraction_above_uniform": 0.984694
+        },
+        "mouth": {
+          "n": 588,
+          "median": 1.28995,
+          "fraction_above_uniform": 0.77551
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.780406,
+          "fraction_above_uniform": 0.183673
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.849021,
+          "fraction_above_uniform": 0.234694
+        },
+        "background": {
+          "n": 588,
+          "median": 0.975306,
+          "fraction_above_uniform": 0.404762
+        }
+      },
+      "roi_negative_attribution_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 2.273664,
+          "fraction_above_uniform": 0.984694
+        },
+        "mouth": {
+          "n": 588,
+          "median": 1.209672,
+          "fraction_above_uniform": 0.72449
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.802586,
+          "fraction_above_uniform": 0.202381
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.871562,
+          "fraction_above_uniform": 0.251701
+        },
+        "background": {
+          "n": 588,
+          "median": 0.972929,
+          "fraction_above_uniform": 0.411565
+        }
+      },
+      "roi_with_forehead_positive_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 2.2683,
+          "iqr": [
+            1.8371,
+            2.9349
+          ],
+          "frac_gt_1": 0.9847
+        },
+        "mouth": {
+          "n": 588,
+          "median": 1.2899,
+          "iqr": [
+            1.0391,
+            1.622
+          ],
+          "frac_gt_1": 0.7755
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.7804,
+          "iqr": [
+            0.6505,
+            0.9342
+          ],
+          "frac_gt_1": 0.1837
+        },
+        "forehead": {
+          "n": 558,
+          "median": 0.7443,
+          "iqr": [
+            0.5853,
+            0.9224
+          ],
+          "frac_gt_1": 0.1918
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.849,
+          "iqr": [
+            0.7139,
+            0.9918
+          ],
+          "frac_gt_1": 0.2347
+        },
+        "skin_plus_forehead": {
+          "n": 588,
+          "median": 0.8316,
+          "iqr": [
+            0.7061,
+            0.9502
+          ],
+          "frac_gt_1": 0.1973
+        },
+        "background_non_forehead": {
+          "n": 588,
+          "median": 1.0032,
+          "iqr": [
+            0.9029,
+            1.1
+          ],
+          "frac_gt_1": 0.5034
+        },
+        "background": {
+          "n": 588,
+          "median": 0.9753,
+          "iqr": [
+            0.8901,
+            1.0521
+          ],
+          "frac_gt_1": 0.4048
+        }
+      }
+    },
+    "univfd/lime": {
+      "n": 600,
+      "prediction_mismatches": 0,
+      "median_lime_r2": 0.571345,
+      "lime_r2_below_0_4": 94,
+      "lime_r2_at_least_0_5": 410,
+      "roi_positive_attribution_enrichment": {
+        "eyes": {
+          "n": 585,
+          "median": 2.929018,
+          "fraction_above_uniform": 0.781197
+        },
+        "mouth": {
+          "n": 585,
+          "median": 0.899585,
+          "fraction_above_uniform": 0.475214
+        },
+        "cheeks": {
+          "n": 585,
+          "median": 1.146029,
+          "fraction_above_uniform": 0.6
+        },
+        "skin": {
+          "n": 585,
+          "median": 1.432128,
+          "fraction_above_uniform": 0.765812
+        },
+        "background": {
+          "n": 585,
+          "median": 0.685026,
+          "fraction_above_uniform": 0.150427
+        }
+      },
+      "roi_negative_attribution_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 0.189673,
+          "fraction_above_uniform": 0.244898
+        },
+        "mouth": {
+          "n": 588,
+          "median": 0.729015,
+          "fraction_above_uniform": 0.426871
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.870172,
+          "fraction_above_uniform": 0.413265
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.877443,
+          "fraction_above_uniform": 0.380952
+        },
+        "background": {
+          "n": 588,
+          "median": 1.049064,
+          "fraction_above_uniform": 0.603741
+        }
+      },
+      "roi_with_forehead_positive_enrichment": {
+        "eyes": {
+          "n": 585,
+          "median": 2.929,
+          "iqr": [
+            1.2455,
+            4.8955
+          ],
+          "frac_gt_1": 0.7812
+        },
+        "mouth": {
+          "n": 585,
+          "median": 0.8996,
+          "iqr": [
+            0.1882,
+            2.3228
+          ],
+          "frac_gt_1": 0.4752
+        },
+        "cheeks": {
+          "n": 585,
+          "median": 1.146,
+          "iqr": [
+            0.6847,
+            1.7127
+          ],
+          "frac_gt_1": 0.6
+        },
+        "forehead": {
+          "n": 556,
+          "median": 0.9963,
+          "iqr": [
+            0.4583,
+            1.6575
+          ],
+          "frac_gt_1": 0.4964
+        },
+        "skin": {
+          "n": 585,
+          "median": 1.4321,
+          "iqr": [
+            1.0308,
+            1.8088
+          ],
+          "frac_gt_1": 0.7658
+        },
+        "skin_plus_forehead": {
+          "n": 585,
+          "median": 1.3841,
+          "iqr": [
+            1.0919,
+            1.647
+          ],
+          "frac_gt_1": 0.8017
+        },
+        "background_non_forehead": {
+          "n": 585,
+          "median": 0.6205,
+          "iqr": [
+            0.42,
+            0.8511
+          ],
+          "frac_gt_1": 0.1436
+        },
+        "background": {
+          "n": 585,
+          "median": 0.685,
+          "iqr": [
+            0.5364,
+            0.879
+          ],
+          "frac_gt_1": 0.1504
+        }
+      }
+    }
+  },
+  "dff_pairs": {
+    "syntheticsight/gradcam": {
+      "matched_inpainting_original": 100,
+      "median_fake_logit_difference": 1.621932
+    },
+    "syntheticsight/ig": {
+      "matched_inpainting_original": 100,
+      "median_fake_logit_difference": 1.621932
+    },
+    "syntheticsight/lime": {
+      "matched_inpainting_original": 100,
+      "median_fake_logit_difference": 1.621932
+    },
+    "cnndetection/gradcam": {
+      "matched_inpainting_original": 100,
+      "median_fake_logit_difference": 7.410617
+    },
+    "cnndetection/ig": {
+      "matched_inpainting_original": 100,
+      "median_fake_logit_difference": 7.410617
+    },
+    "cnndetection/lime": {
+      "matched_inpainting_original": 100,
+      "median_fake_logit_difference": 7.410606
+    },
+    "univfd/ig": {
+      "matched_inpainting_original": 100,
+      "median_fake_logit_difference": 5.906548
+    },
+    "univfd/lime": {
+      "matched_inpainting_original": 100,
+      "median_fake_logit_difference": 5.906548
+    }
+  }
+}
