@@ -68,7 +68,10 @@ def main() -> None:
             return
 
         output_dir = project_path(config["output_dir"])
-        EXPERIMENTS[experiment](model, samples, output_dir)
+        if experiment == "xai":
+            run_xai(model, samples, output_dir, settings=config.get("xai"))
+        else:
+            EXPERIMENTS[experiment](model, samples, output_dir)
         run_info = {
             "experiment": experiment,
             "model": model.name,
