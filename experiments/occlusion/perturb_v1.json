@@ -37,6 +37,7 @@
     "pilot_youden": "docs/validation/formal_results/pilot_thresholds_youden.json 的 candidate_threshold；需 DA／YUZI 決定是否並列"
   },
   "active_threshold_ids": [
-    "official"
+    "official",
+    "pilot_youden"
   ]
 }

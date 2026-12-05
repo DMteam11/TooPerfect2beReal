@@ -10,10 +10,11 @@
 |---|---|
 | 擾動函式（遮擋、局部模糊）與測試 | 完成 |
 | 主流程 `run.py`（區域、對照、分數、CSV） | 完成，smoke 10 張已跑通 |
-| pilot 600 張（三模型） | 執行中或已完成，見 `results/pilot_occlusion_*` |
-| 合併與檢查工具 | 完成，CNNDetection pilot 通過檢查 |
+| pilot 600 張（三模型，兩組門檻） | 重跑中，供負責人自行檢查，見 `results/pilot_occlusion_*` |
+| 合併與檢查工具 | 完成 |
+| 門檻 | 決定採用兩組：`official` 與 `pilot_youden` |
 | 平滑強度 | **暫定**（sigma 2.0、4.0），等 DA 定案 |
-| 正式 2,302 張 | **未執行**，等平滑定案與門檻決定 |
+| 正式 2,302 張 | **未執行**，等平滑定案 |
 
 ## 2. 區域定義（採用 DA 更新後的內容）
 
@@ -34,7 +35,9 @@
 | `occlude`（遮擋） | 灰階值 127 | 暫定，HSIANG 的預設值 |
 | `smooth`（高斯模糊） | sigma 2.0、4.0 | **暫定**，待 DA 定案；定案後只重跑平滑的列 |
 
-門檻：`official`（各模型官方門檻）。`pilot_youden` 是否並列，待 DA／YUZI 決定。
+門檻有兩組，每個擾動各產生兩列：
+- `official`：各模型的官方門檻（CNNDetection 為 0.5）。
+- `pilot_youden`：用 pilot 資料算出的候選門檻，來源是 `docs/validation/formal_results/pilot_thresholds_youden.json`。DA 與 YUZI 的正式分析也使用這兩組門檻，因此本實驗兩組都報告。
 
 ## 4. 執行方式
 
@@ -74,8 +77,7 @@ python -m unittest tests.test_occlusion tests.test_occlusion_run tests.test_merg
 
 ## 7. 尚未完成、需要他人配合
 
-- **DA**：平滑的強度（sigma 或其他參數），以及平滑套用的範圍（臉頰加額頭，或分開）。
-- **YUZI／團隊**：正式執行前確認是否並列 `pilot_youden` 門檻。
-- **正式 2,302 張**：等上述兩項定案後執行。
+- **DA**：平滑的強度（sigma 或其他參數），以及平滑套用的範圍。
+- **正式 2,302 張**：等平滑定案後執行。
 - **目視抽查**：挑幾張圖確認遮罩位置正確，之後再交給 WEI。
 - **平滑定案後**：刪除暫定值的平滑列，只保留定案的強度。
