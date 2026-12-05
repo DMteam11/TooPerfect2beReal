@@ -1,0 +1,42 @@
+{
+  "version": "perturb_v1",
+  "regions": {
+    "eyes": "roi_v1 的 eyes",
+    "mouth": "roi_v1 的 mouth",
+    "cheeks": "roi_v1 的 cheeks",
+    "forehead": "DA 的 forehead_mask() 與 roi_v1 的 background、皮膚分割取交集（experiments/features/skin.py）",
+    "skin": "cheeks ∪ forehead，對應 DA 的皮膚綜合指標；額頭不足時只用 cheeks（與 DA 的 measure_skin 相同）",
+    "background": "roi_v1 的 background 扣掉 forehead",
+    "left_half": "臉部（~background）中，x 小於雙眼中點的像素",
+    "right_half": "臉部（~background）中，x 大於等於雙眼中點的像素"
+  },
+  "forehead_min": {
+    "source": "experiments/features/skin.py 的 MIN_FOREHEAD_PIXELS、MIN_FOREHEAD_FRACTION",
+    "min_pixels": 32,
+    "min_fraction": 0.1
+  },
+  "controls": {
+    "enabled": true,
+    "source": "experiments/occlusion/roi.py 的 build_controls（同面積隨機平移，沿用 roi_v1 的 control 設定）"
+  },
+  "methods": {
+    "occlude": {
+      "fill": 127,
+      "status": "暫定：HSIANG 的預設灰階值，尚未定案"
+    },
+    "smooth": {
+      "sigmas": [
+        2.0,
+        4.0
+      ],
+      "status": "暫定：HSIANG 先用的預設值，DA 確認後替換；替換時需整批重跑平滑的列"
+    }
+  },
+  "threshold_ids": {
+    "official": "model.threshold（各模型官方門檻）",
+    "pilot_youden": "docs/validation/formal_results/pilot_thresholds_youden.json 的 candidate_threshold；需 DA／YUZI 決定是否並列"
+  },
+  "active_threshold_ids": [
+    "official"
+  ]
+}
