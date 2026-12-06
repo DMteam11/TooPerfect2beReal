@@ -5,8 +5,8 @@
     "mouth": "roi_v1 的 mouth",
     "cheeks": "roi_v1 的 cheeks",
     "forehead": "DA 的 forehead_mask() 與 roi_v1 的 background、皮膚分割取交集（experiments/features/skin.py）",
-    "skin": "cheeks ∪ forehead，對應 DA 的皮膚綜合指標；額頭不足時只用 cheeks（與 DA 的 measure_skin 相同）",
-    "background": "roi_v1 的 background 扣掉 forehead",
+    "skin": "實驗組：(cheeks ∩ 可見皮膚) ∪ 可見額頭，與 DA 的 tcav_intervention.py 相同",
+    "background": "對照組：roi_v1 的 background 扣掉可見皮膚與額頭幾何範圍，權重與皮膚分布匹配（DA 的 match_background_alpha）",
     "left_half": "臉部（~background）中，x 小於雙眼中點的像素",
     "right_half": "臉部（~background）中，x 大於等於雙眼中點的像素"
   },
@@ -22,14 +22,30 @@
   "methods": {
     "occlude": {
       "fill": 127,
-      "status": "暫定：HSIANG 的預設灰階值，尚未定案"
+      "status": "暫定：HSIANG 的預設灰階值，尚未定案；遮擋對所有區域執行"
     },
     "smooth": {
-      "sigmas": [
-        2.0,
-        4.0
+      "methods": [
+        "frequency",
+        "bilateral"
       ],
-      "status": "暫定：HSIANG 先用的預設值，DA 確認後替換；替換時需整批重跑平滑的列"
+      "strength": "strong",
+      "amount": 1.0,
+      "feather_px": 6,
+      "frequency_sigmas": [
+        0.5,
+        3.5
+      ],
+      "bilateral_params": [
+        17,
+        0.09,
+        5
+      ],
+      "regions": {
+        "skin": "real（實驗組）",
+        "background": "ctl（匹配的對照組）"
+      },
+      "status": "採用 DA 的正式設定（origin/da/tcav），強度只用 strong"
     }
   },
   "threshold_ids": {
@@ -39,5 +55,10 @@
   "active_threshold_ids": [
     "official",
     "pilot_youden"
-  ]
+  ],
+  "skin_validity": {
+    "min_forehead_weight_pixels": 300,
+    "weight_threshold": 0.9,
+    "note": "額頭 Laplacian 有效且羽化後權重 > 0.9 的像素至少 300 個，與 DA 相同"
+  }
 }

@@ -1,10 +1,9 @@
-"""HSIANG 的遮擋與局部平滑實驗（第 3 步）。
+"""HSIANG 的遮擋與平滑實驗（第 3 步）。
 
-對每張圖、每個區域產生一組修改後的圖，分別交給模型評分，輸出 perturbations.csv。
-- 區域定義採用 DA 更新後的內容：eyes、mouth、cheeks 來自 roi_v1；forehead 來自 DA 的 forehead_mask()；
-  skin = cheeks ∪ forehead；background = 原背景扣掉 forehead；另有左右半臉。
-- 同面積隨機對照來自 roi.build_controls。
-- 參數見 perturb_v1.json。平滑的 sigma 為 null 時不執行平滑，並記錄在 occlusion_plan.json。
+- 遮擋：對 8 個區域各做一次硬遮罩（灰階 127），並與同面積隨機對照比較。
+- 平滑：依 DA 的正式設定，只做實驗組（皮膚：臉頰與可見皮膚、可見額頭）與對照組（背景，權重與皮膚匹配）。
+  方法為 frequency 與 bilateral，強度只用 strong。
+- 兩組門檻（official、pilot_youden）各產生一列。
 
 列的單位是 (sample, perturbation, threshold_id)。ROI 失敗或區域不足時，該列保留但分數欄留空。
 """
@@ -19,17 +18,19 @@ from pathlib import Path
 from typing import Callable
 
 import numpy as np
-from scipy.ndimage import binary_erosion
 
 from data.manifest import Sample, load_rgb_image
 from experiments.features.face_geometry import eye_centers
-from experiments.features.skin import (
-    MIN_FOREHEAD_FRACTION,
-    MIN_FOREHEAD_PIXELS,
-    compute_skin_roi,
-    forehead_mask,
+from experiments.features.face_skin import FaceSkinSegmenter
+from experiments.features.skin import compute_skin_roi, forehead_mask, measure_skin
+from experiments.occlusion.perturb import (
+    OCCLUDE,
+    SMOOTH_METHODS,
+    apply_perturbation,
+    feather_alpha,
+    match_background_alpha,
+    smooth_edit,
 )
-from experiments.occlusion.perturb import apply_perturbation
 from experiments.occlusion.roi import build_controls, load_config
 from models.base import FaceDetector
 
@@ -42,41 +43,40 @@ FIELDS = [
     "roi_failed", "score_original", "score_modified", "delta_score",
     "threshold_id", "threshold", "label_flipped",
 ]
-REGION_ORDER = ("eyes", "mouth", "cheeks", "forehead", "skin", "background", "left_half", "right_half")
+OCCLUSION_REGIONS = ("eyes", "mouth", "cheeks", "forehead", "skin", "background", "left_half", "right_half")
+SMOOTH_TARGETS = (("skin", "real"), ("background", "ctl"))
+STRENGTH = "strong"
 
 
 @dataclass(frozen=True)
 class Planned:
-    """一組擾動的定義（與圖無關）。"""
+    """一組擾動的定義（與圖無關）。kind 為 real（實驗組）或 ctl（對照）。"""
     perturbation_id: str
     region: str
+    kind: str
     method: str
     strength: str
     params: dict
-    control: bool
 
 
 def load_perturb_config(path: Path = PERTURB_CONFIG) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def build_plan(cfg: dict) -> tuple[list[Planned], list[str]]:
-    """回傳 (要執行的擾動清單, 因未定案而略過的說明)。"""
+def build_plan(cfg: dict) -> list[Planned]:
     planned: list[Planned] = []
-    skipped: list[str] = []
-    variants: list[tuple[str, dict]] = []
-    occlude = cfg["methods"]["occlude"]
-    variants.append(("occlude", {"fill": int(occlude["fill"])}))
-    for sigma in cfg["methods"]["smooth"]["sigmas"]:
-        variants.append(("smooth", {"sigma": float(sigma)}))
-    for region in REGION_ORDER:
-        for method, params in variants:
-            strength = str(params.get("fill", params.get("sigma")))
-            for control in (False, True) if cfg["controls"]["enabled"] else (False,):
-                kind = "ctl" if control else "real"
-                pid = f"{region}|{kind}|{method}|{strength}"
-                planned.append(Planned(pid, region, method, strength, params, control))
-    return planned, skipped
+    fill = int(cfg["methods"]["occlude"]["fill"])
+    for region in OCCLUSION_REGIONS:
+        for kind in ("real", "ctl") if cfg["controls"]["enabled"] else ("real",):
+            planned.append(Planned(f"{region}|{kind}|{OCCLUDE}|{fill}", region, kind,
+                                   OCCLUDE, str(fill), {"fill": fill}))
+    for method in cfg["methods"]["smooth"]["methods"]:
+        if method not in SMOOTH_METHODS:
+            raise ValueError(f"perturb_v1.json 含未知平滑方法 {method!r}")
+        for region, kind in SMOOTH_TARGETS:
+            planned.append(Planned(f"{region}|{kind}|{method}|{STRENGTH}", region, kind,
+                                   method, STRENGTH, {"amount": float(cfg["methods"]["smooth"]["amount"])}))
+    return planned
 
 
 def control_seed(sample_id: str, region: str) -> int:
@@ -84,41 +84,57 @@ def control_seed(sample_id: str, region: str) -> int:
     return int(hashlib.sha256(f"{sample_id}|{region}".encode("utf-8")).hexdigest()[:8], 16)
 
 
-def forehead_region(rgb: np.ndarray, roi, facial_skin: np.ndarray) -> np.ndarray | None:
-    """DA 的額頭定義：幾何範圍 ∧ roi background ∧ 皮膚分割，且須通過有效像素門檻。"""
-    estimated = forehead_mask(roi.landmarks, rgb.shape[:2]) & roi.masks["background"]
-    forehead = estimated & facial_skin
-    available = np.count_nonzero(binary_erosion(estimated))
-    min_pixels = max(MIN_FOREHEAD_PIXELS, MIN_FOREHEAD_FRACTION * available)
-    if np.count_nonzero(binary_erosion(forehead)) < min_pixels:
-        return None
-    return forehead
+def build_sources(rgb: np.ndarray, roi, visible: np.ndarray, cfg_roi: dict, perturb_cfg: dict,
+                  sample_id: str) -> dict[str, np.ndarray]:
+    """回傳 perturbation_id → 輸入（遮擋為 bool 遮罩，平滑為 float 羽化權重）。缺少者即為不可用。"""
+    metrics, forehead_raw = measure_skin(rgb, roi, visible)
+    forehead_ok = metrics["forehead_laplacian_variance"] is not None
+    forehead = forehead_raw if forehead_ok else None
 
-
-def region_masks(rgb: np.ndarray, roi, facial_skin: np.ndarray) -> dict[str, np.ndarray]:
-    """依 DA 更新後的定義產生各區域遮罩；額頭不足時該區域不出現在字典中。"""
-    forehead = forehead_region(rgb, roi, facial_skin)
-    masks: dict[str, np.ndarray] = {
-        "eyes": roi.masks["eyes"],
-        "mouth": roi.masks["mouth"],
-        "cheeks": roi.masks["cheeks"],
-    }
-    if forehead is not None:
-        masks["forehead"] = forehead
-        masks["skin"] = roi.masks["cheeks"] | forehead
-        masks["background"] = roi.masks["background"] & ~forehead
-    else:
-        # 額頭不足時與 DA 的 measure_skin 相同：skin 只用臉頰，background 保持原樣。
-        masks["skin"] = roi.masks["cheeks"].copy()
-        masks["background"] = roi.masks["background"].copy()
+    skin_mask = (roi.masks["cheeks"] & visible) | forehead_raw
+    geometry = forehead_mask(roi.landmarks, rgb.shape[:2])
+    eligible = roi.masks["background"] & ~visible & ~geometry
 
     eye_left, eye_right = eye_centers(roi.landmarks)
     mid_x = (eye_left[0] + eye_right[0]) / 2
     face = ~roi.masks["background"]
     xs = np.arange(rgb.shape[1])[None, :]
-    masks["left_half"] = face & (xs < mid_x)
-    masks["right_half"] = face & (xs >= mid_x)
-    return masks
+
+    masks: dict[str, np.ndarray] = {
+        "eyes": roi.masks["eyes"],
+        "mouth": roi.masks["mouth"],
+        "cheeks": roi.masks["cheeks"],
+        "skin": skin_mask,
+        "background": eligible,
+        "left_half": face & (xs < mid_x),
+        "right_half": face & (xs >= mid_x),
+    }
+    if forehead is not None:
+        masks["forehead"] = forehead
+
+    sources: dict[str, np.ndarray] = {}
+    controls: dict[str, np.ndarray] = {}
+    if perturb_cfg["controls"]["enabled"]:
+        controls, _ = build_controls({k: v for k, v in masks.items()}, sample_id, cfg_roi)
+
+    fill = int(perturb_cfg["methods"]["occlude"]["fill"])
+    for region in OCCLUSION_REGIONS:
+        if region in masks and masks[region].any():
+            sources[f"{region}|real|{OCCLUDE}|{fill}"] = masks[region]
+        if region in controls:
+            sources[f"{region}|ctl|{OCCLUDE}|{fill}"] = controls[region]
+
+    # DA 的有效條件：額頭 Laplacian 有效，且羽化後權重 > 0.9 的像素至少 300 個。
+    min_weight_pixels = int(perturb_cfg["skin_validity"]["min_forehead_weight_pixels"])
+    alpha = feather_alpha(skin_mask)
+    skin_valid = forehead_ok and np.count_nonzero(alpha > 0.9) >= min_weight_pixels
+    if skin_valid:
+        background_alpha = match_background_alpha(alpha, eligible)
+        if background_alpha is not None:
+            for method in SMOOTH_METHODS:
+                sources[f"skin|real|{method}|{STRENGTH}"] = alpha
+                sources[f"background|ctl|{method}|{STRENGTH}"] = background_alpha
+    return sources
 
 
 def threshold_table(model: FaceDetector, active_ids: list[str]) -> dict[str, float]:
@@ -134,30 +150,36 @@ def threshold_table(model: FaceDetector, active_ids: list[str]) -> dict[str, flo
     return table
 
 
+def _modified(rgb: np.ndarray, p: Planned, source: np.ndarray) -> np.ndarray:
+    if p.method == OCCLUDE:
+        return apply_perturbation(rgb, source, OCCLUDE, **p.params)
+    return smooth_edit(rgb, source, p.method, amount=p.params["amount"])
+
+
 def sample_rows(
     *,
     sample_id: str,
     model_name: str,
     planned: list[Planned],
-    masks: dict[str, np.ndarray],
-    controls: dict[str, np.ndarray],
+    sources: dict[str, np.ndarray],
     roi_failed: int,
     rgb: np.ndarray | None,
     score: Callable[[np.ndarray], float],
     thresholds: dict[str, float],
 ) -> list[dict]:
-    """組出一張圖的所有列。roi_failed=1 或該區域缺少遮罩時，分數欄留空。"""
+    """組出一張圖的所有列。roi_failed=1 或該輸入不可用時，分數欄留空。"""
     rows: list[dict] = []
     score_original = None
     if not roi_failed and rgb is not None:
         score_original = float(score(rgb))
 
     for p in planned:
-        mask = controls.get(p.region) if p.control else masks.get(p.region)
+        source = None if roi_failed else sources.get(p.perturbation_id)
         score_mod = None
-        if score_original is not None and mask is not None and bool(mask.any()):
-            modified = apply_perturbation(rgb, mask, p.method, **p.params)
-            score_mod = float(score(modified))
+        if score_original is not None and source is not None:
+            usable = bool(source.any()) if source.dtype == bool else bool(source.max() > 0)
+            if usable:
+                score_mod = float(score(_modified(rgb, p, source)))
         delta = None if score_mod is None else score_mod - score_original
         for tid, thr in thresholds.items():
             flipped = None
@@ -170,7 +192,7 @@ def sample_rows(
                 "region": p.region,
                 "method": p.method,
                 "strength": p.strength,
-                "seed": control_seed(sample_id, p.region) if p.control else "",
+                "seed": control_seed(sample_id, p.region) if (p.kind == "ctl" and p.method == OCCLUDE) else "",
                 "roi_failed": roi_failed,
                 "score_original": "" if score_original is None else score_original,
                 "score_modified": "" if score_mod is None else score_mod,
@@ -189,17 +211,14 @@ def run(model: FaceDetector, samples: list[Sample], output_dir: Path) -> None:
 
     perturb_cfg = load_perturb_config()
     roi_cfg = load_config()
-    planned, skipped = build_plan(perturb_cfg)
+    planned = build_plan(perturb_cfg)
     thresholds = threshold_table(model, perturb_cfg["active_threshold_ids"])
-
-    from experiments.features.face_skin import FaceSkinSegmenter
     segmenter = FaceSkinSegmenter()
 
     (output_dir / "occlusion_plan.json").write_text(
         json.dumps({
             "perturb_version": perturb_cfg["version"],
             "planned_perturbations": [p.perturbation_id for p in planned],
-            "skipped": skipped,
             "thresholds": thresholds,
         }, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -214,18 +233,15 @@ def run(model: FaceDetector, samples: list[Sample], output_dir: Path) -> None:
             if roi.roi_failed:
                 rows = sample_rows(
                     sample_id=sample.sample_id, model_name=model.name, planned=planned,
-                    masks={}, controls={}, roi_failed=1, rgb=None,
-                    score=model.score_fake, thresholds=thresholds,
+                    sources={}, roi_failed=1, rgb=None, score=model.score_fake, thresholds=thresholds,
                 )
             else:
-                facial = segmenter.visible_skin(rgb)
-                masks = region_masks(rgb, roi, facial)
-                controls, _ = build_controls(masks, sample.sample_id, roi_cfg)
+                visible = segmenter.visible_skin(rgb)
+                sources = build_sources(rgb, roi, visible, roi_cfg, perturb_cfg, sample.sample_id)
                 rows = sample_rows(
                     sample_id=sample.sample_id, model_name=model.name, planned=planned,
-                    masks=masks, controls=controls, roi_failed=0, rgb=rgb,
-                    score=model.score_fake, thresholds=thresholds,
+                    sources=sources, roi_failed=0, rgb=rgb, score=model.score_fake, thresholds=thresholds,
                 )
             writer.writerows(rows)
             if index % 100 == 0 or index == len(samples):
-                print(f"遮擋實驗進度：{index}/{len(samples)}", flush=True)
+                print(f"遮擋與平滑實驗進度：{index}/{len(samples)}", flush=True)
