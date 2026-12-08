@@ -117,7 +117,7 @@ DA 的 `features.csv` 涵蓋原始 2,500 張；加上 `--manifest` 後只取 2,3
 
    門檻換成 0.10、0.20 結論相同，只有 inpainting 在 0.20 時 p = 0.085。頭部傾斜（roll）在 wiki vs inpainting 沒有差異（p = 0.42），符合「同一張照片只重繪臉」的預期，可視為測量方法的驗證。inpainting 的小差異可能部分來自 ROI 失敗的排除（見下）。roll 只能在同來源內比較，因為 140k 經過對齊，wiki 沒有。
 
-**ROI 失敗率**（姿勢分析定位，roi_v1，2,302 張；特徵表的數字見第 5 節）：
+**ROI 失敗率**（姿勢分析定位，roi_v1，2,302 張；特徵表的數字見第 5 節）：inpainting 50/499（10.0%），FFHQ 1、StyleGAN 1、wiki 2、text2img 0。wiki vs inpainting 的 Fisher p < 0.001。所以 inpainting 的特徵統計是在「臉部定位得到的」子集上做的，被排除的多半是臉部變形最嚴重或頭轉最多的圖，報告中要註明這個選擇偏誤。
 
 ## 5. 臉部特徵分析
 
