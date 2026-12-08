@@ -117,7 +117,7 @@ DA 的 `features.csv` 涵蓋原始 2,500 張；加上 `--manifest` 後只取 2,3
 
    門檻換成 0.10、0.20 結論相同，只有 inpainting 在 0.20 時 p = 0.085。頭部傾斜（roll）在 wiki vs inpainting 沒有差異（p = 0.42），符合「同一張照片只重繪臉」的預期，可視為測量方法的驗證。inpainting 的小差異可能部分來自 ROI 失敗的排除（見下）。roll 只能在同來源內比較，因為 140k 經過對齊，wiki 沒有。
 
-**ROI 失敗率**（HSIANG 的 roi_v1，2,302 張）：inpainting 50/499（10.0%），FFHQ 1、StyleGAN 1、wiki 2、text2img 0。wiki vs inpainting 的 Fisher p < 0.001。所以 inpainting 的特徵統計是在「臉部定位得到的」子集上做的，被排除的多半是臉部變形最嚴重或頭轉最多的圖，報告中要註明這個選擇偏誤。
+**ROI 失敗率**（姿勢分析定位，roi_v1，2,302 張；特徵表的數字見第 5 節）：
 
 ## 5. 臉部特徵分析
 
@@ -165,7 +165,7 @@ DA 的 `features.csv` 涵蓋原始 2,500 張；加上 `--manifest` 後只取 2,3
 - **wiki vs inpainting**：+0.50 [+0.44, +0.56]，只看正臉 +0.60。重繪後五官位置偏離正常比例。
 - wiki vs text2img：無顯著差異。
 
-**ROI 失敗**：特徵表中 inpainting 51/499（10.2%）定位失敗，wiki 2/499，Fisher p < 0.001。姿勢分析是另外定位的，為 50 張。和 5.4 一致：有些 inpainting 的臉被重繪到連臉部偵測都找不到，所以 inpainting 的特徵統計會低估真正的變形程度。
+**ROI 失敗**：特徵表中 inpainting 51/499（10.2%）定位失敗，wiki 2/499，Fisher p < 0.001。姿勢分析是另外定位的，為 50 張。和 5.4 一致：有些 inpainting 的臉被重繪到連臉部偵測都找不到，所以 inpainting 的特徵統計會低估真正的變形程度。兩者差的 1 張是 `inpainting_275d2d0881`：特徵表判為 `out_of_bounds`，姿勢分析定位成功，應是特徵點剛好落在影像邊緣，在不同執行環境下座標的微小差異造成判定不同。差 1 張不影響統計結論。
 
 ### 5.5 模型分數與特徵的關係
 
