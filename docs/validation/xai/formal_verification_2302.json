@@ -1,0 +1,574 @@
+{
+  "scope": "Seven approved formal test cases (2,302-image manifest edition), illustrative rather than group-level estimates.",
+  "base_commit": "257d33d2f9eb950f638d4a078d8a70f577065012",
+  "xai_source_sha256": {
+    "integrated_gradients.py": "d55efa2f3d7fd804026457c01bb5da02bd31cb01955ef98a97705df278fe1ace",
+    "lime_image.py": "544561024175d8e790d9c48611e9db727f50218f1109c5b59140177e52478413",
+    "run.py": "8647c110e77c89b28292ed9d0e4b6a1f35584f7b4cbdf416c2602d8863492565",
+    "__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+  },
+  "formal_manifest_sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443",
+  "formal_prediction_sha256": {
+    "syntheticsight": "7a800f0d87ab32c1af0f284854bb99e19bd95c13821378cbf291f3f00cc2bcc0",
+    "cnndetection": "c192c28470664c70a869eadbf1489d9080535cc7ea37808d6e2e90319a8bf4ef",
+    "univfd": "b906020750765a26455c2017769f04c072bf9f395eac74e7ce43982b70cef8e8"
+  },
+  "threshold_id": "pilot_youden for classification labels only",
+  "image_version": "data/test_manifest.csv path (shared processed RGB PNG)",
+  "lime_dependency_versions": {
+    "lime": "0.2.0.1",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.9.1"
+  },
+  "rows": {
+    "gradcam": 14,
+    "ig": 23,
+    "lime": 21
+  },
+  "lime_fit": [
+    {
+      "case_id": "B1",
+      "model": "syntheticsight",
+      "r2": 0.3904810507038696
+    },
+    {
+      "case_id": "C1",
+      "model": "syntheticsight",
+      "r2": 0.15084816703375137
+    },
+    {
+      "case_id": "C2",
+      "model": "syntheticsight",
+      "r2": 0.15132030267575192
+    },
+    {
+      "case_id": "B1",
+      "model": "cnndetection",
+      "r2": 0.03733353032476294
+    },
+    {
+      "case_id": "C1",
+      "model": "cnndetection",
+      "r2": 0.037355255570769574
+    },
+    {
+      "case_id": "C2",
+      "model": "cnndetection",
+      "r2": 0.0649245451067294
+    },
+    {
+      "case_id": "B1",
+      "model": "univfd",
+      "r2": 0.6284281013939998
+    },
+    {
+      "case_id": "C1",
+      "model": "univfd",
+      "r2": 0.030875454988763207
+    },
+    {
+      "case_id": "C2",
+      "model": "univfd",
+      "r2": 0.2412035825074229
+    },
+    {
+      "case_id": "A1",
+      "model": "syntheticsight",
+      "r2": 0.3761787623237822
+    },
+    {
+      "case_id": "A2",
+      "model": "syntheticsight",
+      "r2": 0.5545812441855762
+    },
+    {
+      "case_id": "B2",
+      "model": "syntheticsight",
+      "r2": 0.16916936720553877
+    },
+    {
+      "case_id": "B3",
+      "model": "syntheticsight",
+      "r2": 0.08506717503010208
+    },
+    {
+      "case_id": "A1",
+      "model": "cnndetection",
+      "r2": 0.04879702094312455
+    },
+    {
+      "case_id": "A2",
+      "model": "cnndetection",
+      "r2": 0.152481797643631
+    },
+    {
+      "case_id": "B2",
+      "model": "cnndetection",
+      "r2": 0.054744666285800214
+    },
+    {
+      "case_id": "B3",
+      "model": "cnndetection",
+      "r2": 0.059390332809723057
+    },
+    {
+      "case_id": "A1",
+      "model": "univfd",
+      "r2": 0.6202968637483168
+    },
+    {
+      "case_id": "A2",
+      "model": "univfd",
+      "r2": 0.3835129550844433
+    },
+    {
+      "case_id": "B2",
+      "model": "univfd",
+      "r2": 0.5509337621148034
+    },
+    {
+      "case_id": "B3",
+      "model": "univfd",
+      "r2": 0.4685504605481351
+    }
+  ],
+  "univfd_ig_refinement": [
+    {
+      "case_id": "B1",
+      "sample_id": "wiki_372a018ce3",
+      "absolute_residual_192": 1.015992709787267,
+      "absolute_residual_384": 0.0682263578621427,
+      "map_correlation": 0.9968359809168782,
+      "refined_artifact": "ig384-B1-B3/univfd/ig_fake_logit_blur_gauss384_batch2_v1/0001/overlay.png"
+    },
+    {
+      "case_id": "B3",
+      "sample_id": "text2img_838144cf1a",
+      "absolute_residual_192": 1.1233040908930718,
+      "absolute_residual_384": 0.687025416523424,
+      "map_correlation": 0.9672104796083826,
+      "refined_artifact": "ig384-B1-B3/univfd/ig_fake_logit_blur_gauss384_batch2_v1/0002/overlay.png"
+    }
+  ],
+  "executions": [
+    {
+      "model": "syntheticsight",
+      "method": "gradcam",
+      "execution": {
+        "experiment": "xai",
+        "model": "syntheticsight",
+        "device": "cuda:0",
+        "manifest": "gradcam/syntheticsight/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 7,
+        "threshold": 0.51,
+        "python_version": "3.13.14",
+        "weights_id": "SyntheticSight final epoch=13; sha256:d9a7fd6a692c942b550f9848500dc3ffb10d5809cb0d0091990648bf369ad21c",
+        "weights_path": "weights/syntheticsight.pth",
+        "preprocessing": "{\"input\": \"RGB uint8; shared loader handles EXIF\", \"resize\": [224, 224], \"interpolation\": \"PIL bilinear\", \"crop\": null, \"scale\": \"1/255\", \"mean\": [0.485, 0.456, 0.406], \"std\": [0.229, 0.224, 0.225]}",
+        "threshold_source": "Official final checkpoint: validation Fake F1 selection; threshold=0.51",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "gradcam_fake_logit_layer4_v1",
+        "method": "gradcam",
+        "target": "fake_logit",
+        "layer": "layer4",
+        "baseline": null,
+        "positive_only": true,
+        "display_normalization": "per-image positive maximum; zero stays zero",
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "cnndetection",
+      "method": "gradcam",
+      "execution": {
+        "experiment": "xai",
+        "model": "cnndetection",
+        "device": "cuda:0",
+        "manifest": "gradcam/cnndetection/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 7,
+        "threshold": 0.5,
+        "python_version": "3.13.14",
+        "weights_id": "blur_jpg_prob0.5.pth sha256:3533f3e58a3b82215f21197f2faf4e99b911ec42a4a6e2d7823e04d5f3fd245a",
+        "weights_path": "weights/blur_jpg_prob0.5.pth",
+        "preprocessing": "共用 EXIF 校正與 RGB uint8；沿用官方 demo.py 預設，不 resize、不裁切；ToTensor (0–1)，ImageNet Normalize mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)",
+        "threshold_source": "CNNDetection demo_dir.py 的 0.5；等於門檻時依共用規格判為假圖（>=）",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "gradcam_fake_logit_layer4_v1",
+        "method": "gradcam",
+        "target": "fake_logit",
+        "layer": "layer4",
+        "baseline": null,
+        "positive_only": true,
+        "display_normalization": "per-image positive maximum; zero stays zero",
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "syntheticsight",
+      "method": "ig",
+      "execution": {
+        "experiment": "xai",
+        "model": "syntheticsight",
+        "device": "cuda:0",
+        "manifest": "ig/syntheticsight/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 7,
+        "threshold": 0.51,
+        "python_version": "3.13.14",
+        "weights_id": "SyntheticSight final epoch=13; sha256:d9a7fd6a692c942b550f9848500dc3ffb10d5809cb0d0091990648bf369ad21c",
+        "weights_path": "weights/syntheticsight.pth",
+        "preprocessing": "{\"input\": \"RGB uint8; shared loader handles EXIF\", \"resize\": [224, 224], \"interpolation\": \"PIL bilinear\", \"crop\": null, \"scale\": \"1/255\", \"mean\": [0.485, 0.456, 0.406], \"std\": [0.229, 0.224, 0.225]}",
+        "threshold_source": "Official final checkpoint: validation Fake F1 selection; threshold=0.51",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "ig_fake_logit_blur_gauss192_batch8_v1",
+        "method": "ig",
+        "target": "fake_logit",
+        "baseline": "blur",
+        "steps": 192,
+        "batch_size": 8,
+        "quadrature": "Gauss–Legendre",
+        "positive_only": false,
+        "channel_reduction": "signed sum of RGB contributions",
+        "display_normalization": "per-image 98th percentile of nonzero absolute attribution; shared by both signs, clipped",
+        "completeness": "native CHW sum minus the endpoint logit difference",
+        "baseline_gaussian_radius_px": 12,
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "cnndetection",
+      "method": "ig",
+      "execution": {
+        "experiment": "xai",
+        "model": "cnndetection",
+        "device": "cuda:0",
+        "manifest": "ig/cnndetection/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 7,
+        "threshold": 0.5,
+        "python_version": "3.13.14",
+        "weights_id": "blur_jpg_prob0.5.pth sha256:3533f3e58a3b82215f21197f2faf4e99b911ec42a4a6e2d7823e04d5f3fd245a",
+        "weights_path": "weights/blur_jpg_prob0.5.pth",
+        "preprocessing": "共用 EXIF 校正與 RGB uint8；沿用官方 demo.py 預設，不 resize、不裁切；ToTensor (0–1)，ImageNet Normalize mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)",
+        "threshold_source": "CNNDetection demo_dir.py 的 0.5；等於門檻時依共用規格判為假圖（>=）",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "ig_fake_logit_blur_gauss192_batch8_v1",
+        "method": "ig",
+        "target": "fake_logit",
+        "baseline": "blur",
+        "steps": 192,
+        "batch_size": 8,
+        "quadrature": "Gauss–Legendre",
+        "positive_only": false,
+        "channel_reduction": "signed sum of RGB contributions",
+        "display_normalization": "per-image 98th percentile of nonzero absolute attribution; shared by both signs, clipped",
+        "completeness": "native CHW sum minus the endpoint logit difference",
+        "baseline_gaussian_radius_px": 12,
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "univfd",
+      "method": "ig",
+      "execution": {
+        "experiment": "xai",
+        "model": "univfd",
+        "device": "cuda:0",
+        "manifest": "ig/univfd/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 7,
+        "threshold": 0.5,
+        "python_version": "3.13.14",
+        "weights_id": "univfd-head-477100745713-clipL14-b8cca3fd41ae",
+        "weights_path": "weights/univfd_fc_weights.pth",
+        "preprocessing": "官方 validate.py：CenterCrop(224)，不 resize；ToTensor 後以 CLIP mean/std 正規化",
+        "threshold_source": "官方 validate.py：sigmoid(fake logit) 以 0.5 判斷真假",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "ig_fake_logit_blur_gauss192_batch2_v1",
+        "method": "ig",
+        "target": "fake_logit",
+        "baseline": "blur",
+        "steps": 192,
+        "batch_size": 2,
+        "quadrature": "Gauss–Legendre",
+        "positive_only": false,
+        "channel_reduction": "signed sum of RGB contributions",
+        "display_normalization": "per-image 98th percentile of nonzero absolute attribution; shared by both signs, clipped",
+        "completeness": "native CHW sum minus the endpoint logit difference",
+        "baseline_gaussian_radius_px": 12,
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "syntheticsight",
+      "method": "lime",
+      "execution": {
+        "experiment": "xai",
+        "model": "syntheticsight",
+        "device": "cuda:0",
+        "manifest": "lime/syntheticsight/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 3,
+        "threshold": 0.51,
+        "python_version": "3.13.14",
+        "weights_id": "SyntheticSight final epoch=13; sha256:d9a7fd6a692c942b550f9848500dc3ffb10d5809cb0d0091990648bf369ad21c",
+        "weights_path": "weights/syntheticsight.pth",
+        "preprocessing": "{\"input\": \"RGB uint8; shared loader handles EXIF\", \"resize\": [224, 224], \"interpolation\": \"PIL bilinear\", \"crop\": null, \"scale\": \"1/255\", \"mean\": [0.485, 0.456, 0.406], \"std\": [0.229, 0.224, 0.225]}",
+        "threshold_source": "Official final checkpoint: validation Fake F1 selection; threshold=0.51",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "lime_fake_score_slic40_n1024_seed2026_batch16_v1",
+        "method": "lime",
+        "target": "score_fake",
+        "baseline": "mean RGB of each masked superpixel",
+        "samples": 1024,
+        "segments_requested": 40,
+        "seed": 2026,
+        "batch_size": 16,
+        "positive_only": false,
+        "input_support": "shared center crop up to 224 × 224; exterior held constant",
+        "segmentation": "SLIC, compactness=10",
+        "distance": "cosine",
+        "display_normalization": "per-image 98th percentile of nonzero absolute attribution; shared by both signs, clipped",
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "cnndetection",
+      "method": "lime",
+      "execution": {
+        "experiment": "xai",
+        "model": "cnndetection",
+        "device": "cuda:0",
+        "manifest": "lime/cnndetection/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 3,
+        "threshold": 0.5,
+        "python_version": "3.13.14",
+        "weights_id": "blur_jpg_prob0.5.pth sha256:3533f3e58a3b82215f21197f2faf4e99b911ec42a4a6e2d7823e04d5f3fd245a",
+        "weights_path": "weights/blur_jpg_prob0.5.pth",
+        "preprocessing": "共用 EXIF 校正與 RGB uint8；沿用官方 demo.py 預設，不 resize、不裁切；ToTensor (0–1)，ImageNet Normalize mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)",
+        "threshold_source": "CNNDetection demo_dir.py 的 0.5；等於門檻時依共用規格判為假圖（>=）",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "lime_fake_score_slic40_n1024_seed2026_batch16_v1",
+        "method": "lime",
+        "target": "score_fake",
+        "baseline": "mean RGB of each masked superpixel",
+        "samples": 1024,
+        "segments_requested": 40,
+        "seed": 2026,
+        "batch_size": 16,
+        "positive_only": false,
+        "input_support": "shared center crop up to 224 × 224; exterior held constant",
+        "segmentation": "SLIC, compactness=10",
+        "distance": "cosine",
+        "display_normalization": "per-image 98th percentile of nonzero absolute attribution; shared by both signs, clipped",
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "univfd",
+      "method": "lime",
+      "execution": {
+        "experiment": "xai",
+        "model": "univfd",
+        "device": "cuda:0",
+        "manifest": "lime/univfd/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 3,
+        "threshold": 0.5,
+        "python_version": "3.13.14",
+        "weights_id": "univfd-head-477100745713-clipL14-b8cca3fd41ae",
+        "weights_path": "weights/univfd_fc_weights.pth",
+        "preprocessing": "官方 validate.py：CenterCrop(224)，不 resize；ToTensor 後以 CLIP mean/std 正規化",
+        "threshold_source": "官方 validate.py：sigmoid(fake logit) 以 0.5 判斷真假",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "lime_fake_score_slic40_n1024_seed2026_batch8_v1",
+        "method": "lime",
+        "target": "score_fake",
+        "baseline": "mean RGB of each masked superpixel",
+        "samples": 1024,
+        "segments_requested": 40,
+        "seed": 2026,
+        "batch_size": 8,
+        "positive_only": false,
+        "input_support": "shared center crop up to 224 × 224; exterior held constant",
+        "segmentation": "SLIC, compactness=10",
+        "distance": "cosine",
+        "display_normalization": "per-image 98th percentile of nonzero absolute attribution; shared by both signs, clipped",
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "univfd",
+      "method": "ig",
+      "execution": {
+        "experiment": "xai",
+        "model": "univfd",
+        "device": "cuda:0",
+        "manifest": "ig384-B1-B3/univfd/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 2,
+        "threshold": 0.5,
+        "python_version": "3.13.14",
+        "weights_id": "univfd-head-477100745713-clipL14-b8cca3fd41ae",
+        "weights_path": "weights/univfd_fc_weights.pth",
+        "preprocessing": "官方 validate.py：CenterCrop(224)，不 resize；ToTensor 後以 CLIP mean/std 正規化",
+        "threshold_source": "官方 validate.py：sigmoid(fake logit) 以 0.5 判斷真假",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "ig_fake_logit_blur_gauss384_batch2_v1",
+        "method": "ig",
+        "target": "fake_logit",
+        "baseline": "blur",
+        "steps": 384,
+        "batch_size": 2,
+        "quadrature": "Gauss–Legendre",
+        "positive_only": false,
+        "channel_reduction": "signed sum of RGB contributions",
+        "display_normalization": "per-image 98th percentile of nonzero absolute attribution; shared by both signs, clipped",
+        "completeness": "native CHW sum minus the endpoint logit difference",
+        "baseline_gaussian_radius_px": 12,
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "syntheticsight",
+      "method": "lime",
+      "scope": "supplement",
+      "execution": {
+        "experiment": "xai",
+        "model": "syntheticsight",
+        "device": "cuda:0",
+        "manifest": "lime-supplement/syntheticsight/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 4,
+        "threshold": 0.51,
+        "python_version": "3.13.14",
+        "weights_id": "SyntheticSight final epoch=13; sha256:d9a7fd6a692c942b550f9848500dc3ffb10d5809cb0d0091990648bf369ad21c",
+        "weights_path": "weights/syntheticsight.pth",
+        "preprocessing": "{\"input\": \"RGB uint8; shared loader handles EXIF\", \"resize\": [224, 224], \"interpolation\": \"PIL bilinear\", \"crop\": null, \"scale\": \"1/255\", \"mean\": [0.485, 0.456, 0.406], \"std\": [0.229, 0.224, 0.225]}",
+        "threshold_source": "Official final checkpoint: validation Fake F1 selection; threshold=0.51",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "lime_fake_score_slic40_n1024_seed2026_batch16_v1",
+        "method": "lime",
+        "target": "score_fake",
+        "baseline": "mean RGB of each masked superpixel",
+        "samples": 1024,
+        "segments_requested": 40,
+        "seed": 2026,
+        "batch_size": 16,
+        "positive_only": false,
+        "input_support": "shared center crop up to 224 × 224; exterior held constant",
+        "segmentation": "SLIC, compactness=10",
+        "distance": "cosine",
+        "display_normalization": "per-image 98th percentile of nonzero absolute attribution; shared by both signs, clipped",
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "cnndetection",
+      "method": "lime",
+      "scope": "supplement",
+      "execution": {
+        "experiment": "xai",
+        "model": "cnndetection",
+        "device": "cuda:0",
+        "manifest": "lime-supplement/cnndetection/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 4,
+        "threshold": 0.5,
+        "python_version": "3.13.14",
+        "weights_id": "blur_jpg_prob0.5.pth sha256:3533f3e58a3b82215f21197f2faf4e99b911ec42a4a6e2d7823e04d5f3fd245a",
+        "weights_path": "weights/blur_jpg_prob0.5.pth",
+        "preprocessing": "共用 EXIF 校正與 RGB uint8；沿用官方 demo.py 預設，不 resize、不裁切；ToTensor (0–1)，ImageNet Normalize mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)",
+        "threshold_source": "CNNDetection demo_dir.py 的 0.5；等於門檻時依共用規格判為假圖（>=）",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "lime_fake_score_slic40_n1024_seed2026_batch16_v1",
+        "method": "lime",
+        "target": "score_fake",
+        "baseline": "mean RGB of each masked superpixel",
+        "samples": 1024,
+        "segments_requested": 40,
+        "seed": 2026,
+        "batch_size": 16,
+        "positive_only": false,
+        "input_support": "shared center crop up to 224 × 224; exterior held constant",
+        "segmentation": "SLIC, compactness=10",
+        "distance": "cosine",
+        "display_normalization": "per-image 98th percentile of nonzero absolute attribution; shared by both signs, clipped",
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    },
+    {
+      "model": "univfd",
+      "method": "lime",
+      "scope": "supplement",
+      "execution": {
+        "experiment": "xai",
+        "model": "univfd",
+        "device": "cuda:0",
+        "manifest": "lime-supplement/univfd/runtime_manifest.csv",
+        "split": "test",
+        "sample_count": 4,
+        "threshold": 0.5,
+        "python_version": "3.13.14",
+        "weights_id": "univfd-head-477100745713-clipL14-b8cca3fd41ae",
+        "weights_path": "weights/univfd_fc_weights.pth",
+        "preprocessing": "官方 validate.py：CenterCrop(224)，不 resize；ToTensor 後以 CLIP mean/std 正規化",
+        "threshold_source": "官方 validate.py：sigmoid(fake logit) 以 0.5 判斷真假",
+        "torch_version": "2.15.0+cu132"
+      },
+      "settings": {
+        "settings_id": "lime_fake_score_slic40_n1024_seed2026_batch8_v1",
+        "method": "lime",
+        "target": "score_fake",
+        "baseline": "mean RGB of each masked superpixel",
+        "samples": 1024,
+        "segments_requested": 40,
+        "seed": 2026,
+        "batch_size": 8,
+        "positive_only": false,
+        "input_support": "shared center crop up to 224 × 224; exterior held constant",
+        "segmentation": "SLIC, compactness=10",
+        "distance": "cosine",
+        "display_normalization": "per-image 98th percentile of nonzero absolute attribution; shared by both signs, clipped",
+        "overlay_opacity": 0.7,
+        "attribution_coordinates": "EXIF-corrected input image RGB"
+      }
+    }
+  ]
+}

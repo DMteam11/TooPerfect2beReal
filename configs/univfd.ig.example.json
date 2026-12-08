@@ -1,0 +1,15 @@
+{
+  "experiment": "xai",
+  "model": "univfd",
+  "weights": "weights/univfd_fc_weights.pth",
+  "device": "cpu",
+  "manifest": "data/smoke_manifest.csv",
+  "split": "pilot",
+  "output_dir": "results/ig_univfd",
+  "xai": {
+    "method": "ig",
+    "baseline": "blur",
+    "steps": 48,
+    "batch_size": 1
+  }
+}

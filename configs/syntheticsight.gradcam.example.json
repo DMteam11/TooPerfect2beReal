@@ -1,0 +1,12 @@
+{
+  "experiment": "xai",
+  "model": "syntheticsight",
+  "weights": "weights/syntheticsight.pth",
+  "device": "cpu",
+  "manifest": "data/smoke_manifest.csv",
+  "split": "pilot",
+  "output_dir": "results/gradcam_syntheticsight",
+  "xai": {
+    "layer": "layer4"
+  }
+}
