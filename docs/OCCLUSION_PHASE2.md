@@ -8,13 +8,14 @@
 
 | 項目 | 狀態 |
 |---|---|
-| 遮擋與平滑函式、羽化、背景匹配與測試 | 完成（本機，尚未 commit） |
-| 主流程 `run.py` | 完成，smoke 10 張已跑通（本機） |
-| 平滑方法與強度 | 採用 DA 的正式設定（`da/tcav` 分支），強度 strong |
+| 遮擋與平滑函式、主流程、單元測試 | 完成 |
+| 平滑方法與強度 | 採用 DA 的正式設定（`da/tcav` 分支），目前只跑 strong |
 | 門檻 | 兩組：`official` 與 `pilot_youden` |
-| 合併與檢查工具 | 完成 |
-| pilot 600 張 | **需重跑**：舊結果的平滑列與 `skin`、`background` 的遮擋列已過時 |
-| 正式 2,302 張 | **未執行**，等 pilot 檢查完成後再跑 |
+| pilot 600 張（三模型） | 完成，合併後 72,000 列通過檢查 |
+| 正式 2,302 張（三模型） | 完成，合併後 276,240 列通過檢查，ROI 失敗 54 張 |
+| 結果分析（翻轉率、與隨機對照比較、圖表） | **未完成** |
+
+正式結果的 `perturbations.csv` 與各模型的 `run_info.json` 放在小組共用雲端，`results/` 不進 git。
 
 ## 2. 區域定義
 
@@ -74,6 +75,8 @@ python -m tools.merge_perturbations \
   --out results/<run>/merged --expected-samples 600 --expected-failed 12
 ```
 
+上面是 pilot 的數字；正式清單用 `--expected-samples 2302 --expected-failed 54`。
+
 檢查項目：列鍵不重複、`delta_score` 與分數一致、三模型的 `sample_id` 集合相同、ROI 失敗圖數符合預期。
 
 ## 6. 輸出
@@ -96,7 +99,7 @@ python -m unittest tests.test_occlusion tests.test_occlusion_run tests.test_merg
 
 ## 8. 尚未完成
 
-- **pilot 重跑**：舊結果已過時，需要用新設定重跑三個模型。
-- **數值比對**：目前是依 DA 的公式重新實作，尚未與他的輸出逐張比對。
-- **目視抽查**：挑幾張圖確認遮罩與平滑範圍正確，再交給 WEI。
-- **正式 2,302 張**：pilot 檢查完成後執行。
+- **結果分析**：各模型、各區域的分數變化與翻轉率，並和同面積隨機對照比較。
+- **強度對照**：分工表的完成定義包含強度對照，目前只有 strong，是否補跑其他強度待定。
+- **數值比對**：平滑是依 DA 的公式重新實作，尚未與他的輸出逐張比對。
+- **目視抽查**：只看過少量 pilot 樣本（`tools/visualize_occlusion.py`），遮罩與改動位置正確；側臉的臉頰遮罩可能蓋到眼鏡等非皮膚處。
