@@ -1,4 +1,4 @@
-"""遮擋與平滑結果分析（HSIANG）。目前包含讀檔、完整性檢查、有效樣本數、描述統計與配對對照。
+"""遮擋與平滑結果分析（HSIANG）。目前包含讀檔、完整性檢查、有效樣本數、描述統計、配對對照、分組比較與正臉敏感度檢查。
 
 用法（專案根目錄）：
     python -m experiments.occlusion.analyze
@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_INPUT = ROOT / "results" / "formal_occlusion_merged" / "perturbations.csv"
 DEFAULT_MANIFEST = ROOT / "data" / "test_manifest.csv"
 DEFAULT_OUT = ROOT / "docs" / "validation" / "occlusion"
+DEFAULT_POSE = ROOT / "docs" / "validation" / "pose" / "pose.csv"
+# (真圖組, 假圖組)
+GROUP_PAIRS = (("ffhq", "stylegan"), ("wiki", "text2img"), ("wiki", "inpainting"))
 
 KEY = ["sample_id", "model", "perturbation_id", "threshold_id"]
 # (source, generator, label) → 分組名稱
@@ -260,16 +263,13 @@ def holm(p_values: np.ndarray) -> np.ndarray:
     return out
 
 
-def paired_stats(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SEED) -> pd.DataFrame:
-    """全部樣本的主要配對比較：diff = 實驗組 delta − 對照組 delta，只用兩邊都有分數的圖。
+def paired_values(scores: pd.DataFrame):
+    """逐一產生各配對比較的逐圖資料：(說明欄位, DataFrame[identity_key, group, a, b])。
 
-    Holm 校正以「模型 × 尺度」為一組。Wilcoxon 略過差值為 0 的配對，且把每張圖視為獨立
-    （未考慮同一身分的多個版本），故只作輔助；信賴區間以 identity_key 為抽樣單位。
+    a 為實驗組 delta，b 為對照組 delta，只含兩邊都有分數的圖。
     """
-    index, counts = cluster_draws(scores["identity_key"].to_numpy(), n_boot, seed)
     valid = scores[scores["score_modified"].notna()]
     cells = {key: part.set_index("sample_id") for key, part in valid.groupby(["model", "perturbation_id"])}
-    rows = []
     for model in scores["model"].unique():
         for name, method, strength, real_id, ctl_id in comparison_pairs(scores):
             if (model, real_id) not in cells or (model, ctl_id) not in cells:
@@ -279,29 +279,104 @@ def paired_stats(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SE
             if ids.empty:
                 continue
             real, ctl = real.loc[ids], ctl.loc[ids]
-            weights = counts[:, [index[k] for k in real["identity_key"]]]
             scales = {"probability": (real["delta_score"].to_numpy(float), ctl["delta_score"].to_numpy(float))}
             if model in LOGIT_MODELS:
                 scales["logit"] = tuple(logit(t["score_modified"]) - logit(t["score_original"]) for t in (real, ctl))
             for scale, (a, b) in scales.items():
-                diff = a - b
-                means, medians = bootstrap_mean_median(diff, weights)
-                test = wilcoxon(diff, method="approx") if (diff != 0).any() else None
-                row = {"model": model, "comparison": name, "method": method, "strength": strength,
-                       "group": "all", "scale": scale, "n": len(diff), "n_zero": int((diff == 0).sum()),
-                       "mean_real": a.mean(), "mean_ctl": b.mean(),
-                       "median_real": np.median(a), "median_ctl": np.median(b),
-                       "mean_diff": diff.mean()}
-                row["mean_diff_lo"], row["mean_diff_hi"] = _interval(means)
-                row["median_diff"] = np.median(diff)
-                row["median_diff_lo"], row["median_diff_hi"] = _interval(medians)
-                row["frac_positive"] = (diff > 0).mean()
-                row["frac_negative"] = (diff < 0).mean()
-                row["wilcoxon_p"] = 1.0 if test is None else float(test.pvalue)
-                rows.append(row)
+                info = {"model": model, "comparison": name, "method": method, "strength": strength, "scale": scale}
+                yield info, pd.DataFrame({"identity_key": real["identity_key"].to_numpy(),
+                                          "group": real["group"].to_numpy(), "a": a, "b": b}, index=ids)
+
+
+def paired_stats(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SEED,
+                 group: str = "all") -> pd.DataFrame:
+    """傳入樣本的主要配對比較：diff = 實驗組 delta − 對照組 delta。group 只是輸出的標籤。
+
+    Holm 校正以「模型 × 尺度」為一組。Wilcoxon 略過差值為 0 的配對，且把每張圖視為獨立
+    （未考慮同一身分的多個版本），故只作輔助；信賴區間以 identity_key 為抽樣單位。
+    """
+    index, counts = cluster_draws(scores["identity_key"].to_numpy(), n_boot, seed)
+    rows = []
+    for info, part in paired_values(scores):
+        a, b = part["a"].to_numpy(), part["b"].to_numpy()
+        diff = a - b
+        means, medians = bootstrap_mean_median(diff, counts[:, [index[k] for k in part["identity_key"]]])
+        test = wilcoxon(diff, method="approx") if (diff != 0).any() else None
+        row = {k: info[k] for k in ("model", "comparison", "method", "strength")}
+        row |= {"group": group, "scale": info["scale"], "n": len(diff), "n_zero": int((diff == 0).sum()),
+               "mean_real": a.mean(), "mean_ctl": b.mean(),
+               "median_real": np.median(a), "median_ctl": np.median(b), "mean_diff": diff.mean()}
+        row["mean_diff_lo"], row["mean_diff_hi"] = _interval(means)
+        row["median_diff"] = np.median(diff)
+        row["median_diff_lo"], row["median_diff_hi"] = _interval(medians)
+        row["frac_positive"] = (diff > 0).mean()
+        row["frac_negative"] = (diff < 0).mean()
+        row["wilcoxon_p"] = 1.0 if test is None else float(test.pvalue)
+        rows.append(row)
     out = pd.DataFrame(rows)
     out["wilcoxon_p_holm"] = out.groupby(["model", "scale"])["wilcoxon_p"].transform(lambda p: holm(p.to_numpy()))
     return out
+
+
+def group_paired_stats(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SEED) -> pd.DataFrame:
+    """各分組內的配對比較。屬探索性分析，不輸出 p 值。"""
+    parts = [paired_stats(scores[scores["group"] == group], n_boot, seed, group)
+             for group in scores["group"].unique()]
+    return pd.concat(parts, ignore_index=True).drop(columns=["wilcoxon_p", "wilcoxon_p_holm"])
+
+
+def group_differences(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SEED) -> pd.DataFrame:
+    """假圖組與同來源真圖組的配對差值相比：(假組的統計量) − (真組的統計量)。
+
+    兩組有共同身分時（wiki 與 DFF 假圖）一起按身分重抽；沒有時各自獨立重抽。
+    """
+    keys = {group: part["identity_key"].unique() for group, part in scores.groupby("group")}
+    draws = {}
+    for real, fake in GROUP_PAIRS:
+        if real not in keys or fake not in keys:
+            continue
+        if np.intersect1d(keys[real], keys[fake]).size:
+            shared = cluster_draws(np.concatenate([keys[real], keys[fake]]), n_boot, seed)
+            draws[real, fake] = (shared, shared, True)
+        else:
+            draws[real, fake] = (cluster_draws(keys[real], n_boot, seed),
+                                 cluster_draws(keys[fake], n_boot, seed + 1), False)
+    rows = []
+    for info, part in paired_values(scores):
+        for (real, fake), (real_draws, fake_draws, by_identity) in draws.items():
+            stats = []
+            for group, (index, counts) in ((real, real_draws), (fake, fake_draws)):
+                sub = part[part["group"] == group]
+                if sub.empty:
+                    break
+                diff = (sub["a"] - sub["b"]).to_numpy()
+                boot = bootstrap_mean_median(diff, counts[:, [index[k] for k in sub["identity_key"]]])
+                stats.append((len(diff), diff.mean(), np.median(diff), *boot))
+            if len(stats) != 2:
+                continue
+            (n_r, mean_r, median_r, means_r, medians_r), (n_f, mean_f, median_f, means_f, medians_f) = stats
+            row = {**info, "real_group": real, "fake_group": fake, "shared_identities": by_identity,
+                   "n_real_group": n_r, "n_fake_group": n_f, "mean_diff_real_group": mean_r,
+                   "mean_diff_fake_group": mean_f, "mean_gap": mean_f - mean_r}
+            row["mean_gap_lo"], row["mean_gap_hi"] = _interval(means_f - means_r)
+            row["median_gap"] = median_f - median_r
+            row["median_gap_lo"], row["median_gap_hi"] = _interval(medians_f - medians_r)
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def frontal_ids(path: Path) -> set[str]:
+    """pose_ok_15（偏轉與傾斜都小）的 sample_id。"""
+    pose = pd.read_csv(path, usecols=["sample_id", "pose_ok_15"], dtype={"sample_id": str})
+    return set(pose.loc[pose["pose_ok_15"] == 1, "sample_id"])
+
+
+def frontal_paired_stats(scores: pd.DataFrame, ids: set[str], n_boot: int = N_BOOTSTRAP,
+                         seed: int = SEED) -> pd.DataFrame:
+    """只用正臉的配對比較（全部與各分組），不輸出 p 值。"""
+    frontal = scores[scores["sample_id"].isin(ids)]
+    parts = [paired_stats(frontal, n_boot, seed), group_paired_stats(frontal, n_boot, seed)]
+    return pd.concat(parts, ignore_index=True).drop(columns=["wilcoxon_p", "wilcoxon_p_holm"])
 
 
 def _sha256(path: Path) -> str:
@@ -316,8 +391,8 @@ def run_info(input_path: Path, manifest_path: Path, results: pd.DataFrame) -> di
     thresholds = results[["model", "threshold_id", "threshold"]].drop_duplicates()
     return {
         "git_commit": _git("rev-parse", "HEAD"),
-        "git_dirty": bool(_git("status", "--porcelain", "--untracked-files=no")
-                          or _git("status", "--porcelain", "--", "experiments", "tools")),
+        # 只看程式；結果檔本身是否已提交不影響可重現性。
+        "git_dirty": bool(_git("status", "--porcelain", "--", "experiments", "tools")),
         "analyze_sha256": _sha256(Path(__file__)),
         "input": input_path.name,
         "input_sha256": _sha256(input_path),
@@ -335,6 +410,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument("--pose", type=Path, default=DEFAULT_POSE)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
 
@@ -349,7 +425,11 @@ def main() -> None:
     delta_stats(scores).to_csv(args.out / "delta_stats.csv", index=False)
     flip_rates(results, manifest).to_csv(args.out / "flip_rates.csv", index=False)
     paired_stats(scores).to_csv(args.out / "paired_stats.csv", index=False)
+    group_paired_stats(scores).to_csv(args.out / "group_paired_stats.csv", index=False)
+    group_differences(scores).to_csv(args.out / "group_differences.csv", index=False)
+    frontal_paired_stats(scores, frontal_ids(args.pose)).to_csv(args.out / "frontal_paired_stats.csv", index=False)
     info = run_info(args.input, args.manifest, results)
+    info["pose"], info["pose_sha256"] = args.pose.name, _sha256(args.pose)
     (args.out / "run_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n",
                                             encoding="utf-8")
 

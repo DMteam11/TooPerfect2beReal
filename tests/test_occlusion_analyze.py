@@ -121,6 +121,20 @@ class AnalyzeLoadingTests(unittest.TestCase):
         self.assertAlmostEqual(row["mean_diff"], 0.4)
         self.assertEqual(row["frac_positive"], 1.0)
 
+    def test_group_differences_subtract_real_group_from_fake_group(self):
+        results = _results()
+        results = results[results["perturbation_id"].isin([REAL, CTL])].copy()
+        # 讓 b 的對照組也有分數：b 的差值 = 0.3 − 0.2 = 0.1，a 的差值 = 0.4。
+        fill = (results["sample_id"] == "b") & (results["perturbation_id"] == CTL)
+        results.loc[fill, ["score_modified", "delta_score"]] = [0.6, 0.2]
+        results.loc[(results["sample_id"] == "b") & (results["perturbation_id"] == REAL),
+                    ["score_modified", "delta_score"]] = [0.7, 0.3]
+        scores = analyze.score_table(results, _manifest())
+        row = analyze.group_differences(scores, n_boot=20).iloc[0]
+        self.assertEqual((row["real_group"], row["fake_group"]), ("ffhq", "stylegan"))
+        self.assertFalse(row["shared_identities"])
+        self.assertAlmostEqual(row["mean_gap"], 0.1 - 0.4)
+
 
 if __name__ == "__main__":
     unittest.main()
