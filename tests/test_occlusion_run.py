@@ -63,6 +63,16 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
 
+class StrengthPlanTests(unittest.TestCase):
+    def test_only_smoothing_light_and_medium(self):
+        planned = occ.build_plan(occ.load_perturb_config(occ.STRENGTH_CONFIG))
+        self.assertEqual(len(planned), 8)
+        self.assertEqual({p.strength for p in planned}, {"light", "medium"})
+        self.assertEqual({p.params["amount"] for p in planned if p.strength == "light"}, {0.35})
+        self.assertEqual({p.params["amount"] for p in planned if p.strength == "medium"}, {0.65})
+        self.assertNotIn("occlude", {p.method for p in planned})
+
+
 class RowTests(unittest.TestCase):
     def setUp(self):
         self.planned = occ.build_plan(occ.load_perturb_config())

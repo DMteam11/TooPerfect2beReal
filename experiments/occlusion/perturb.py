@@ -18,8 +18,10 @@ from skimage.color import rgb2gray
 OCCLUDE = "occlude"
 SMOOTH_METHODS = ("frequency", "bilateral")
 FEATHER_PX = 6
-FREQUENCY_SIGMAS = (0.5, 3.5)          # (細, 粗)，DA 的 strong 設定
-BILATERAL_PARAMS = (17, 0.09, 5)       # (直徑, 色彩 σ, 空間 σ)，DA 的 strong 設定
+# 與 DA 的 tcav_activations.py 相同：light、medium 共用濾波參數，只差混合權重。
+AMOUNTS = {"light": 0.35, "medium": 0.65, "strong": 1.0}
+FREQUENCY_SIGMAS = {"light": (0.5, 2.5), "medium": (0.5, 2.5), "strong": (0.5, 3.5)}    # (細, 粗)
+BILATERAL_PARAMS = {"light": (13, 0.045, 3), "medium": (13, 0.045, 3), "strong": (17, 0.09, 5)}  # (直徑, 色彩 σ, 空間 σ)
 
 
 def _check(rgb: np.ndarray, mask: np.ndarray) -> None:
@@ -44,18 +46,19 @@ def feather_alpha(mask: np.ndarray) -> np.ndarray:
     return np.clip((distance_transform_edt(mask) - 1) / FEATHER_PX, 0, 1).astype(np.float32)
 
 
-def smooth_edit(rgb: np.ndarray, alpha: np.ndarray, method: str, amount: float = 1.0) -> np.ndarray:
-    """依 DA 的公式做平滑。alpha 為羽化權重（0–1），amount 為強度（strong 為 1.0）。"""
+def smooth_edit(rgb: np.ndarray, alpha: np.ndarray, method: str, amount: float = 1.0,
+                strength: str = "strong") -> np.ndarray:
+    """依 DA 的公式做平滑。alpha 為羽化權重（0–1），amount 為混合權重，strength 決定濾波參數。"""
     if rgb.ndim != 3 or rgb.shape[2] != 3 or rgb.dtype != np.uint8:
         raise ValueError("需要 H×W×3 的 RGB uint8 影像")
     if alpha.shape != rgb.shape[:2]:
         raise ValueError("alpha 尺寸須與影像相同")
     lum = rgb2gray(rgb).astype(np.float32)
     if method == "frequency":
-        fine, coarse = FREQUENCY_SIGMAS
+        fine, coarse = FREQUENCY_SIGMAS[strength]
         delta = gaussian_filter(lum, coarse) - gaussian_filter(lum, fine)
     elif method == "bilateral":
-        diameter, sigma_color, sigma_space = BILATERAL_PARAMS
+        diameter, sigma_color, sigma_space = BILATERAL_PARAMS[strength]
         delta = cv2.bilateralFilter(lum, diameter, sigma_color, sigma_space) - lum
     else:
         raise ValueError(f"未知的平滑方法 {method!r}；可用：{', '.join(SMOOTH_METHODS)}")

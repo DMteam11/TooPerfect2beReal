@@ -24,6 +24,7 @@ from experiments.features.face_geometry import eye_centers
 from experiments.features.face_skin import FaceSkinSegmenter
 from experiments.features.skin import compute_skin_roi, forehead_mask, measure_skin
 from experiments.occlusion.perturb import (
+    AMOUNTS,
     OCCLUDE,
     SMOOTH_METHODS,
     apply_perturbation,
@@ -36,6 +37,7 @@ from models.base import FaceDetector
 
 HERE = Path(__file__).resolve().parent
 PERTURB_CONFIG = HERE / "perturb_v1.json"
+STRENGTH_CONFIG = HERE / "perturb_strength_v1.json"
 PILOT_THRESHOLDS = HERE.parents[1] / "docs" / "validation" / "formal_results" / "pilot_thresholds_youden.json"
 
 FIELDS = [
@@ -63,19 +65,27 @@ def load_perturb_config(path: Path = PERTURB_CONFIG) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def smooth_strengths(cfg: dict) -> list[str]:
+    """設定檔要跑的平滑強度；perturb_v1 只有單一的 strength。"""
+    smooth = cfg["methods"]["smooth"]
+    return list(smooth.get("strengths", [smooth.get("strength", STRENGTH)]))
+
+
 def build_plan(cfg: dict) -> list[Planned]:
     planned: list[Planned] = []
-    fill = int(cfg["methods"]["occlude"]["fill"])
-    for region in OCCLUSION_REGIONS:
-        for kind in ("real", "ctl") if cfg["controls"]["enabled"] else ("real",):
-            planned.append(Planned(f"{region}|{kind}|{OCCLUDE}|{fill}", region, kind,
-                                   OCCLUDE, str(fill), {"fill": fill}))
+    if "occlude" in cfg["methods"]:
+        fill = int(cfg["methods"]["occlude"]["fill"])
+        for region in OCCLUSION_REGIONS:
+            for kind in ("real", "ctl") if cfg["controls"]["enabled"] else ("real",):
+                planned.append(Planned(f"{region}|{kind}|{OCCLUDE}|{fill}", region, kind,
+                                       OCCLUDE, str(fill), {"fill": fill}))
     for method in cfg["methods"]["smooth"]["methods"]:
         if method not in SMOOTH_METHODS:
-            raise ValueError(f"perturb_v1.json 含未知平滑方法 {method!r}")
-        for region, kind in SMOOTH_TARGETS:
-            planned.append(Planned(f"{region}|{kind}|{method}|{STRENGTH}", region, kind,
-                                   method, STRENGTH, {"amount": float(cfg["methods"]["smooth"]["amount"])}))
+            raise ValueError(f"擾動設定含未知平滑方法 {method!r}")
+        for strength in smooth_strengths(cfg):
+            for region, kind in SMOOTH_TARGETS:
+                planned.append(Planned(f"{region}|{kind}|{method}|{strength}", region, kind,
+                                       method, strength, {"amount": AMOUNTS[strength]}))
     return planned
 
 
@@ -117,8 +127,9 @@ def build_sources(rgb: np.ndarray, roi, visible: np.ndarray, cfg_roi: dict, pert
     if perturb_cfg["controls"]["enabled"]:
         controls, _ = build_controls({k: v for k, v in masks.items()}, sample_id, cfg_roi)
 
-    fill = int(perturb_cfg["methods"]["occlude"]["fill"])
-    for region in OCCLUSION_REGIONS:
+    occlude_cfg = perturb_cfg["methods"].get("occlude")
+    fill = int(occlude_cfg["fill"]) if occlude_cfg else 0
+    for region in OCCLUSION_REGIONS if occlude_cfg else ():
         if region in masks and masks[region].any():
             sources[f"{region}|real|{OCCLUDE}|{fill}"] = masks[region]
         if region in controls:
@@ -132,8 +143,9 @@ def build_sources(rgb: np.ndarray, roi, visible: np.ndarray, cfg_roi: dict, pert
         background_alpha = match_background_alpha(alpha, eligible)
         if background_alpha is not None:
             for method in SMOOTH_METHODS:
-                sources[f"skin|real|{method}|{STRENGTH}"] = alpha
-                sources[f"background|ctl|{method}|{STRENGTH}"] = background_alpha
+                for strength in smooth_strengths(perturb_cfg):
+                    sources[f"skin|real|{method}|{strength}"] = alpha
+                    sources[f"background|ctl|{method}|{strength}"] = background_alpha
     return sources
 
 
@@ -153,7 +165,7 @@ def threshold_table(model: FaceDetector, active_ids: list[str]) -> dict[str, flo
 def _modified(rgb: np.ndarray, p: Planned, source: np.ndarray) -> np.ndarray:
     if p.method == OCCLUDE:
         return apply_perturbation(rgb, source, OCCLUDE, **p.params)
-    return smooth_edit(rgb, source, p.method, amount=p.params["amount"])
+    return smooth_edit(rgb, source, p.method, amount=p.params["amount"], strength=p.strength)
 
 
 def sample_rows(
@@ -204,12 +216,18 @@ def sample_rows(
     return rows
 
 
-def run(model: FaceDetector, samples: list[Sample], output_dir: Path) -> None:
+def run_strength(model: FaceDetector, samples: list[Sample], output_dir: Path) -> None:
+    """強度對照：只跑平滑的 light、medium（strong 已在主實驗）。"""
+    run(model, samples, output_dir, config_path=STRENGTH_CONFIG)
+
+
+def run(model: FaceDetector, samples: list[Sample], output_dir: Path,
+        config_path: Path = PERTURB_CONFIG) -> None:
     if not samples:
         raise ValueError("遮擋實驗至少需要一張影像")
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    perturb_cfg = load_perturb_config()
+    perturb_cfg = load_perturb_config(config_path)
     roi_cfg = load_config()
     planned = build_plan(perturb_cfg)
     thresholds = threshold_table(model, perturb_cfg["active_threshold_ids"])
