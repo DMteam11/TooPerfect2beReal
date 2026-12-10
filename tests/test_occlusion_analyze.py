@@ -1,0 +1,113 @@
+"""experiments/occlusion/analyze.py 的單元測試：使用小型合成資料。"""
+
+import unittest
+
+try:
+    import numpy as np
+    import pandas as pd
+
+    from experiments.occlusion import analyze
+except ImportError:  # 分析套件見 requirements-analysis.txt
+    analyze = None
+
+REAL = "eyes|real|occlude|127"
+CTL = "eyes|ctl|occlude|127"
+
+
+def _manifest():
+    return pd.DataFrame({"sample_id": ["a", "b"], "label": [0, 1], "source": ["140k", "140k"],
+                         "generator": ["", "stylegan"], "group": ["ffhq", "stylegan"],
+                         "identity_key": ["i1", "i2"]})
+
+
+def _results():
+    """b 的對照組沒有分數（對照放不下）。"""
+    rows = []
+    for sample in ("a", "b"):
+        for pid, modified in ((REAL, 0.7), (CTL, 0.3)):
+            empty = sample == "b" and pid == CTL
+            for tid, thr in (("official", 0.5), ("pilot_youden", 0.2)):
+                rows.append({
+                    "sample_id": sample, "model": "m", "perturbation_id": pid, "region": "eyes",
+                    "method": "occlude", "strength": "127", "roi_failed": 0, "score_original": 0.4,
+                    "score_modified": None if empty else modified,
+                    "delta_score": None if empty else modified - 0.4,
+                    "threshold_id": tid, "threshold": thr,
+                    "label_flipped": None if empty else int((0.4 >= thr) != (modified >= thr)),
+                })
+    return pd.DataFrame(rows)
+
+
+@unittest.skipIf(analyze is None, "未安裝 pandas")
+class AnalyzeLoadingTests(unittest.TestCase):
+    def test_consistent_results_pass(self):
+        analyze.check_results(_results(), _manifest())
+
+    def test_wrong_delta_rejected(self):
+        results = _results()
+        results.loc[0, "delta_score"] = 0.0
+        with self.assertRaisesRegex(ValueError, "delta_score"):
+            analyze.check_results(results, _manifest())
+
+    def test_wrong_flip_rejected(self):
+        results = _results()
+        results.loc[0, "label_flipped"] = 1 - results.loc[0, "label_flipped"]
+        with self.assertRaisesRegex(ValueError, "label_flipped"):
+            analyze.check_results(results, _manifest())
+
+    def test_missing_row_rejected(self):
+        with self.assertRaisesRegex(ValueError, "列數"):
+            analyze.check_results(_results().iloc[1:], _manifest())
+
+    def test_counts_use_one_row_per_score(self):
+        scores = analyze.score_table(_results(), _manifest())
+        self.assertEqual(len(scores), 4)
+
+        valid = analyze.valid_counts(scores).set_index(["perturbation_id", "group"])
+        self.assertEqual(valid.loc[(CTL, "all"), "n_total"], 2)
+        self.assertEqual(valid.loc[(CTL, "all"), "n_valid"], 1)
+        self.assertEqual(valid.loc[(CTL, "stylegan"), "n_empty_other"], 1)
+
+        paired = analyze.paired_counts(scores).set_index(["comparison", "group"])
+        self.assertEqual(paired.loc[("eyes", "all"), "n_real"], 2)
+        self.assertEqual(paired.loc[("eyes", "all"), "n_paired"], 1)
+        self.assertEqual(paired.loc[("eyes", "stylegan"), "n_paired"], 0)
+
+    def test_weighted_bootstrap_matches_expanded_samples(self):
+        rng = np.random.default_rng(0)
+        values = rng.normal(size=7)
+        weights = rng.integers(0, 4, size=(50, 7))
+        weights[:, 0] += 1
+        means, medians = analyze.bootstrap_mean_median(values, weights)
+        for row, mean, median in zip(weights, means, medians):
+            expanded = np.repeat(values, row)
+            self.assertAlmostEqual(mean, expanded.mean())
+            self.assertAlmostEqual(median, np.median(expanded))
+
+    def test_cluster_draws_keep_identity_together(self):
+        index, counts = analyze.cluster_draws(np.array(["a", "a", "b"]), 20, 1)
+        self.assertEqual(len(index), 2)
+        self.assertTrue((counts.sum(axis=1) == 2).all())
+
+    def test_delta_stats_skip_empty_scores(self):
+        scores = analyze.score_table(_results(), _manifest())
+        stats = analyze.delta_stats(scores, n_boot=20).set_index(["perturbation_id", "group"])
+        self.assertAlmostEqual(stats.loc[(REAL, "all"), "mean_delta"], 0.3)
+        self.assertEqual(stats.loc[(CTL, "all"), "n"], 1)
+        self.assertNotIn((CTL, "stylegan"), stats.index)
+
+    def test_flip_rates_use_prediction_denominators(self):
+        flips = analyze.flip_rates(_results(), _manifest())
+        flips = flips.set_index(["perturbation_id", "threshold_id", "group"])
+        official = flips.loc[(REAL, "official", "all")]
+        self.assertEqual((official["n_pred_real"], official["real_to_fake"]), (2, 2))
+        self.assertEqual(official["real_to_fake_rate"], 1.0)
+        self.assertTrue(pd.isna(official["fake_to_real_rate"]))
+
+    def test_logit_rejects_saturated_scores(self):
+        with self.assertRaises(ValueError):
+            analyze.logit(np.array([0.5, 1.0]))
+
+
+if __name__ == "__main__":
+    unittest.main()
