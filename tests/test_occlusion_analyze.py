@@ -108,6 +108,19 @@ class AnalyzeLoadingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze.logit(np.array([0.5, 1.0]))
 
+    def test_holm_is_monotone_and_keeps_order(self):
+        np.testing.assert_allclose(analyze.holm([0.04, 0.01, 0.03]), [0.06, 0.03, 0.06])
+        np.testing.assert_allclose(analyze.holm([0.6, 0.7]), [1.0, 1.0])
+
+    def test_paired_stats_use_samples_with_both_scores(self):
+        scores = analyze.score_table(_results(), _manifest())
+        stats = analyze.paired_stats(scores, n_boot=20)
+        self.assertEqual(len(stats), 1)
+        row = stats.iloc[0]
+        self.assertEqual((row["comparison"], row["n"]), ("eyes", 1))
+        self.assertAlmostEqual(row["mean_diff"], 0.4)
+        self.assertEqual(row["frac_positive"], 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

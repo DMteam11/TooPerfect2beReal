@@ -1,4 +1,4 @@
-"""遮擋與平滑結果分析（HSIANG）。目前包含讀檔、完整性檢查、有效樣本數與描述統計。
+"""遮擋與平滑結果分析（HSIANG）。目前包含讀檔、完整性檢查、有效樣本數、描述統計與配對對照。
 
 用法（專案根目錄）：
     python -m experiments.occlusion.analyze
@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import scipy
+from scipy.stats import wilcoxon
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_INPUT = ROOT / "results" / "formal_occlusion_merged" / "perturbations.csv"
@@ -248,6 +250,60 @@ def flip_rates(results: pd.DataFrame, manifest: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def holm(p_values: np.ndarray) -> np.ndarray:
+    """Holm step-down 校正後的 p 值，順序與輸入相同。"""
+    p = np.asarray(p_values, dtype=float)
+    order = np.argsort(p, kind="stable")
+    adjusted = np.maximum.accumulate(p[order] * np.arange(len(p), 0, -1))
+    out = np.empty(len(p))
+    out[order] = np.minimum(adjusted, 1.0)
+    return out
+
+
+def paired_stats(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SEED) -> pd.DataFrame:
+    """全部樣本的主要配對比較：diff = 實驗組 delta − 對照組 delta，只用兩邊都有分數的圖。
+
+    Holm 校正以「模型 × 尺度」為一組。Wilcoxon 略過差值為 0 的配對，且把每張圖視為獨立
+    （未考慮同一身分的多個版本），故只作輔助；信賴區間以 identity_key 為抽樣單位。
+    """
+    index, counts = cluster_draws(scores["identity_key"].to_numpy(), n_boot, seed)
+    valid = scores[scores["score_modified"].notna()]
+    cells = {key: part.set_index("sample_id") for key, part in valid.groupby(["model", "perturbation_id"])}
+    rows = []
+    for model in scores["model"].unique():
+        for name, method, strength, real_id, ctl_id in comparison_pairs(scores):
+            if (model, real_id) not in cells or (model, ctl_id) not in cells:
+                continue
+            real, ctl = cells[model, real_id], cells[model, ctl_id]
+            ids = real.index.intersection(ctl.index)
+            if ids.empty:
+                continue
+            real, ctl = real.loc[ids], ctl.loc[ids]
+            weights = counts[:, [index[k] for k in real["identity_key"]]]
+            scales = {"probability": (real["delta_score"].to_numpy(float), ctl["delta_score"].to_numpy(float))}
+            if model in LOGIT_MODELS:
+                scales["logit"] = tuple(logit(t["score_modified"]) - logit(t["score_original"]) for t in (real, ctl))
+            for scale, (a, b) in scales.items():
+                diff = a - b
+                means, medians = bootstrap_mean_median(diff, weights)
+                test = wilcoxon(diff, method="approx") if (diff != 0).any() else None
+                row = {"model": model, "comparison": name, "method": method, "strength": strength,
+                       "group": "all", "scale": scale, "n": len(diff), "n_zero": int((diff == 0).sum()),
+                       "mean_real": a.mean(), "mean_ctl": b.mean(),
+                       "median_real": np.median(a), "median_ctl": np.median(b),
+                       "mean_diff": diff.mean()}
+                row["mean_diff_lo"], row["mean_diff_hi"] = _interval(means)
+                row["median_diff"] = np.median(diff)
+                row["median_diff_lo"], row["median_diff_hi"] = _interval(medians)
+                row["frac_positive"] = (diff > 0).mean()
+                row["frac_negative"] = (diff < 0).mean()
+                row["wilcoxon_p"] = 1.0 if test is None else float(test.pvalue)
+                rows.append(row)
+    out = pd.DataFrame(rows)
+    out["wilcoxon_p_holm"] = out.groupby(["model", "scale"])["wilcoxon_p"].transform(lambda p: holm(p.to_numpy()))
+    return out
+
+
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -271,7 +327,7 @@ def run_info(input_path: Path, manifest_path: Path, results: pd.DataFrame) -> di
         "bootstrap_unit": "identity_key",
         "seed": SEED,
         "thresholds": thresholds.to_dict("records"),
-        "versions": {"numpy": np.__version__, "pandas": pd.__version__},
+        "versions": {"numpy": np.__version__, "pandas": pd.__version__, "scipy": scipy.__version__},
     }
 
 
@@ -292,6 +348,7 @@ def main() -> None:
     paired_counts(scores).to_csv(args.out / "paired_n.csv", index=False)
     delta_stats(scores).to_csv(args.out / "delta_stats.csv", index=False)
     flip_rates(results, manifest).to_csv(args.out / "flip_rates.csv", index=False)
+    paired_stats(scores).to_csv(args.out / "paired_stats.csv", index=False)
     info = run_info(args.input, args.manifest, results)
     (args.out / "run_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n",
                                             encoding="utf-8")
