@@ -1,9 +1,17 @@
 {
-  "git_commit": "ab4fd54b68b9cbb7b7476c39e0a08960159b7872",
+  "git_commit": "c857cddce092228e50fdd15126fd6b130e6b4819",
   "git_dirty": false,
-  "analyze_sha256": "0ad075eb69a376cbc74714fccfaa33c3c2fc99098a2fc4f001a3433ce8cbb06f",
-  "input": "perturbations.csv",
-  "input_sha256": "45d9326b999e5341c4ff39995e42d18c30912de34d73c3199b652ee812f28285",
+  "analyze_sha256": "905cba4bfacdb9079013b3686a3605c08435008ea83e5d8cb6a63344e6f1243f",
+  "inputs": [
+    {
+      "path": "results/formal_occlusion_merged/perturbations.csv",
+      "sha256": "45d9326b999e5341c4ff39995e42d18c30912de34d73c3199b652ee812f28285"
+    },
+    {
+      "path": "results/formal_strength_merged/perturbations.csv",
+      "sha256": "d19b37d6aee68be51283e94b0cae2887e646e62ce751c747be7cbbff583585c1"
+    }
+  ],
   "manifest": "test_manifest.csv",
   "manifest_sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443",
   "n_bootstrap": 2000,
