@@ -1,7 +1,7 @@
 {
-  "git_commit": "3f9ec2e12112a76b35df969bee2e3c2029308645",
-  "git_dirty": true,
-  "analyze_sha256": "711af973912adf9b89a7e7c44b94d811d07f5c70f68e7c1675f78529ab16df29",
+  "git_commit": "ab4fd54b68b9cbb7b7476c39e0a08960159b7872",
+  "git_dirty": false,
+  "analyze_sha256": "0ad075eb69a376cbc74714fccfaa33c3c2fc99098a2fc4f001a3433ce8cbb06f",
   "input": "perturbations.csv",
   "input_sha256": "45d9326b999e5341c4ff39995e42d18c30912de34d73c3199b652ee812f28285",
   "manifest": "test_manifest.csv",
@@ -45,5 +45,7 @@
     "numpy": "2.5.4",
     "pandas": "3.1.2",
     "scipy": "1.18.1"
-  }
+  },
+  "pose": "pose.csv",
+  "pose_sha256": "846347ac2bc4062c3eef116d05f59c29c7934b95bdfb2012bac1482edd6f894a"
 }

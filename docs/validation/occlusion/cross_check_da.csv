@@ -1,0 +1,5 @@
+perturbation_id,n_mine,rise_fraction_mine,rise_fraction_da,mean_logit_delta_mine,mean_logit_delta_da
+skin|real|frequency|strong,2111,0.9554713405968736,0.9573,3.0769948556081186,3.079
+background|ctl|frequency|strong,2111,0.7839886309805779,0.7801,1.8416560053621664,1.845
+skin|real|bilateral|strong,2111,0.9540502131691142,0.9536,2.7178719739303463,2.718
+background|ctl|bilateral|strong,2111,0.8252013263855993,0.8237,1.8468122730271732,1.848
