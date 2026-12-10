@@ -2,6 +2,8 @@
 
 用法（專案根目錄）：
     python -m experiments.occlusion.analyze
+
+預設讀取兩個結果檔：原本的遮擋與 strong 平滑，以及 light、medium 平滑。
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ from scipy.stats import wilcoxon
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_INPUT = ROOT / "results" / "formal_occlusion_merged" / "perturbations.csv"
+STRENGTH_INPUT = ROOT / "results" / "formal_strength_merged" / "perturbations.csv"
 DEFAULT_MANIFEST = ROOT / "data" / "test_manifest.csv"
 DEFAULT_OUT = ROOT / "docs" / "validation" / "occlusion"
 DEFAULT_POSE = ROOT / "docs" / "validation" / "pose" / "pose.csv"
@@ -49,6 +52,16 @@ def load_results(path: Path) -> pd.DataFrame:
         dtype={"sample_id": str, "model": str, "perturbation_id": str, "region": str,
                "method": str, "strength": str, "threshold_id": str, "seed": "Int64"},
     )
+
+
+def load_inputs(paths: list[Path]) -> pd.DataFrame:
+    """串接多個結果檔（原檔不改寫）。列鍵重複或組合不完整由 check_results 擋下。"""
+    return pd.concat([load_results(p) for p in paths], ignore_index=True)
+
+
+def holm_family(strength: str) -> str:
+    """light、medium 另成一個比較族，避免改變原有比較的校正後 p 值。"""
+    return "strength" if strength in ("light", "medium") else "main"
 
 
 def load_groups(path: Path) -> pd.DataFrame:
@@ -292,7 +305,7 @@ def paired_stats(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SE
                  group: str = "all") -> pd.DataFrame:
     """傳入樣本的主要配對比較：diff = 實驗組 delta − 對照組 delta。group 只是輸出的標籤。
 
-    Holm 校正以「模型 × 尺度」為一組。Wilcoxon 略過差值為 0 的配對，且把每張圖視為獨立
+    Holm 校正以「模型 × 尺度 × 比較族」為一組（比較族見 holm_family）。Wilcoxon 略過差值為 0 的配對，且把每張圖視為獨立
     （未考慮同一身分的多個版本），故只作輔助；信賴區間以 identity_key 為抽樣單位。
     """
     index, counts = cluster_draws(scores["identity_key"].to_numpy(), n_boot, seed)
@@ -312,9 +325,10 @@ def paired_stats(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SE
         row["frac_positive"] = (diff > 0).mean()
         row["frac_negative"] = (diff < 0).mean()
         row["wilcoxon_p"] = 1.0 if test is None else float(test.pvalue)
+        row["holm_family"] = holm_family(info["strength"])
         rows.append(row)
     out = pd.DataFrame(rows)
-    out["wilcoxon_p_holm"] = out.groupby(["model", "scale"])["wilcoxon_p"].transform(lambda p: holm(p.to_numpy()))
+    out["wilcoxon_p_holm"] = out.groupby(["model", "scale", "holm_family"])["wilcoxon_p"].transform(lambda p: holm(p.to_numpy()))
     return out
 
 
@@ -387,15 +401,16 @@ def _git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
 
-def run_info(input_path: Path, manifest_path: Path, results: pd.DataFrame) -> dict:
+def run_info(input_paths: list[Path], manifest_path: Path, results: pd.DataFrame) -> dict:
     thresholds = results[["model", "threshold_id", "threshold"]].drop_duplicates()
     return {
         "git_commit": _git("rev-parse", "HEAD"),
         # 只看程式；結果檔本身是否已提交不影響可重現性。
         "git_dirty": bool(_git("status", "--porcelain", "--", "experiments", "tools")),
         "analyze_sha256": _sha256(Path(__file__)),
-        "input": input_path.name,
-        "input_sha256": _sha256(input_path),
+        "inputs": [{"path": Path(p).resolve().relative_to(ROOT).as_posix()
+                    if Path(p).resolve().is_relative_to(ROOT) else Path(p).name,
+                    "sha256": _sha256(Path(p))} for p in input_paths],
         "manifest": manifest_path.name,
         "manifest_sha256": _sha256(manifest_path),
         "n_bootstrap": N_BOOTSTRAP,
@@ -408,13 +423,13 @@ def run_info(input_path: Path, manifest_path: Path, results: pd.DataFrame) -> di
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
+    parser.add_argument("--input", type=Path, nargs="+", default=[DEFAULT_INPUT, STRENGTH_INPUT])
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--pose", type=Path, default=DEFAULT_POSE)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
 
-    results = load_results(args.input)
+    results = load_inputs(args.input)
     manifest = load_groups(args.manifest)
     check_results(results, manifest)
     scores = score_table(results, manifest)

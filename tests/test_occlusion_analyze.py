@@ -135,6 +135,23 @@ class AnalyzeLoadingTests(unittest.TestCase):
         self.assertFalse(row["shared_identities"])
         self.assertAlmostEqual(row["mean_gap"], 0.1 - 0.4)
 
+    def test_added_strengths_do_not_change_main_family_correction(self):
+        base = _results()
+        smooth = []
+        for strength in ("strong", "light"):
+            for real, ctl in (("skin|real", "background|ctl"),):
+                part = base[base["perturbation_id"].isin([REAL, CTL])].copy()
+                part["perturbation_id"] = part["perturbation_id"].map(
+                    {REAL: f"{real}|frequency|{strength}", CTL: f"{ctl}|frequency|{strength}"})
+                part["method"], part["strength"] = "frequency", strength
+                smooth.append(part)
+        main_only = analyze.paired_stats(analyze.score_table(
+            pd.concat([base, smooth[0]]), _manifest()), n_boot=20)
+        both = analyze.paired_stats(analyze.score_table(
+            pd.concat([base, *smooth]), _manifest()), n_boot=20)
+        self.assertEqual(list(both["holm_family"]), ["main", "main", "strength"])
+        np.testing.assert_allclose(both["wilcoxon_p_holm"].iloc[:2], main_only["wilcoxon_p_holm"])
+
 
 if __name__ == "__main__":
     unittest.main()

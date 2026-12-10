@@ -32,6 +32,9 @@ GROUPS = ("ffhq", "stylegan", "wiki", "text2img", "inpainting")
 GROUP_NAMES = {"ffhq": "FFHQ (real)", "stylegan": "StyleGAN (fake)", "wiki": "Wiki (real)",
                "text2img": "Text2img (fake)", "inpainting": "Inpainting (fake)"}
 REAL_GROUPS = ("ffhq", "wiki")
+# 主圖只畫原本的設定：遮擋（灰階 127）與 strong 平滑。
+MAIN_STRENGTHS = ("127", "strong")
+STRENGTHS = ("light", "medium", "strong")
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": MUTED,
@@ -139,6 +142,7 @@ def _paired_figure(comparisons: list[tuple[str, str, str]], title: str,
                    region_label: str, control_label: str, height: float) -> None:
     """comparisons：(comparison, method, 列標籤)。左欄為兩邊的平均 delta，右欄為差值與 95% CI。"""
     stats = _read("paired_stats.csv")
+    stats = stats[stats["strength"].astype(str).isin(MAIN_STRENGTHS)]
     fig, axes = plt.subplots(len(MODELS), 2, figsize=(9.5, height), sharey=True,
                              gridspec_kw={"width_ratios": [1, 1]})
     y = np.arange(len(comparisons))
@@ -193,6 +197,7 @@ def smoothing() -> None:
 
 def group_figure() -> None:
     stats = _read("group_paired_stats.csv")
+    stats = stats[stats["strength"].astype(str).isin(MAIN_STRENGTHS)]
     comparisons = [(r, "occlude", REGION_NAMES[r]) for r in REGIONS]
     comparisons += [("skin_vs_background", m, f"Skin vs bg ({m})") for m in ("frequency", "bilateral")]
     y = np.arange(len(comparisons))
@@ -224,6 +229,46 @@ def group_figure() -> None:
           "Inpainting: forehead and smoothing cover only about 82% of images.")
 
 
+def strength_figure() -> None:
+    """各模型 × 濾波：皮膚與背景的平均變化隨強度的走勢，以及兩者的配對差值。"""
+    stats = _read("paired_stats.csv")
+    stats = stats[stats["comparison"] == "skin_vs_background"]
+    x = np.arange(len(STRENGTHS))
+    fig, axes = plt.subplots(len(MODELS), 4, figsize=(12, 8), sharex=True)
+    for row, model in zip(axes, MODELS):
+        scale = "logit" if model in analyze.LOGIT_MODELS else "probability"
+        part = stats[(stats["model"] == model) & (stats["scale"] == scale)].set_index(["method", "strength"])
+        for column, method in enumerate(("frequency", "bilateral")):
+            left, right = row[2 * column], row[2 * column + 1]
+            g = part.loc[[(method, s) for s in STRENGTHS]]
+            left.plot(x, g["mean_real"], color=REGION, linewidth=2, marker="o", markersize=6, label="Skin")
+            left.plot(x, g["mean_ctl"], color=CONTROL, linewidth=2, linestyle="--", marker="D",
+                      markersize=5, markerfacecolor="white", label="Background")
+            right.errorbar(x, g["mean_diff"], fmt="o-", color=INK, markersize=5, linewidth=1.4, capsize=3,
+                           yerr=[g["mean_diff"] - g["mean_diff_lo"], g["mean_diff_hi"] - g["mean_diff"]])
+            left.set_title(f"{METHOD_NAMES[method].capitalize()}: mean change", fontsize=9, loc="left")
+            right.set_title("Skin − background (95% CI)", fontsize=9, loc="left")
+        # 同一模型的兩種濾波共用刻度，才能直接比較。
+        row[2].sharey(row[0])
+        row[3].sharey(row[1])
+        for ax in row:
+            ax.axhline(0, color=MUTED, linewidth=0.9, linestyle=":")
+            ax.grid(axis="y", color=GRID, linewidth=0.6)
+            ax.set_axisbelow(True)
+            ax.margins(x=0.12, y=0.12)
+            ax.set_xticks(x, STRENGTHS)
+            ax.autoscale_view()
+        row[0].set_ylabel(f"{MODEL_NAMES[model]}\n({scale} scale)", color=INK)
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.suptitle("Smoothing strength: facial skin vs. background", x=0.01, ha="left", y=1.0)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.975))
+    _save(fig, "occlusion_smoothing_strength.png",
+          "Same images at all strengths. Light and medium share one filter setting and differ in blend weight "
+          "(0.35, 0.65); strong uses a stronger filter and weight 1.0.\n"
+          "So the steps are not a single-variable dose. Y-axes differ between models.")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     delta_heatmap()
@@ -232,6 +277,7 @@ def main() -> None:
     region_vs_control()
     smoothing()
     group_figure()
+    strength_figure()
     print("輸出：", sorted(p.name for p in OUT.glob("occlusion_*.png")))
 
 
