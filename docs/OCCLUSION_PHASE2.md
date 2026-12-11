@@ -104,15 +104,16 @@ python -m unittest tests.test_occlusion tests.test_occlusion_run tests.test_merg
 以下是**區域敏感度**：某區域被改動後分數怎麼變。它不表示模型看到了某種特定缺陷。「往假」指假圖分數上升。
 
 1. **擾動的影響方向依模型而不同**，沒有哪個區域在三個模型上有相同效果。遮擋時 UnivFD 往假、SyntheticSight 往真；CNNDetection 往真（遮背景在 logit 尺度例外）。
-2. **UnivFD 遮眼、嘴的反應明顯不同於隨機區塊，五個來源分組方向一致。** 遮嘴平均 +0.03，同形狀隨機區塊 +0.24；遮眼 +0.04 對 +0.22。
-3. **皮膚平滑與背景平滑的差距隨強度擴大，方向依模型而不同。** CNNDetection、UnivFD 的皮膚比背景更往假，SyntheticSight 更往真。這是全體平均的趨勢，個別分組有例外（見 9.5）。
-4. **SyntheticSight 的平滑效果依圖片來源而定**，主要出現在 DFF 三組（含真圖 wiki），不能歸因於生成方法。
+2. **UnivFD 遮眼、嘴的反應明顯不同於隨機區塊。** 遮嘴平均 +3 分，同形狀隨機區塊 +24 分；遮眼 +4 分對 +22 分。五個來源分組方向一致，判對與判錯的圖片方向也一致（9.6）。
+3. **皮膚平滑與背景平滑的差距隨強度擴大，方向依模型而不同。** CNNDetection、UnivFD 的皮膚比背景更往假，SyntheticSight 更往真。這是全體平均的趨勢，個別分組有例外（見 9.7）。判對／判錯拆解只檢查了 strong。
+4. **SyntheticSight 的差異依圖片來源與判斷對錯而定。** 平滑效果主要出現在 DFF 三組（含真圖 wiki），不能歸因於生成方法；區域與平滑的配對差在判對的真圖上很小（約 0–2 個百分點），不能當作它做出正確判斷的依據。
 
 ## 9. 結果
 
 ### 9.1 分析方法
 
 - `delta = 改後分數 − 原圖分數`。
+- **單位**：本節內文與圖的分數變化以百分點表示（假圖分數乘 100，滿分 100，下稱「分」）。CNNDetection 的 logit 值不換算。`docs/validation/occlusion/` 的 CSV 維持 0–1。
 - 配對差：遮擋為「指定區域 − 隨機區塊」，平滑為「皮膚 − 背景」，只用兩邊都有分數的圖。
 - 95% CI 為 percentile bootstrap，2,000 次、種子 2026，以 `identity_key` 為抽樣單位。
 - Wilcoxon signed-rank 加 Holm 校正，每個模型與尺度一組；light、medium 另成一族，不改變原有比較的校正值。樣本大，p 值只作輔助。
@@ -137,26 +138,37 @@ python -m unittest tests.test_occlusion tests.test_occlusion_run tests.test_merg
 
 官方門檻的版本見 [翻轉率（official）](figures/occlusion_flip_rates_official.png)。該門檻下 CNNDetection 只判約 14 張為假，其「判假→真」比例不宜引用。
 
-### 9.3 指定區域與隨機區塊
+### 9.3 不同來源的分數變化
 
-![指定區域對隨機區塊](figures/occlusion_region_vs_control.png)
+![各來源的平均分數變化](figures/occlusion_change_by_group.png)
+
+同一改動在五組來源上的平均變化（未扣隨機對照）。
+
+- **UnivFD**：遮臉部區域與背景時，真圖兩組升得比假圖三組多（遮背景 +71、+67 對 +41 到 +51）。平滑相反，假圖升得多（皮膚 +25 到 +35 對 +7 到 +12）；背景平滑也有同樣情形，所以不是皮膚特有。
+- **SyntheticSight**：StyleGAN 和其他組差很多（遮背景 −93），FFHQ 幾乎為 0。這和原分數高低有關：StyleGAN 原本接近 100 分，FFHQ 原本接近 0。
+- **CNNDetection**：分數多接近 0，機率尺度上只有 StyleGAN 看得出變化。
+- wiki 和 FFHQ 同為真圖，結果不一定相同，組間差異不全是真假造成的。
+
+### 9.4 指定區域與隨機區塊
+
+各模型的圖見 9.6，其中「All images」欄是下表的結果。
 
 平均配對差（\* 表示 95% CI 含 0）：
 
 | 區域 | CNNDetection（logit） | SyntheticSight | UnivFD |
 |---|---|---|---|
-| 眼 | +0.75 | −0.005\* | −0.184 |
-| 嘴 | +1.41 | +0.012 | −0.212 |
-| 臉頰 | +0.66 | −0.018 | −0.113 |
-| 額頭 | +1.38 | +0.006\* | +0.122 |
-| 左半臉 | +2.11 | +0.069 | −0.078 |
-| 右半臉 | +1.57 | +0.084 | +0.027 |
+| 眼 | +0.75 | −0.5\* | −18.4 |
+| 嘴 | +1.41 | +1.2 | −21.2 |
+| 臉頰 | +0.66 | −1.8 | −11.3 |
+| 額頭 | +1.38 | +0.6\* | +12.2 |
+| 左半臉 | +2.11 | +6.9 | −7.8 |
+| 右半臉 | +1.57 | +8.4 | +2.7 |
 
 - 差值表示「和遮別處不同」，不能直接讀成該區域比較重要。UnivFD 遮眼、嘴時，分數變化比遮隨機區塊**小**。
-- CNNDetection 遮臉部區域時，分數下降都比遮隨機區塊少。機率尺度的差值很小（最大約 0.003）。
-- SyntheticSight 的中位數差多在 10⁻⁴ 以下，平均值由少數圖片拉動。臉頰的平均差為負，中位數卻略正（67% 的圖為正）。
+- CNNDetection 遮臉部區域時，分數下降都比遮隨機區塊少。換成分數的差值很小（最大約 0.3 分）。
+- SyntheticSight 的中位數差都在 0.01 分以下，平均值由少數圖片拉動。臉頰的平均差為負，中位數卻略正（67% 的圖為正）。
 
-### 9.4 平滑：皮膚與背景、強度對照
+### 9.5 平滑：皮膚與背景、強度對照
 
 ![平滑強度對照](figures/occlusion_smoothing_strength.png)
 
@@ -165,25 +177,48 @@ python -m unittest tests.test_occlusion tests.test_occlusion_run tests.test_merg
 | 模型 | light | medium | strong |
 |---|---|---|---|
 | CNNDetection（logit） | +0.25／+0.24 | +0.56／+0.42 | +1.24／+0.87 |
-| SyntheticSight | −0.007／−0.009 | −0.019／−0.019 | −0.042／−0.035 |
-| UnivFD | +0.018／+0.015 | +0.039／+0.036 | +0.049／+0.051 |
+| SyntheticSight | −0.7／−0.9 | −1.9／−1.9 | −4.2／−3.5 |
+| UnivFD | +1.8／+1.5 | +3.9／+3.6 | +4.9／+5.1 |
 
 - 背景的反應也隨強度上升（SyntheticSight、CNNDetection、UnivFD 皆往假），不能只看皮膚。SyntheticSight 的皮膚往真、背景往假。
 - light、medium 只差混合權重，strong 另換了較強的濾波參數，所以這不是單一變因的劑量反應。
 - UnivFD 在 medium 到 strong 增幅變小，兩者的頻帶 CI 重疊。
-- strong 的圖：[皮膚對背景](figures/occlusion_skin_vs_background.png)。
+- strong 的皮膚與背景對照圖見 9.6 各模型圖的下面兩列。
 
-### 9.5 來源分組（探索性）
+### 9.6 判對與判錯的拆解
+
+檢查 9.4、9.5 的差異是否只靠判錯的圖片撐起來。依原圖判斷（`pilot_youden` 門檻）與實際真假分成四格，只含遮擋與 strong 平滑。
+
+| 模型 | 真、判對 | 真、判錯 | 假、判對 | 假、判錯 |
+|---|---|---|---|---|
+| CNNDetection | 638 | 354 | 836 | 474 |
+| SyntheticSight | 857 | 135 | 566 | 744 |
+| UnivFD | 719 | 273 | 1,014 | 296 |
+
+每個模型一張圖。第一欄是全部圖片，其餘四欄是拆解；橘點為臉部區域或皮膚，菱形為對照（隨機區塊或背景），右側數字是兩者的差（\* 表示 95% CI 含 0）。UnivFD、SyntheticSight 單位為分，CNNDetection 為 logit。完整數值與 CI 見 `correct_split_stats.csv`。
+
+![CNNDetection：判對與判錯拆解](figures/occlusion_split_cnndetection.png)
+
+![SyntheticSight：判對與判錯拆解](figures/occlusion_split_syntheticsight.png)
+
+![UnivFD：判對與判錯拆解](figures/occlusion_split_univfd.png)
+
+- **UnivFD**：除右半臉（假、判對那格接近 0）外，各項四格方向一致。
+- **CNNDetection**（logit 尺度）：眼、嘴、額頭、左右半臉與皮膚 − 背景四格皆為正；臉頰在假、判錯那格接近 0。
+- **SyntheticSight**：判對的真圖上差異很小。這一格和「假、判錯」那格，原圖分數本來就接近 0，部位與對照改完分數都幾乎不動。差值接近 0 代表這批圖片看不出差異，不代表這些部位沒有影響。
+- 比方向，不比各格大小：能移動的幅度受原分數限制，判對的圖原分數靠近兩端。
+
+### 9.7 附加檢查：配對差在各來源是否一致（探索性）
 
 ![各來源分組的配對差](figures/occlusion_by_group.png)
 
 比較組合很多，只看效果量與 CI。組間差異也可能來自格式或解析度，不一定來自真假。
 
-- **UnivFD**：眼、嘴、臉頰、額頭五組方向一致。例外是 StyleGAN 組的平滑：頻帶的差在 light、medium、strong 為 +0.021、+0.036、−0.032。
+- **UnivFD**：眼、嘴、臉頰、額頭五組方向一致。例外是 StyleGAN 組的平滑：頻帶的差在 light、medium、strong 為 +2.1、+3.6、−3.2 分。
 - **CNNDetection**：各組幾乎都是正值（例外為 text2img 的臉頰，接近 0），平滑差在各組隨強度增加。
-- **SyntheticSight**：平滑差主要出現在 wiki、text2img、inpainting（strong 約 −0.04 到 −0.07），FFHQ、StyleGAN 接近 0。FFHQ 原圖分數中位數約 0.000005，機率尺度看不出變化，不等於沒有反應。
+- **SyntheticSight**：平滑差主要出現在 wiki、text2img、inpainting（strong 約 −4 到 −7 分），FFHQ、StyleGAN 接近 0。FFHQ 原圖分數中位數約 0.0005 分，分數上看不出變化，不等於沒有反應。
 
-### 9.6 正臉敏感度檢查
+### 9.8 正臉敏感度檢查
 
 只用 `pose_ok_15` 的圖（遮擋約 1,510 張、平滑 1,416 張），主要配對的方向全部不變。變化較大的是 CNNDetection 臉頰（logit +0.66 → +0.30）。此檢查沒有直接確認臉頰遮罩是否蓋到眼鏡，且正臉子集的來源比例和全體不同。
 
@@ -204,6 +239,8 @@ DA 已用 CNNDetection 做過皮膚與背景的描述性比較，本實驗補上
 - ROI 失敗 54 張，其中 inpainting 50 張，有選擇偏誤。額頭與平滑的缺漏更多：inpainting 只有 407／499、wiki 457／499。依程式規則主要應為額頭可用面積不足，但結果檔未記錄逐張原因。
 - 側臉的臉頰遮罩可能蓋到眼鏡等非皮膚處。
 - 遮擋只有灰階 127 一種；強度對照只適用平滑。
+- SyntheticSight 在部分擴散假圖上接近亂猜（ROC-AUC：text2img 0.48、inpainting 0.56），CNNDetection 在 text2img 也是（0.52，見 `docs/validation/performance/`）。這些組別的敏感度不代表模型靠該區域辨識假圖。
+- 判對／判錯的分法取決於門檻。
 - 原圖分數與 DA 的正式預測有小差異（每個模型與門檻最多 2 張判定不同）。執行裝置與 PyTorch 版本不同，成因未驗證。
 
 ## 12. 結果索引
@@ -218,10 +255,11 @@ DA 已用 CNNDetection 做過皮膚與背景的描述性比較，本實驗補上
 | `paired_stats.csv` | 全體配對差、CI、Wilcoxon、Holm |
 | `group_paired_stats.csv`、`group_differences.csv` | 分組配對差，及假圖組減同來源真圖組 |
 | `frontal_paired_stats.csv` | 正臉子集的配對差 |
+| `correct_split_stats.csv` | 判對／判錯 × 真／假的配對差 |
 | `cross_check_wei.csv`、`cross_check_da.csv`、`cross_check_refs.json` | 交叉核對結果與對方版本 |
 | `run_info.json` | 輸入、清單、姿勢檔的 SHA-256、種子、門檻、套件版本、程式 commit |
 
-圖在 `docs/figures/`：`occlusion_delta_heatmap`、`occlusion_flip_rates_pilot_youden`、`occlusion_flip_rates_official`、`occlusion_region_vs_control`、`occlusion_skin_vs_background`、`occlusion_smoothing_strength`、`occlusion_by_group`（皆為 `.png`）。
+圖在 `docs/figures/`：`occlusion_delta_heatmap`、`occlusion_flip_rates_pilot_youden`、`occlusion_flip_rates_official`、`occlusion_split_cnndetection`、`occlusion_split_syntheticsight`、`occlusion_split_univfd`、`occlusion_smoothing_strength`、`occlusion_change_by_group`、`occlusion_by_group`（皆為 `.png`）。
 
 ## 13. 重現分析
 
