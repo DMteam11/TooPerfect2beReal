@@ -1,0 +1,59 @@
+{
+  "git_commit": "060e323be5056bd09c003758af31b960006e9b5a",
+  "git_dirty": false,
+  "analyze_sha256": "593d2d35ba84aa799183637edad7cc987c0fc26d71ad76dd17d06bec6ffecdcb",
+  "inputs": [
+    {
+      "path": "results/formal_occlusion_merged/perturbations.csv",
+      "sha256": "45d9326b999e5341c4ff39995e42d18c30912de34d73c3199b652ee812f28285"
+    },
+    {
+      "path": "results/formal_strength_merged/perturbations.csv",
+      "sha256": "d19b37d6aee68be51283e94b0cae2887e646e62ce751c747be7cbbff583585c1"
+    }
+  ],
+  "manifest": "test_manifest.csv",
+  "manifest_sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443",
+  "n_bootstrap": 2000,
+  "bootstrap_unit": "identity_key",
+  "seed": 2026,
+  "thresholds": [
+    {
+      "model": "cnndetection",
+      "threshold_id": "official",
+      "threshold": 0.5
+    },
+    {
+      "model": "cnndetection",
+      "threshold_id": "pilot_youden",
+      "threshold": 1.4847093554593016e-09
+    },
+    {
+      "model": "syntheticsight",
+      "threshold_id": "official",
+      "threshold": 0.51
+    },
+    {
+      "model": "syntheticsight",
+      "threshold_id": "pilot_youden",
+      "threshold": 0.10341185331344604
+    },
+    {
+      "model": "univfd",
+      "threshold_id": "official",
+      "threshold": 0.5
+    },
+    {
+      "model": "univfd",
+      "threshold_id": "pilot_youden",
+      "threshold": 0.014538735151290894
+    }
+  ],
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "pose": "pose.csv",
+  "pose_sha256": "846347ac2bc4062c3eef116d05f59c29c7934b95bdfb2012bac1482edd6f894a"
+}
