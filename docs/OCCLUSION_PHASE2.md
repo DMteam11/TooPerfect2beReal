@@ -107,6 +107,7 @@ python -m unittest tests.test_occlusion tests.test_occlusion_run tests.test_merg
 2. **UnivFD 遮眼、嘴的反應明顯不同於隨機區塊。** 遮嘴平均 +3 分，同形狀隨機區塊 +24 分；遮眼 +4 分對 +22 分。五個來源分組方向一致，判對與判錯的圖片方向也一致（9.6）。
 3. **皮膚平滑與背景平滑的差距隨強度擴大，方向依模型而不同。** CNNDetection、UnivFD 的皮膚比背景更往假，SyntheticSight 更往真。這是全體平均的趨勢，個別分組有例外（見 9.7）。判對／判錯拆解只檢查了 strong。
 4. **SyntheticSight 的差異依圖片來源與判斷對錯而定。** 平滑效果主要出現在 DFF 三組（含真圖 wiki），不能歸因於生成方法；區域與平滑的配對差在判對的真圖上很小（約 0–2 個百分點），不能當作它做出正確判斷的依據。
+5. **各部位的影響大小依模型而不同。** 和遮別處相比，UnivFD 只有額頭、右半臉的分數變動較大；SyntheticSight 只有臉頰；CNNDetection 六個部位都較小（9.4）。
 
 ## 9. 結果
 
@@ -167,6 +168,21 @@ python -m unittest tests.test_occlusion tests.test_occlusion_run tests.test_merg
 - 差值表示「和遮別處不同」，不能直接讀成該區域比較重要。UnivFD 遮眼、嘴時，分數變化比遮隨機區塊**小**。
 - CNNDetection 遮臉部區域時，分數下降都比遮隨機區塊少。換成分數的差值很小（最大約 0.3 分）。
 - SyntheticSight 的中位數差都在 0.01 分以下，平均值由少數圖片拉動。臉頰的平均差為負，中位數卻略正（67% 的圖為正）。
+
+#### 各部位對分數的影響大小
+
+回答「遮哪裡對哪個模型的分數影響較大」。比較**不分升降的平均變動幅度** `|delta|`，遮部位減遮同形狀隨機區塊，95% CI 不含 0 才列為較大或較小。
+
+| 模型 | 比遮別處大 | 比遮別處小 | 看不出差異 |
+|---|---|---|---|
+| UnivFD（分） | 額頭 +4.5、右半臉 +3.2 | 嘴 −12.3、臉頰 −8.3、眼 −7.8、左半臉 −4.0 | 無 |
+| SyntheticSight（分） | 臉頰 +2.2 | 右半臉 −2.9、左半臉 −2.2、額頭 −2.2 | 眼、嘴 |
+| CNNDetection（logit） | 無 | 左半臉 −1.89、右半臉 −1.56、額頭 −1.38、嘴 −1.19、臉頰 −0.60、眼 −0.12 | 無 |
+
+- 這是「分數對該位置敏感的程度」，不代表模型靠該部位辨識假圖。較小也不代表沒有影響，例如 UnivFD 遮眼睛仍平均變動 17.6 分。
+- 各部位面積不同，只能和自己的對照比，不能跨部位排名。
+- SyntheticSight 的中位數差都接近 0，平均差由少數圖片拉動。
+- 完整數值見 `magnitude_stats.csv`。
 
 ### 9.5 平滑：皮膚與背景、強度對照
 
@@ -256,6 +272,7 @@ DA 已用 CNNDetection 做過皮膚與背景的描述性比較，本實驗補上
 | `group_paired_stats.csv`、`group_differences.csv` | 分組配對差，及假圖組減同來源真圖組 |
 | `frontal_paired_stats.csv` | 正臉子集的配對差 |
 | `correct_split_stats.csv` | 判對／判錯 × 真／假的配對差 |
+| `magnitude_stats.csv` | 分數變動幅度（不分升降）的配對差 |
 | `cross_check_wei.csv`、`cross_check_da.csv`、`cross_check_refs.json` | 交叉核對結果與對方版本 |
 | `run_info.json` | 輸入、清單、姿勢檔的 SHA-256、種子、門檻、套件版本、程式 commit |
 
