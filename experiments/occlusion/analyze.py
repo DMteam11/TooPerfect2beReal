@@ -276,10 +276,10 @@ def holm(p_values: np.ndarray) -> np.ndarray:
     return out
 
 
-def paired_values(scores: pd.DataFrame):
+def paired_values(scores: pd.DataFrame, magnitude: bool = False):
     """逐一產生各配對比較的逐圖資料：(說明欄位, DataFrame[identity_key, group, a, b])。
 
-    a 為實驗組 delta，b 為對照組 delta，只含兩邊都有分數的圖。
+    a 為實驗組 delta，b 為對照組 delta，只含兩邊都有分數的圖。magnitude=True 時兩邊都取絕對值。
     """
     valid = scores[scores["score_modified"].notna()]
     cells = {key: part.set_index("sample_id") for key, part in valid.groupby(["model", "perturbation_id"])}
@@ -296,13 +296,15 @@ def paired_values(scores: pd.DataFrame):
             if model in LOGIT_MODELS:
                 scales["logit"] = tuple(logit(t["score_modified"]) - logit(t["score_original"]) for t in (real, ctl))
             for scale, (a, b) in scales.items():
+                if magnitude:
+                    a, b = np.abs(a), np.abs(b)
                 info = {"model": model, "comparison": name, "method": method, "strength": strength, "scale": scale}
                 yield info, pd.DataFrame({"identity_key": real["identity_key"].to_numpy(),
                                           "group": real["group"].to_numpy(), "a": a, "b": b}, index=ids)
 
 
 def paired_stats(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SEED,
-                 group: str = "all") -> pd.DataFrame:
+                 group: str = "all", magnitude: bool = False) -> pd.DataFrame:
     """傳入樣本的主要配對比較：diff = 實驗組 delta − 對照組 delta。group 只是輸出的標籤。
 
     Holm 校正以「模型 × 尺度 × 比較族」為一組（比較族見 holm_family）。Wilcoxon 略過差值為 0 的配對，且把每張圖視為獨立
@@ -310,7 +312,7 @@ def paired_stats(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SE
     """
     index, counts = cluster_draws(scores["identity_key"].to_numpy(), n_boot, seed)
     rows = []
-    for info, part in paired_values(scores):
+    for info, part in paired_values(scores, magnitude):
         a, b = part["a"].to_numpy(), part["b"].to_numpy()
         diff = a - b
         means, medians = bootstrap_mean_median(diff, counts[:, [index[k] for k in part["identity_key"]]])
@@ -401,6 +403,13 @@ def correct_split_stats(scores: pd.DataFrame, results: pd.DataFrame, n_boot: int
     return pd.concat(parts, ignore_index=True)
 
 
+def magnitude_stats(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int = SEED) -> pd.DataFrame:
+    """同 paired_stats，但比較分數變動幅度 |delta|（不分升降）。只含遮擋與 strong 平滑，不輸出 p 值。"""
+    main = scores[~scores["strength"].isin(["light", "medium"])]
+    stats = paired_stats(main, n_boot, seed, magnitude=True)
+    return stats.drop(columns=["wilcoxon_p", "wilcoxon_p_holm", "holm_family"])
+
+
 def frontal_ids(path: Path) -> set[str]:
     """pose_ok_15（偏轉與傾斜都小）的 sample_id。"""
     pose = pd.read_csv(path, usecols=["sample_id", "pose_ok_15"], dtype={"sample_id": str})
@@ -465,6 +474,7 @@ def main() -> None:
     group_paired_stats(scores).to_csv(args.out / "group_paired_stats.csv", index=False)
     group_differences(scores).to_csv(args.out / "group_differences.csv", index=False)
     correct_split_stats(scores, results).to_csv(args.out / "correct_split_stats.csv", index=False)
+    magnitude_stats(scores).to_csv(args.out / "magnitude_stats.csv", index=False)
     frontal_paired_stats(scores, frontal_ids(args.pose)).to_csv(args.out / "frontal_paired_stats.csv", index=False)
     info = run_info(args.input, args.manifest, results)
     info["pose"], info["pose_sha256"] = args.pose.name, _sha256(args.pose)

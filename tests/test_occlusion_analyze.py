@@ -161,6 +161,14 @@ class AnalyzeLoadingTests(unittest.TestCase):
         row = split.iloc[0]
         self.assertEqual((row["truth"], row["correct"], row["n"]), ("real", False, 1))
 
+    def test_magnitude_compares_absolute_change(self):
+        scores = analyze.score_table(_results(), _manifest())
+        signed = analyze.paired_stats(scores, n_boot=20)
+        size = analyze.magnitude_stats(scores, n_boot=20)
+        self.assertEqual(len(size), len(signed))
+        self.assertTrue((size["mean_real"] >= signed["mean_real"].abs() - 1e-12).all())
+        self.assertTrue((size["mean_ctl"] >= signed["mean_ctl"].abs() - 1e-12).all())
+
 
 if __name__ == "__main__":
     unittest.main()
