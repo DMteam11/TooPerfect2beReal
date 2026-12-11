@@ -167,3 +167,37 @@ Laplacian variance 使用各編輯遮罩權重大於 0.9 的區域，侵蝕一�
 - [Random CAV 向量](../results/tcav_test/random_cavs.npz)、[逐條指標](../results/tcav_test/random_cav_metrics.csv)和[分組百分位](../results/tcav_test/random_cav_summary.csv)由 `tcav_test score` 產生。
 - [背景配對紀錄](../results/tcav_test/background_pilot_matches.csv)、[梯度驗證](../results/tcav_test/gradient_check.json)和[執行紀錄](../results/tcav_test/run_info.json)保留控制條件、數值檢查與輸入雜湊。
 - [雙邊濾波背景配對紀錄](../results/tcav_test/bilateral/background_pilot_matches.csv)保留 layer2 補充實驗的實際配對及編輯像素數。
+
+## 全圖模糊補充實驗
+
+每張 256×256 test 原圖各自產生三個 RGB Gaussian 模糊版本（σ 為 0.75、1.5、3.0 像素，使用反射邊界）和一個全圖亮度頻帶衰減版本（沿用 `strong` 的 σ 0.5 與 3.5，混合權重 1.0）。從 pilot 留出集的五個來源各抽查三張，15 張的 Laplacian variance 都隨 Gaussian 強度遞減。正式分析沿用這組強度。所有版本經相同模型前處理，逐圖記錄編輯後減原圖的 fake logit 和全圖 Laplacian variance。
+
+全圖條件納入定版 2,302 張。與既有皮膚／背景頻帶衰減並排比較時，按 `sample_id` 限於三個區域均有分數的 2,110 張。舊的局部結果使用同面積背景對照。全圖套用相同濾波設定時改動較多像素，區域比較反映這三種實際操作的效果。
+
+| 全圖操作 | 全體 logit 中位變化 | 全體上升比例 | Wiki 真人 logit 中位變化 | Wiki 真人上升比例 |
+|---|---:|---:|---:|---:|
+| Gaussian σ 0.75 | +1.25 | 68.1% | +0.47 | 56.7% |
+| Gaussian σ 1.5 | +2.61 | 71.2% | +1.66 | 63.3% |
+| Gaussian σ 3.0 | +6.90 | 85.2% | +6.55 | 85.0% |
+| 強頻帶衰減 | +9.55 | 93.7% | +8.72 | 91.4% |
+
+Wiki 真人組有 499 張。三種 Gaussian 強度的 logit 中位變化依序上升，強模糊的平均 fake probability 變化為 +0.78 個百分點。反應在不同來源間有差異，inpainting 在前兩級 Gaussian 的 logit 中位變化皆約 −0.07。2,110 張配對子集使用同一種頻帶衰減時，全圖、皮膚、背景的 logit 中位變化分別為 +9.67、+2.95、+1.64。 [配對反應圖](../results/tcav_global_blur/blur_response.png)
+
+另以 `layer2` 的空間平均 activation 訓練兩條全圖 CAV，分別使用中度 Gaussian（σ 1.5）和 `strong` 頻帶衰減。沿用既有群組切分與固定 logistic regression 設定，兩條 CAV 都使用和皮膚／背景頻帶對照相同的 287 張 pilot 訓練圖，另在 109 張 pilot 留出圖檢查三種強度的投影順序。正式 TCAV 使用同一批 2,302 張原圖的既有快取梯度，保留 30 次群組重抽樣、199 次成組標籤置換和既有隨機方向。六個置換檢定以 Holm 校正。正式測試的輸入影像依快取梯度的雜湊核對。
+
+| Layer2 CAV | TCAV score | Mean sensitivity | Absolute sensitivity | 三項 Holm 校正 p 值（同欄序） |
+|---|---:|---:|---:|---|
+| 全圖 Gaussian 模糊 | 0.17% | −0.496 | 0.496 | 0.130、0.040、0.040 |
+| 全圖頻帶衰減 | 100.00% | +0.693 | 0.693 | 0.130、0.030、0.030 |
+| 皮膚頻帶衰減（配對對照） | 95.09% | +0.242 | 0.249 | 見前述對照 |
+| 背景頻帶衰減（配對對照） | 94.05% | +0.326 | 0.344 | 見前述對照 |
+
+兩條全圖 CAV 的留出分類準確率均為 100%，各自在同濾波方式的 109 張留出圖上呈現嚴格遞增的投影。Gaussian CAV 的正方向在特徵空間中幾乎都使 logit 下降，但實際 Gaussian 像素編輯大多使 logit 上升。頻帶衰減下兩種量測的方向則一致。實際改圖可同時改變多個 activation 方向，這組結果顯示對模糊的反應會隨所用的濾波和量測方式而異。兩條 CAV 的平均敏感度與平均絕對敏感度通過置換檢定，正導數比例的檢定未達顯著。兩條 CAV 各在一張真圖和一張假圖通過中央有限差分核對。 [方向導數核對](../results/tcav_global_blur/gradient_check.json)
+
+從 `project/` 重跑。
+
+```bash
+.venv/bin/python -m experiments.features.tcav_global_blur all --threads 8 --batch-size 8
+```
+
+[配對摘要](../results/tcav_global_blur/paired_summary.csv) · [同圖區域比較](../results/tcav_global_blur/frequency_matched.csv) · [TCAV 摘要](../results/tcav_global_blur/tcav_summary.csv) · [置換檢定](../results/tcav_global_blur/tcav_permutation_tests.csv) · [留出圖投影](../results/tcav_global_blur/pilot_projections.csv)
