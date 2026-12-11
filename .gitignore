@@ -15,6 +15,7 @@ __pycache__/
 *.pt
 *.pth
 *.ckpt
+.DS_Store
 
 
 # YUZI data prep: images are shared outside git
