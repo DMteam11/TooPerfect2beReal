@@ -152,6 +152,15 @@ class AnalyzeLoadingTests(unittest.TestCase):
         self.assertEqual(list(both["holm_family"]), ["main", "main", "strength"])
         np.testing.assert_allclose(both["wilcoxon_p_holm"].iloc[:2], main_only["wilcoxon_p_holm"])
 
+    def test_correct_split_uses_original_decision_and_label(self):
+        results = _results()
+        scores = analyze.score_table(results, _manifest())
+        split = analyze.correct_split_stats(scores, results, n_boot=20)
+        # 只有 a（真圖，原分數 0.4 ≥ 門檻 0.2 → 判假）兩邊都有分數。
+        self.assertEqual(len(split), 1)
+        row = split.iloc[0]
+        self.assertEqual((row["truth"], row["correct"], row["n"]), ("real", False, 1))
+
 
 if __name__ == "__main__":
     unittest.main()

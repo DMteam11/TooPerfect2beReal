@@ -1,4 +1,4 @@
-"""遮擋與平滑結果分析（HSIANG）。目前包含讀檔、完整性檢查、有效樣本數、描述統計、配對對照、分組比較與正臉敏感度檢查。
+"""遮擋與平滑結果分析（HSIANG）。目前包含讀檔、完整性檢查、有效樣本數、描述統計、配對對照、分組比較、正臉敏感度檢查與判對／判錯拆解。
 
 用法（專案根目錄）：
     python -m experiments.occlusion.analyze
@@ -379,6 +379,28 @@ def group_differences(scores: pd.DataFrame, n_boot: int = N_BOOTSTRAP, seed: int
     return pd.DataFrame(rows)
 
 
+def correct_split_stats(scores: pd.DataFrame, results: pd.DataFrame, n_boot: int = N_BOOTSTRAP,
+                        seed: int = SEED, threshold_id: str = "pilot_youden") -> pd.DataFrame:
+    """依「原圖是否判對」與實際真假拆成四格，各做一次配對比較。不輸出 p 值。
+
+    只含原本的設定（遮擋與 strong 平滑）。判對與否取決於門檻。
+    """
+    thresholds = results[results["threshold_id"] == threshold_id].drop_duplicates("model")
+    thresholds = thresholds.set_index("model")["threshold"]
+    main = scores[~scores["strength"].isin(["light", "medium"])]
+    correct = (main["score_original"] >= main["model"].map(thresholds)) == (main["label"] == 1)
+    parts = []
+    for (model, label, ok), sub in main.groupby([main["model"], main["label"], correct], sort=False):
+        if next(paired_values(sub), None) is None:
+            continue
+        stats = paired_stats(sub, n_boot, seed).drop(columns=["wilcoxon_p", "wilcoxon_p_holm", "holm_family", "group"])
+        stats.insert(4, "truth", "fake" if label == 1 else "real")
+        stats.insert(5, "correct", bool(ok))
+        stats.insert(6, "threshold_id", threshold_id)
+        parts.append(stats)
+    return pd.concat(parts, ignore_index=True)
+
+
 def frontal_ids(path: Path) -> set[str]:
     """pose_ok_15（偏轉與傾斜都小）的 sample_id。"""
     pose = pd.read_csv(path, usecols=["sample_id", "pose_ok_15"], dtype={"sample_id": str})
@@ -442,6 +464,7 @@ def main() -> None:
     paired_stats(scores).to_csv(args.out / "paired_stats.csv", index=False)
     group_paired_stats(scores).to_csv(args.out / "group_paired_stats.csv", index=False)
     group_differences(scores).to_csv(args.out / "group_differences.csv", index=False)
+    correct_split_stats(scores, results).to_csv(args.out / "correct_split_stats.csv", index=False)
     frontal_paired_stats(scores, frontal_ids(args.pose)).to_csv(args.out / "frontal_paired_stats.csv", index=False)
     info = run_info(args.input, args.manifest, results)
     info["pose"], info["pose_sha256"] = args.pose.name, _sha256(args.pose)
