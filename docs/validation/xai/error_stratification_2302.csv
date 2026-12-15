@@ -1,0 +1,25 @@
+check,subset,metric,model,group_a,rate_a,group_b,rate_b,fisher_p
+wiki_upscale_ge_2_vs_lt_2,wiki,FPR (pilot_youden),cnndetection,upscale>=2.0 (n=59),0.8305,upscale<2.0 (n=440),0.4114,9.961e-10
+wiki_upscale_ge_2_vs_lt_2,wiki,FPR (pilot_youden),syntheticsight,upscale>=2.0 (n=59),0.3559,upscale<2.0 (n=440),0.25,0.08545
+wiki_upscale_ge_2_vs_lt_2,wiki,FPR (pilot_youden),univfd,upscale>=2.0 (n=59),0.3559,upscale<2.0 (n=440),0.2864,0.2884
+text2img_sharp_vs_blurry_median_split,text2img,FNR (pilot_youden),cnndetection,sharp>=median (n=250),0.708,blurry<median (n=249),0.3494,7.547e-16
+text2img_sharp_vs_blurry_median_split,text2img,FNR (pilot_youden),syntheticsight,sharp>=median (n=250),0.844,blurry<median (n=249),0.6426,2.457e-07
+text2img_sharp_vs_blurry_median_split,text2img,FNR (pilot_youden),univfd,sharp>=median (n=250),0.416,blurry<median (n=249),0.1446,1.228e-11
+pose_frontal_vs_non_frontal,ffhq,FPR (pilot_youden),cnndetection,frontal_ok15 (n=321),0.2368,non_frontal (n=171),0.2982,0.1596
+pose_frontal_vs_non_frontal,ffhq,FPR (pilot_youden),syntheticsight,frontal_ok15 (n=321),0.0093,non_frontal (n=171),0.0175,0.4233
+pose_frontal_vs_non_frontal,ffhq,FPR (pilot_youden),univfd,frontal_ok15 (n=321),0.3084,non_frontal (n=171),0.1696,0.0007977
+pose_frontal_vs_non_frontal,wiki,FPR (pilot_youden),cnndetection,frontal_ok15 (n=263),0.3954,non_frontal (n=234),0.5299,0.002942
+pose_frontal_vs_non_frontal,wiki,FPR (pilot_youden),syntheticsight,frontal_ok15 (n=263),0.2357,non_frontal (n=234),0.2906,0.1841
+pose_frontal_vs_non_frontal,wiki,FPR (pilot_youden),univfd,frontal_ok15 (n=263),0.3308,non_frontal (n=234),0.2479,0.04807
+pose_frontal_vs_non_frontal,stylegan,FNR (pilot_youden),cnndetection,frontal_ok15 (n=243),0.1111,non_frontal (n=68),0.1029,1.0
+pose_frontal_vs_non_frontal,stylegan,FNR (pilot_youden),syntheticsight,frontal_ok15 (n=243),0.0,non_frontal (n=68),0.0,1.0
+pose_frontal_vs_non_frontal,stylegan,FNR (pilot_youden),univfd,frontal_ok15 (n=243),0.0823,non_frontal (n=68),0.2941,2.124e-05
+pose_frontal_vs_non_frontal,text2img,FNR (pilot_youden),cnndetection,frontal_ok15 (n=413),0.5351,non_frontal (n=86),0.5,0.5555
+pose_frontal_vs_non_frontal,text2img,FNR (pilot_youden),syntheticsight,frontal_ok15 (n=413),0.7458,non_frontal (n=86),0.7326,0.7874
+pose_frontal_vs_non_frontal,text2img,FNR (pilot_youden),univfd,frontal_ok15 (n=413),0.276,non_frontal (n=86),0.3023,0.6009
+pose_frontal_vs_non_frontal,inpainting,FNR (pilot_youden),cnndetection,frontal_ok15 (n=270),0.3111,non_frontal (n=179),0.2291,0.06746
+pose_frontal_vs_non_frontal,inpainting,FNR (pilot_youden),syntheticsight,frontal_ok15 (n=270),0.7333,non_frontal (n=179),0.6872,0.3367
+pose_frontal_vs_non_frontal,inpainting,FNR (pilot_youden),univfd,frontal_ok15 (n=270),0.1593,non_frontal (n=179),0.1229,0.338
+inpainting_roi_failed_vs_roi_ok,inpainting,Recall / TPR (pilot_youden),cnndetection,roi_failed=1 (n=51),0.8431,roi_failed=0 (n=448),0.721,0.06674
+inpainting_roi_failed_vs_roi_ok,inpainting,Recall / TPR (pilot_youden),syntheticsight,roi_failed=1 (n=51),0.3922,roi_failed=0 (n=448),0.2857,0.1444
+inpainting_roi_failed_vs_roi_ok,inpainting,Recall / TPR (pilot_youden),univfd,roi_failed=1 (n=51),0.9608,roi_failed=0 (n=448),0.8549,0.03098
