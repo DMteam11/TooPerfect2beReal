@@ -1,0 +1,64 @@
+{
+  "version": "perturb_v1",
+  "regions": {
+    "eyes": "roi_v1 的 eyes",
+    "mouth": "roi_v1 的 mouth",
+    "cheeks": "roi_v1 的 cheeks",
+    "forehead": "DA 的 forehead_mask() 與 roi_v1 的 background、皮膚分割取交集（experiments/features/skin.py）",
+    "skin": "實驗組：(cheeks ∩ 可見皮膚) ∪ 可見額頭，與 DA 的 tcav_intervention.py 相同",
+    "background": "對照組：roi_v1 的 background 扣掉可見皮膚與額頭幾何範圍，權重與皮膚分布匹配（DA 的 match_background_alpha）",
+    "left_half": "臉部（~background）中，x 小於雙眼中點的像素",
+    "right_half": "臉部（~background）中，x 大於等於雙眼中點的像素"
+  },
+  "forehead_min": {
+    "source": "experiments/features/skin.py 的 MIN_FOREHEAD_PIXELS、MIN_FOREHEAD_FRACTION",
+    "min_pixels": 32,
+    "min_fraction": 0.1
+  },
+  "controls": {
+    "enabled": true,
+    "source": "experiments/occlusion/roi.py 的 build_controls（同面積隨機平移，沿用 roi_v1 的 control 設定）"
+  },
+  "methods": {
+    "occlude": {
+      "fill": 127,
+      "status": "暫定：HSIANG 的預設灰階值，尚未定案；遮擋對所有區域執行"
+    },
+    "smooth": {
+      "methods": [
+        "frequency",
+        "bilateral"
+      ],
+      "strength": "strong",
+      "amount": 1.0,
+      "feather_px": 6,
+      "frequency_sigmas": [
+        0.5,
+        3.5
+      ],
+      "bilateral_params": [
+        17,
+        0.09,
+        5
+      ],
+      "regions": {
+        "skin": "real（實驗組）",
+        "background": "ctl（匹配的對照組）"
+      },
+      "status": "採用 DA 的正式設定（origin/da/tcav），強度只用 strong"
+    }
+  },
+  "threshold_ids": {
+    "official": "model.threshold（各模型官方門檻）",
+    "pilot_youden": "docs/validation/formal_results/pilot_thresholds_youden.json 的 candidate_threshold；需 DA／YUZI 決定是否並列"
+  },
+  "active_threshold_ids": [
+    "official",
+    "pilot_youden"
+  ],
+  "skin_validity": {
+    "min_forehead_weight_pixels": 300,
+    "weight_threshold": 0.9,
+    "note": "額頭 Laplacian 有效且羽化後權重 > 0.9 的像素至少 300 個，與 DA 相同"
+  }
+}

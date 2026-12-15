@@ -10,6 +10,7 @@ from pathlib import Path
 from data.manifest import load_manifest
 from experiments.features.run import run as run_features
 from experiments.occlusion.run import run as run_occlusion
+from experiments.occlusion.run import run_strength as run_occlusion_strength
 from experiments.performance.run import run as run_performance
 from experiments.xai.run import run as run_xai
 from models.base import ExplainableFaceDetector
@@ -22,6 +23,7 @@ EXPERIMENTS = {
     "performance": run_performance,
     "xai": run_xai,
     "occlusion": run_occlusion,
+    "occlusion_strength": run_occlusion_strength,
     "features": run_features,
 }
 

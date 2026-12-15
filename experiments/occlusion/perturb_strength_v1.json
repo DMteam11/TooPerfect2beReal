@@ -1,0 +1,38 @@
+{
+  "version": "perturb_strength_v1",
+  "note": "強度對照：只跑平滑的 light、medium；區域、羽化、背景匹配與有效條件同 perturb_v1。濾波參數見 perturb.py。",
+  "controls": {
+    "enabled": false,
+    "source": "平滑的對照是匹配背景，不用隨機平移對照"
+  },
+  "methods": {
+    "smooth": {
+      "methods": [
+        "frequency",
+        "bilateral"
+      ],
+      "strengths": [
+        "light",
+        "medium"
+      ],
+      "feather_px": 6,
+      "regions": {
+        "skin": "real（實驗組）",
+        "background": "ctl（匹配的對照組）"
+      }
+    }
+  },
+  "threshold_ids": {
+    "official": "model.threshold（各模型官方門檻）",
+    "pilot_youden": "docs/validation/formal_results/pilot_thresholds_youden.json 的 candidate_threshold；需 DA／YUZI 決定是否並列"
+  },
+  "active_threshold_ids": [
+    "official",
+    "pilot_youden"
+  ],
+  "skin_validity": {
+    "min_forehead_weight_pixels": 300,
+    "weight_threshold": 0.9,
+    "note": "額頭 Laplacian 有效且羽化後權重 > 0.9 的像素至少 300 個，與 DA 相同"
+  }
+}
