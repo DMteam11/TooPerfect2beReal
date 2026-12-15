@@ -8,15 +8,13 @@
 
 **主要發現**
 
-1. **泛化能力落差大**。三個模型在 GAN 假圖上的 ROC-AUC 都在 0.9 以上；擴散假圖上只有 UnivFD 維持 0.80–0.89，另外兩個接近亂猜或偏弱。分數沒有校準，官方門檻下 CNNDetection 的 1,310 張假圖只抓到 14 張。
-2. **「假臉比較完美」多來自拍攝條件**。正臉比例和照片解析度解釋了大部分差異。穩定支持「太完美」的只有 StyleGAN 的五官比例。
-3. **模型的反應不只來自臉**。背景在熱圖、遮擋、平滑和 TCAV 對照中反覆出現，但現有證據不能說模型主要靠背景判斷。
-4. **眼周得到較多歸因，不等於比較重要**。三模型的 IG 都集中在眼周；UnivFD 遮眼、嘴的分數變動反而小於遮隨機位置。
-5. **平滑和清晰度會影響分數，方向依模型而不同**。CNNDetection、UnivFD 在皮膚磨平後往假，SyntheticSight 往真；背景平滑本身也會改變分數。TCAV 無法把 CNNDetection 的反應歸因於皮膚平滑。
+1. **泛化能力因生成方式而異。** 三模型在 StyleGAN 對 FFHQ 的 ROC-AUC 都超過 **0.90**。UnivFD 在文字生圖和局部重繪分別為 **0.798、0.894**，兩組皆為三模型中最高。CNNDetection 和 SyntheticSight 在文字生圖接近 **0.50**，在局部重繪也較弱。分數未經校準。以官方門檻為例，CNNDetection 在 **1,310 張假圖中只抓到 14 張**。
+2. **「假臉比較完美」的表面差異，部分和拍攝條件有關。** 正臉比例影響對稱度比較，照片解析度與放大程度也會影響清晰度比較。穩定支持「太完美」的是 StyleGAN 的五官比例比 FFHQ 真人更接近平均，限制在正臉後仍看得到差異。
+3. **模型對背景也有反應。** 背景在熱圖、遮擋、平滑和 TCAV 對照中反覆出現，遮背景甚至會讓部分影像的判定翻轉。臉部和背景的相對重要性仍待驗證。
+4. **眼周在三模型的 IG 都有集中歸因。** 正式測試中，UnivFD 遮眼周或嘴部後，不分升降的平均分數變動幅度都小於各自的同形狀隨機遮擋。熱圖密度和擾動幅度各自提供不同的證據，部位的重要性排序仍待驗證。
+5. **清晰度與判假分數有關，局部平滑的效果依模型而異。** 同圖做皮膚平滑後，CNNDetection、UnivFD 的分數平均往假，SyntheticSight 則往真。背景平滑也會改變分數。CNNDetection 的皮膚平滑 CAV 未通過校正後的置換檢定，現有 TCAV 結果仍不足以確認皮膚平滑是專屬的判假線索。
 
-**整體而言**，現有結果沒有證明任何模型是靠「太完美」的特徵判假。
-
-**解讀時的限制**：歸因和擾動只說明分數對某處敏感，不代表模型靠該部位的瑕疵抓假圖；特徵相關不是因果；跨資料集重疊無法完全核實。詳見第 8 章。
+「太完美」目前是特定生成來源下的線索。現有資料尚不足以把它當成跨來源的真假判準。資料篩選、重疊稽核及各方法的限制見第 8 章。
 
 ## 2. 資料與模型
 
@@ -238,7 +236,7 @@ CNNDetection 對照片清不清楚很敏感，連真人照片也一樣。YUZI �
 
 ### 4.7 出處
 
-WEI 第二階段報告 `docs/WEI_PHASE2.md`，圖表與數據在 `docs/figures/xai_*`、`docs/validation/xai/`（PR #14，分支 `wei/phase2-xai`，尚未合併）。完整原圖、疊圖、逐像素陣列和 pilot SQLite 放在團隊共用空間。
+WEI 第二階段報告 `docs/WEI_PHASE2.md`，圖表與數據在 `docs/figures/xai_*`、`docs/validation/xai/`（PR #14 已合併）。完整原圖、疊圖、逐像素陣列和 pilot SQLite 放在團隊共用空間。
 
 ## 5. 遮擋與平滑（HSIANG）
 
@@ -285,7 +283,7 @@ WEI 第二階段報告 `docs/WEI_PHASE2.md`，圖表與數據在 `docs/figures/x
 | CNNDetection（logit） | 無 | 左半臉、右半臉、額頭、嘴、臉頰、眼（−0.12 到 −1.89） | 無 |
 
 - **UnivFD 遮眼、嘴的反應明顯不同於隨機區塊**：遮嘴平均 +3、同形狀隨機區塊 +24；遮眼 +4 對 +22。變動比遮別處**小**，但不代表沒有影響（遮眼仍平均變動 17.6）。
-- 各部位面積不同，只能和自己的對照比，不能跨部位排名。
+- 幅度比較為 `|指定區域的分數變化| − |隨機區塊的分數變化|`，以 95% CI 是否含 0 判讀。各部位的面積不同，請與各自的對照比較。完整數值見 [配對幅度表](validation/occlusion/magnitude_stats.csv)。
 - SyntheticSight 的中位數差接近 0，平均差由少數圖片拉動。
 
 ![UnivFD：依原圖判對或判錯拆解](figures/occlusion_split_univfd.png)
@@ -308,7 +306,7 @@ WEI 第二階段報告 `docs/WEI_PHASE2.md`，圖表與數據在 `docs/figures/x
 
 圖的看法：每列一個模型；第 1、3 欄是皮膚（橘）與背景（灰虛線）各自的平均變化，第 2、4 欄是兩者的差。各模型縱軸尺度不同。
 
-- 差距隨強度擴大。CNNDetection、UnivFD 的皮膚比背景更往假，SyntheticSight 更往真。
+- 全體平均的皮膚與背景差距隨強度擴大。CNNDetection、UnivFD 的皮膚比背景更往假，SyntheticSight 更往真。strong 另換了濾波參數，分組結果見 [不同來源的配對比較](OCCLUSION_PHASE2.md#97-附加檢查配對差在各來源是否一致探索性)。
 - **背景平滑本身也會改變分數**（三個模型都往假），不能只看皮膚。
 - SyntheticSight 的平滑效果主要出現在 DFF 三組（含真圖 wiki），不能歸因於生成方法。
 - UnivFD 有一個例外：StyleGAN 組的頻帶差在三個強度是 +2.1、+3.6、−3.2。
@@ -334,9 +332,9 @@ WEI 第二階段報告 `docs/WEI_PHASE2.md`，圖表與數據在 `docs/figures/x
 
 ### 5.7 出處
 
-[遮擋與平滑報告](OCCLUSION_PHASE2.md)，表格在 `docs/validation/occlusion/`，圖在 `docs/figures/occlusion_*`（PR #15，尚未合併）。逐圖擾動分數放在團隊共用雲端。
+[遮擋與平滑報告](OCCLUSION_PHASE2.md)，表格在 `docs/validation/occlusion/`，圖在 `docs/figures/occlusion_*`（PR #15 已合併）。逐圖擾動分數放在團隊共用雲端。
 
-## 6. TCAV（DA，只做 CNNDetection）
+## 6. TCAV（DA）
 
 本章回答：CNNDetection 的判假分數，是否對「皮膚變平滑」這個概念有反應？
 
@@ -396,9 +394,15 @@ DA 的結論：凍結方向在 test 上經常推高判假 logit，但現有對�
 - **沿分數梯度改圖**（10 張 pilot）：改動呈細碎的高頻彩色紋理。單步改動的能量中位數有 84.5% 落在背景，但各區面積不同，DA 指出這無法單獨證明模型偏好背景。
 - **沿 CAV 方向改圖**（4 張示範圖）：投影值上升，但看起來沒有磨皮效果，隨機方向也產生類似紋理。這四張圖無法單獨說明 CAV 代表什麼。
 
-### 6.6 限制
+### 6.6 UnivFD 的 Patch 與 CLS 分析
 
-- 只做 CNNDetection。
+UnivFD 使用 CLIP ViT。DA 分別用局部 Patch 表徵和全圖 CLS 表徵建立皮膚、背景、全圖三種頻帶衰減 CAV。109 張 Pilot 留出圖的 Patch 投影變化會集中在實際編輯區。區內與區外的平均絕對投影差之比，中位數為皮膚 **4.27 倍**、背景 **5.05 倍**。
+
+正式 2,302 張上，兩種表徵的皮膚方向都有最高的正向比例，但六組正向比例在置換校正後均未達顯著。背景方向的平均導數在 Patch 與 CLS 中都通過各自的置換檢定（校正後 p = **0.026、0.018**）。區域間的排序屬描述性比較。Pilot 同圖平滑前後的分數變化、正式測試中的方向導數，以及 Patch 投影變化，各自回答不同問題。 [UnivFD 的 TCAV 報告](TCAV_UNIVFD.md)
+
+### 6.7 限制
+
+- 本章的 TCAV 範圍為 CNNDetection 與 UnivFD。UnivFD 的概念方向採用頻帶衰減。
 - layer2 是看過 test 後選的，需要新的獨立資料才能確認能否重現。
 - 分開「原圖／磨皮圖」時，CAV 可能利用了和平滑一起改變的其他訊號。
 - 概念只由兩種人工濾波建立，是否適用其他方法、強度或自然的皮膚紋理仍待驗證。
@@ -406,9 +410,9 @@ DA 的結論：凍結方向在 test 上經常推高判假 logit，但現有對�
 - 背景對照的區域形狀、位置和紋理與皮膚不同，只能描述性比較。
 - layer4 因模型結構，每張圖的方向導數相同，不適合做 TCAV。
 
-### 6.7 出處
+### 6.8 出處
 
-分支 `da/tcav`（尚未開到 `main` 的 PR）：`docs/TCAV_TEST.md`、`TCAV_FIXED_LR18.md`、`TCAV_EXPERIMENTS.md`、`TCAV_ACTIVATION_MAX.md`、`SCORE_DIRECTION.md`。逐圖數據、比較圖和 CAV 向量在 `results/` 下，未納入 git，應在團隊共用雲端。
+[CNNDetection 的 TCAV](TCAV_TEST.md)、[UnivFD 的 TCAV](TCAV_UNIVFD.md)、[反向視覺化](TCAV_ACTIVATION_MAX.md)、[分數方向實驗](SCORE_DIRECTION.md) 已隨 PR #17 合併。逐圖數據、比較圖和 CAV 向量在 `results/` 下，未納入 git，應在團隊共用雲端。
 
 ## 7. 綜合發現
 
@@ -430,11 +434,9 @@ DA 的結論：凍結方向在 test 上經常推高判假 logit，但現有對�
 
 能說的是：**模型的反應不只來自臉**。不能說模型主要靠背景判斷。
 
-### 7.3 眼嘴區域：位置有差異，不等於比較重要
+### 7.3 臉部歸因與擾動反應
 
-- WEI：三模型的 IG 在眼周集中歸因，推高和拉低兩個方向都有；嘴部次之。
-- HSIANG：UnivFD 遮眼、嘴的分數變動**小於**遮同形狀的隨機位置；SyntheticSight 看不出差異；CNNDetection 較小。
-- 兩者不衝突。歸因密度量的是「歸因集中在哪裡」，遮擋量的是「蓋掉後分數動多少」。UnivFD 的配對數字兩邊一致。
+Pilot 的 IG 在三模型都指出眼周，嘴部也常出現。正式測試將眼、嘴、臉頰、額頭與左右半臉，各自和同形狀的隨機位置配對。看不分升降的平均分數變動幅度時，UnivFD 的額頭與右半臉高於各自對照，SyntheticSight 只有臉頰高於對照，CNNDetection 的六區均低於各自對照。結果反映各模型在這套遮擋設定下的區域敏感度。各部位面積不同，配對差適合逐區解讀。 [遮擋配對結果](OCCLUSION_PHASE2.md)
 
 ### 7.4 平滑與模糊
 
@@ -452,7 +454,7 @@ DA 的結論：凍結方向在 test 上經常推高判假 logit，但現有對�
 
 - **臉本身**：YUZI 的特徵統計中，穩定支持「太完美」的只有 StyleGAN 的五官比例；對稱度差異多來自正臉比例，text2img 的膚色反而較不均勻、紋理較多。
 - **模型反應**：皮膚平滑在部分模型會推高判假分數，但 DA 無法歸因於皮膚平滑本身。
-- **兩者的連結**：現有結果沒有證明任何模型是靠「太完美」的特徵判假。
+- **兩者的連結**：現有證據支持特定生成來源有可量測的臉部差異。模型是否使用這些差異來判假，仍待直接驗證。
 
 ## 8. 限制
 
@@ -481,7 +483,7 @@ DA 的結論：凍結方向在 test 上經常推高判假 logit，但現有對�
 | 熱圖區域分布 | pilot 600 張；正式 test 只看 7 個案例 |
 | 遮擋 | 只用灰階 127；皮膚、背景沒有同面積對照 |
 | 平滑 | 兩種人工濾波；light／medium／strong 不是單一變因 |
-| TCAV | 只做 CNNDetection；報告重點層是看過 test 後選的 |
+| TCAV | 涵蓋 CNNDetection 與 UnivFD。CNNDetection 的 layer2 是看過正式測試後選的探索性重點 |
 
 ## 9. 結果索引
 
@@ -490,9 +492,9 @@ DA 的結論：凍結方向在 test 上經常推高判假 logit，但現有對�
 | 資料清單與稽核 | YUZI、WEI | `data_prep/README.md`、`data_prep/audit/140k_overlap_v2/README.md` | `data/*_manifest.csv` | `main` |
 | 正式分數 | DA | `docs/validation/formal_results/README.md` | `docs/validation/formal_results/` | `main` |
 | 效能、特徵、姿勢 | YUZI | `docs/YUZI_PHASE2.md` | `docs/validation/{performance,features_stats,pose}/` | `main` |
-| XAI | WEI | `docs/WEI_PHASE2.md` | `docs/figures/xai_*`、`docs/validation/xai/` | PR #14（`wei/phase2-xai`），未合併 |
-| 遮擋與平滑 | HSIANG | `docs/OCCLUSION_PHASE2.md` | `docs/figures/occlusion_*`、`docs/validation/occlusion/` | PR #15（`hsiang/occlusion`），未合併 |
-| TCAV | DA | `docs/TCAV_*.md`、`docs/SCORE_DIRECTION.md` | `docs/figures/tcav/` | `da/tcav`，沒有開到 `main` 的 PR |
+| XAI | WEI | `docs/WEI_PHASE2.md` | `docs/figures/xai_*`、`docs/validation/xai/` | PR #14，已合併 |
+| 遮擋與平滑 | HSIANG | `docs/OCCLUSION_PHASE2.md` | `docs/figures/occlusion_*`、`docs/validation/occlusion/` | PR #15，已合併 |
+| TCAV | DA | `docs/TCAV_*.md`、`docs/SCORE_DIRECTION.md` | `docs/figures/tcav/` | PR #17，已合併 |
 
 **未納入 git、放在團隊共用空間的檔案**
 
