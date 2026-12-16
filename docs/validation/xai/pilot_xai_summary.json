@@ -45,9 +45,14 @@
         "images": 600,
         "threshold_decision_mismatches": 0,
         "max_absolute_score_difference": 0.0
+      },
+      "univfd/gradcam": {
+        "images": 600,
+        "threshold_decision_mismatches": 0,
+        "max_absolute_score_difference": 0.0
       }
     },
-    "heatmaps": 4800,
+    "heatmaps": 5400,
     "roi_success": 588,
     "roi_failed": {
       "out_of_bounds": 11,
@@ -1074,6 +1079,132 @@
             0.879
           ],
           "frac_gt_1": 0.1504
+        }
+      }
+    },
+    "univfd/gradcam": {
+      "n": 600,
+      "prediction_mismatches": 0,
+      "target": "fake_logit",
+      "layer": "visual.transformer.resblocks.22",
+      "patch_grid": [
+        16,
+        16
+      ],
+      "center_crop_px": 224,
+      "roi_positive_attribution_enrichment": {
+        "eyes": {
+          "n": 588,
+          "median": 0.806551,
+          "fraction_above_uniform": 0.421769
+        },
+        "mouth": {
+          "n": 588,
+          "median": 0.779729,
+          "fraction_above_uniform": 0.413265
+        },
+        "cheeks": {
+          "n": 588,
+          "median": 0.867368,
+          "fraction_above_uniform": 0.37415
+        },
+        "skin": {
+          "n": 588,
+          "median": 0.765997,
+          "fraction_above_uniform": 0.246599
+        },
+        "background": {
+          "n": 588,
+          "median": 1.091733,
+          "fraction_above_uniform": 0.671769
+        }
+      },
+      "by_label": {
+        "real": {
+          "eyes": {
+            "n": 200,
+            "median": 1.04559,
+            "fraction_above_uniform": 0.535
+          },
+          "mouth": {
+            "n": 200,
+            "median": 1.040852,
+            "fraction_above_uniform": 0.535
+          },
+          "cheeks": {
+            "n": 200,
+            "median": 1.021162,
+            "fraction_above_uniform": 0.525
+          },
+          "skin": {
+            "n": 200,
+            "median": 0.935227,
+            "fraction_above_uniform": 0.405
+          },
+          "background": {
+            "n": 200,
+            "median": 0.989013,
+            "fraction_above_uniform": 0.47
+          }
+        },
+        "fake": {
+          "eyes": {
+            "n": 388,
+            "median": 0.677152,
+            "fraction_above_uniform": 0.363402
+          },
+          "mouth": {
+            "n": 388,
+            "median": 0.700086,
+            "fraction_above_uniform": 0.350515
+          },
+          "cheeks": {
+            "n": 388,
+            "median": 0.808912,
+            "fraction_above_uniform": 0.296392
+          },
+          "skin": {
+            "n": 388,
+            "median": 0.67207,
+            "fraction_above_uniform": 0.164948
+          },
+          "background": {
+            "n": 388,
+            "median": 1.136136,
+            "fraction_above_uniform": 0.775773
+          }
+        }
+      },
+      "layer_check": {
+        "layer": "visual.transformer.resblocks.21",
+        "n": 600,
+        "median_pearson_raw_patch_maps": 0.680549,
+        "roi_positive_attribution_enrichment": {
+          "eyes": {
+            "n": 588,
+            "median": 0.844892,
+            "fraction_above_uniform": 0.420068
+          },
+          "mouth": {
+            "n": 588,
+            "median": 0.700611,
+            "fraction_above_uniform": 0.362245
+          },
+          "cheeks": {
+            "n": 588,
+            "median": 0.893091,
+            "fraction_above_uniform": 0.404762
+          },
+          "skin": {
+            "n": 588,
+            "median": 0.824757,
+            "fraction_above_uniform": 0.340136
+          },
+          "background": {
+            "n": 588,
+            "median": 1.052624,
+            "fraction_above_uniform": 0.607143
+          }
         }
       }
     }
