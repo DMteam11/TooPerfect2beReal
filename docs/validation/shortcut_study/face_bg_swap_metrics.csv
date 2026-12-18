@@ -1,0 +1,10 @@
+﻿comparison,model,n_pairs,auc_orig,auc_seam_full,auc_face_only,auc_bg_only,auc_face_vs_bg,mean_prob_real_orig,mean_prob_fake_orig,mean_prob_realF_realBG,mean_prob_fakeF_realBG,mean_prob_realF_fakeBG,mean_prob_fakeF_fakeBG,mean_logit_realF_realBG,mean_logit_fakeF_realBG,mean_logit_realF_fakeBG,mean_logit_fakeF_fakeBG
+ffhq vs stylegan,cnndetection,311,0.9307,0.9178,0.5437,0.8951,0.1229,0.0,0.0355,0.0,0.0001,0.0259,0.0249,-25.954,-24.8155,-13.7816,-12.5179
+ffhq vs stylegan,syntheticsight,311,1.0,0.9998,0.7291,0.9944,0.0457,0.0033,0.9968,0.0002,0.0258,0.586,0.932,-13.6097,-10.1671,1.4264,8.566
+ffhq vs stylegan,univfd,311,0.907,0.7457,0.5194,0.6911,0.3244,0.0312,0.4143,0.5992,0.6155,0.7927,0.8429,0.6127,0.7602,2.2626,2.6328
+wiki vs text2img,cnndetection,497,0.5211,0.5458,0.5111,0.5248,0.4871,0.0035,0.0003,0.0006,0.0008,0.0001,0.0004,-22.5705,-22.3554,-21.8166,-21.2537
+wiki vs text2img,syntheticsight,497,0.4754,0.5098,0.4923,0.5045,0.4878,0.1817,0.1688,0.0956,0.0892,0.087,0.0984,-7.61,-7.7443,-7.5876,-7.4425
+wiki vs text2img,univfd,497,0.7983,0.6422,0.5507,0.5938,0.4556,0.0284,0.2845,0.4377,0.4939,0.5441,0.5972,-0.4136,-0.0631,0.1992,0.6933
+wiki vs inpainting,cnndetection,448,0.6765,0.6699,0.5572,0.7121,0.3475,0.0031,0.0116,0.0014,0.0019,0.0088,0.0025,-22.5512,-20.7935,-16.203,-17.697
+wiki vs inpainting,syntheticsight,448,0.5529,0.5898,0.5197,0.6994,0.3152,0.1834,0.1793,0.1226,0.12,0.2412,0.1258,-7.5158,-7.2303,-3.6588,-6.033
+wiki vs inpainting,univfd,448,0.8884,0.7299,0.6572,0.6454,0.508,0.0269,0.4148,0.4303,0.6171,0.6069,0.6957,-0.5091,0.7811,0.6069,1.4519
