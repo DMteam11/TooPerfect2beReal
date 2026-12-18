@@ -455,6 +455,7 @@ Pilot 的 IG 在三模型都指出眼周，嘴部也常出現。正式測試將�
 - **臉本身**：YUZI 的特徵統計中，穩定支持「太完美」的只有 StyleGAN 的五官比例；對稱度差異多來自正臉比例，text2img 的膚色反而較不均勻、紋理較多。
 - **模型反應**：皮膚平滑在部分模型會推高判假分數，但 DA 無法歸因於皮膚平滑本身。
 - **兩者的連結**：現有證據支持特定生成來源有可量測的臉部差異。模型是否使用這些差異來判假，仍待直接驗證。
+- **純臉部特徵基線（WEI，探索性補充）**：以 DA 的九項五官幾何與皮膚數值訓練跨來源 Logistic Regression（Pilot 有效 588 張訓練、Test 有效 2,248 張評估），在 StyleGAN、text2img、inpainting 的 ROC-AUC 分別為 **0.570、0.706、0.676**（限定正臉為 **0.546、0.637、0.698**）。結果顯示 StyleGAN 雖有五官較接近平均的群體差異，單靠這些特徵仍難區分個體；text2img 的幾何差異在限定正臉後消失（0.600 降至 0.499）；inpainting 則是五官較偏離平均。此為看過 Test 分析後的探索性對照，無法證明既有模型依賴同樣特徵。詳見 [臉部特徵基線報告](WEI_FEATURE_BASELINE.md)。
 
 ## 8. 限制
 
@@ -484,6 +485,7 @@ Pilot 的 IG 在三模型都指出眼周，嘴部也常出現。正式測試將�
 | 遮擋 | 只用灰階 127；皮膚、背景沒有同面積對照 |
 | 平滑 | 兩種人工濾波；light／medium／strong 不是單一變因 |
 | TCAV | 涵蓋 CNNDetection 與 UnivFD。CNNDetection 的 layer2 是看過正式測試後選的探索性重點 |
+| 臉部特徵基線 | 探索性補充；沿用 DA 特徵在 Pilot 有效 588 張訓練、Test 有效 2,248 張評估，未整合至正式模型介面 |
 
 ## 9. 結果索引
 
@@ -495,6 +497,7 @@ Pilot 的 IG 在三模型都指出眼周，嘴部也常出現。正式測試將�
 | XAI | WEI | `docs/WEI_PHASE2.md` | `docs/figures/xai_*`、`docs/validation/xai/` | PR #14，已合併 |
 | 遮擋與平滑 | HSIANG | `docs/OCCLUSION_PHASE2.md` | `docs/figures/occlusion_*`、`docs/validation/occlusion/` | PR #15，已合併 |
 | TCAV | DA | `docs/TCAV_*.md`、`docs/SCORE_DIRECTION.md` | `docs/figures/tcav/` | PR #17，已合併 |
+| 臉部特徵基線（探索性補充） | WEI | `docs/WEI_FEATURE_BASELINE.md` | `docs/validation/feature_baseline/`、`experiments/features/baseline.py` | `wei/feature-baseline` |
 
 **未納入 git、放在團隊共用空間的檔案**
 
@@ -505,5 +508,6 @@ Pilot 的 IG 在三模型都指出眼周，嘴部也常出現。正式測試將�
 | 逐圖擾動分數（兩個 `perturbations.csv`） | HSIANG |
 | XAI 原圖、疊圖、逐像素陣列、pilot SQLite | WEI |
 | TCAV 逐圖數據、比較圖、CAV 向量（`results/tcav_*`、`results/score_direction/`） | DA |
+| 臉部特徵基線逐圖特徵表、分數表與訓練模型（`feature_baseline_2026-12-18/`） | WEI |
 
 TCAV 各報告中指向 `results/` 的連結在 GitHub 上無法開啟。
