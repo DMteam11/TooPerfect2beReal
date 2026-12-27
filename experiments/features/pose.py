@@ -25,10 +25,13 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
-import pandas as pd
 from scipy import stats
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 SUBSETS = ("ffhq", "stylegan", "wiki", "text2img", "inpainting")
@@ -50,6 +53,8 @@ def pose_from_landmarks(lm: np.ndarray) -> dict:
 
 
 def compute(man: pd.DataFrame, limit: int | None, base: Path) -> pd.DataFrame:
+    import pandas as pd
+
     from data.manifest import load_rgb_image
     from experiments.occlusion.roi import detect_face, load_config
 
@@ -74,6 +79,8 @@ def cliffs(x, y):
 
 
 def summarise(pose: pd.DataFrame, man: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    import pandas as pd
+
     df = man[["sample_id", "subset"]].merge(pose, on="sample_id")
     ok = df[df.roi_failed == 0]
     by = []
@@ -106,6 +113,8 @@ def summarise(pose: pd.DataFrame, man: pd.DataFrame) -> tuple[pd.DataFrame, pd.D
 
 
 def main() -> None:
+    import pandas as pd
+
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--manifest", default="data/test_manifest.csv")
     ap.add_argument("--out", default="results/pose_test")
