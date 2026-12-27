@@ -129,7 +129,7 @@ def region_overlay(rgb: np.ndarray, skin: np.ndarray, background: np.ndarray) ->
     return np.rint(overlay).astype(np.uint8)
 
 
-def symmetry_edits(rgb, landmarks, face_area, strength):
+def symmetry_edits(rgb, landmarks, face_area, strength, *, include_warp_control=False):
     eyes = np.stack(eye_centers(landmarks))
     center = eyes.mean(axis=0)
     eye_distance = np.linalg.norm(eyes[1] - eyes[0])
@@ -157,8 +157,13 @@ def symmetry_edits(rgb, landmarks, face_area, strength):
     edge = np.column_stack((edge_x, edge_y))
     edge = edge[::max(1, len(edge) // 32)]
     geometry, metrics = {}, {}
-    for name, direction in (("more_symmetric", 1), ("less_symmetric", -1)):
-        target = landmarks + direction * shift
+    moves = {"more_symmetric": shift, "less_symmetric": -shift}
+    if include_warp_control:
+        # Rotating the antisymmetric move by 90 degrees preserves its per-point length
+        # but makes the displacement itself mirror-symmetric around the original axis.
+        moves["warp_control"] = np.column_stack((-shift[:, 1], shift[:, 0]))
+    for name, move in moves.items():
+        target = landmarks + move
         controls = np.concatenate((target, edge))
         displacement = np.concatenate((landmarks - target, np.zeros_like(edge)))
         inverse = RBFInterpolator(controls, displacement, smoothing=1e-4)
@@ -178,6 +183,15 @@ def symmetry_edits(rgb, landmarks, face_area, strength):
     metrics["original_asymmetry"] = float(np.linalg.norm(residual[17:], axis=1).mean() / eye_distance)
     metrics["max_displacement_px"] = float(np.linalg.norm(shift, axis=1).max())
     return geometry, metrics
+
+
+def edit_regions(rgb, roi, segmenter):
+    visible_skin = segmenter.visible_skin(rgb)
+    forehead = forehead_mask(roi.landmarks, rgb.shape[:2])
+    skin = (roi.masks["cheeks"] | forehead) & visible_skin
+    background = roi.masks["background"] & ~binary_dilation(forehead | visible_skin, iterations=5)
+    face = ~roi.masks["background"] | (forehead & visible_skin)
+    return skin, background, face
 
 
 def landmark_overlay(rgb, landmarks, shift):
@@ -234,11 +248,7 @@ def generate(args):
             pose = pose_from_landmarks(roi.landmarks)
             if not pose["pose_ok_15"]:
                 continue
-            visible_skin = segmenter.visible_skin(rgb)
-            forehead = forehead_mask(roi.landmarks, rgb.shape[:2])
-            skin = (roi.masks["cheeks"] | forehead) & visible_skin
-            background = roi.masks["background"] & ~binary_dilation(forehead | visible_skin, iterations=5)
-            face = ~roi.masks["background"] | (forehead & visible_skin)
+            skin, background, face = edit_regions(rgb, roi, segmenter)
             try:
                 colors, color_metrics = color_edits(rgb, skin, background, args.color_strength)
                 geometry, geometry_metrics = symmetry_edits(rgb, roi.landmarks, face, args.symmetry_strength)

@@ -178,7 +178,7 @@ def embed_edits(model, images, batch_size):
             captured.clear()
 
 
-def fit_direction(pairs, l2):
+def fit_direction(pairs, l2, *, max_iterations=200):
     """Solve the existing standardized, L2-regularized LR objective to convergence."""
     raw = np.concatenate((pairs[:, 0], pairs[:, 1])).astype(np.float64)
     center, scale = raw.mean(axis=0), np.maximum(raw.std(axis=0), 1e-4)
@@ -194,7 +194,7 @@ def fit_direction(pairs, l2):
         return loss, np.append(gradient, residuals.sum())
 
     solution = minimize(objective, np.zeros(features.shape[1] + 1), jac=True, method="L-BFGS-B",
-                        options={"gtol": 1e-8, "ftol": 1e-12, "maxiter": 200})
+                        options={"gtol": 1e-8, "ftol": 1e-12, "maxiter": max_iterations})
     if not solution.success:
         raise ValueError(f"CAV optimization failed: {solution.message}")
     weights = solution.x[:-1] / scale
