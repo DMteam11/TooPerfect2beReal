@@ -1,0 +1,12 @@
+column,n_compared,n_only_wei,n_only_mine,max_abs_diff
+n_valid,270,0,0,0.0
+median_delta_score,270,0,0,4.992459164677711e-07
+mean_delta_score,270,0,0,4.995387455908329e-07
+flip_count,270,0,0,0.0
+flip_rate,270,0,0,4.945424013436117e-05
+flip_fake_to_real,270,0,0,0.0
+flip_real_to_fake,270,0,0,0.0
+paired_ctl_n,270,0,0,0.0
+mean_real_minus_ctl,90,0,0,4.967475803452066e-07
+median_real_minus_ctl,90,0,0,4.737567492811524e-07
+frac_real_drops_more_than_ctl,90,0,0,4.98220640569591e-05

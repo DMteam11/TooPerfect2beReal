@@ -1,0 +1,207 @@
+{
+  "file": "occlusion_formal_2026-12-06/perturbations.csv",
+  "total_rows": 276240,
+  "exact_contract_columns": true,
+  "unique_sample_ids": 2302,
+  "matches_2302_manifest": true,
+  "duplicate_key_rows": 0,
+  "models": [
+    "cnndetection",
+    "syntheticsight",
+    "univfd"
+  ],
+  "threshold_ids": [
+    "official",
+    "pilot_youden"
+  ],
+  "roi_failed_samples_by_model": {
+    "cnndetection": 54,
+    "syntheticsight": 54,
+    "univfd": 54
+  },
+  "roi_failed_sets_identical": true,
+  "max_delta_formula_error": 0.0,
+  "label_flipped_mismatches": 0,
+  "score_original_vs_da_predictions": {
+    "cnndetection": {
+      "n_checked": 2248,
+      "max_abs_diff": 0.006329774856567383,
+      "median_abs_diff": 2.219335826225688e-11,
+      "p99_abs_diff": 0.0010016043484211
+    },
+    "syntheticsight": {
+      "n_checked": 2248,
+      "max_abs_diff": 0.02796417474746704,
+      "median_abs_diff": 2.3766770027577877e-06,
+      "p99_abs_diff": 0.012532686442136868
+    },
+    "univfd": {
+      "n_checked": 2248,
+      "max_abs_diff": 2.6226043701171875e-05,
+      "median_abs_diff": 1.341104507446289e-07,
+      "p99_abs_diff": 7.152557373046875e-06
+    }
+  },
+  "perturbation_types": [
+    {
+      "perturbation_id": "background|ctl|bilateral|strong",
+      "region": "background",
+      "method": "bilateral",
+      "strength": "strong",
+      "total_rows": 6906,
+      "valid_rows": 6333
+    },
+    {
+      "perturbation_id": "background|ctl|frequency|strong",
+      "region": "background",
+      "method": "frequency",
+      "strength": "strong",
+      "total_rows": 6906,
+      "valid_rows": 6333
+    },
+    {
+      "perturbation_id": "background|ctl|occlude|127",
+      "region": "background",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 0
+    },
+    {
+      "perturbation_id": "background|real|occlude|127",
+      "region": "background",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6744
+    },
+    {
+      "perturbation_id": "cheeks|ctl|occlude|127",
+      "region": "cheeks",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6744
+    },
+    {
+      "perturbation_id": "cheeks|real|occlude|127",
+      "region": "cheeks",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6744
+    },
+    {
+      "perturbation_id": "eyes|ctl|occlude|127",
+      "region": "eyes",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6744
+    },
+    {
+      "perturbation_id": "eyes|real|occlude|127",
+      "region": "eyes",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6744
+    },
+    {
+      "perturbation_id": "forehead|ctl|occlude|127",
+      "region": "forehead",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6336
+    },
+    {
+      "perturbation_id": "forehead|real|occlude|127",
+      "region": "forehead",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6336
+    },
+    {
+      "perturbation_id": "left_half|ctl|occlude|127",
+      "region": "left_half",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6735
+    },
+    {
+      "perturbation_id": "left_half|real|occlude|127",
+      "region": "left_half",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6744
+    },
+    {
+      "perturbation_id": "mouth|ctl|occlude|127",
+      "region": "mouth",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6741
+    },
+    {
+      "perturbation_id": "mouth|real|occlude|127",
+      "region": "mouth",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6744
+    },
+    {
+      "perturbation_id": "right_half|ctl|occlude|127",
+      "region": "right_half",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6723
+    },
+    {
+      "perturbation_id": "right_half|real|occlude|127",
+      "region": "right_half",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6744
+    },
+    {
+      "perturbation_id": "skin|ctl|occlude|127",
+      "region": "skin",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 0
+    },
+    {
+      "perturbation_id": "skin|real|bilateral|strong",
+      "region": "skin",
+      "method": "bilateral",
+      "strength": "strong",
+      "total_rows": 6906,
+      "valid_rows": 6333
+    },
+    {
+      "perturbation_id": "skin|real|frequency|strong",
+      "region": "skin",
+      "method": "frequency",
+      "strength": "strong",
+      "total_rows": 6906,
+      "valid_rows": 6333
+    },
+    {
+      "perturbation_id": "skin|real|occlude|127",
+      "region": "skin",
+      "method": "occlude",
+      "strength": "127",
+      "total_rows": 6906,
+      "valid_rows": 6738
+    }
+  ]
+}
