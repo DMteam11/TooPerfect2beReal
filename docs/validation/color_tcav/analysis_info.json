@@ -1,0 +1,21 @@
+{
+  "cohort_sha256": "b5a9fdfe35eb12262f7758b41fd20c61fadc3582c7d354c79237e04d6954d5b4",
+  "seed": 20261228,
+  "l2": 0.01,
+  "bootstrap_groups": 30,
+  "main_permutations": 299,
+  "diagnostic_permutations": 99,
+  "random_unit_directions": 199,
+  "representations": {
+    "cnndetection": "layer2",
+    "syntheticsight": "layer3",
+    "univfd": "block17"
+  },
+  "max_fit_iterations": 1000,
+  "main_concepts": [
+    "skin_chroma",
+    "background_chroma",
+    "symmetry"
+  ],
+  "holm_within_each_metric": true
+}
