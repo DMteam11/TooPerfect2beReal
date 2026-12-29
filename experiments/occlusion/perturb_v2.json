@@ -1,0 +1,30 @@
+{
+  "version": "perturb_v2",
+  "note": "區域定義見 regions.py，改圖方法見 perturb.py。位置：real 為該部位；ctl 為任意隨機位置；in、out 為臉內、臉外隨機位置。",
+  "occlude": {
+    "fills": ["127", "blur12", "ring", "inpaint"],
+    "region_kinds": {
+      "eyes": ["real", "ctl", "in", "out"],
+      "mouth": ["real", "ctl", "in", "out"],
+      "nose": ["real", "ctl", "in", "out"],
+      "forehead": ["real", "ctl", "in", "out"],
+      "cheeks": ["real", "ctl"],
+      "left_half": ["real", "ctl"],
+      "right_half": ["real", "ctl"],
+      "skin": ["real"],
+      "background": ["real"]
+    },
+    "kinds_note": "臉頰與左右半臉在臉內平移多半會蓋到自己，不做 in、out；皮膚與背景放不下任何對照。"
+  },
+  "smooth": {
+    "methods": ["frequency", "bilateral"],
+    "strength": "strong",
+    "sweep_strengths": ["light", "medium"],
+    "min_weight_pixels": 300,
+    "note": "依 DA 的正式設定（tcav_intervention.py）。實驗組為 skin，對照組為權重匹配的 background。sweep_strengths 由 occlusion_strength 執行。"
+  },
+  "threshold_ids": {
+    "official": "各模型的官方門檻",
+    "pilot_youden": "docs/validation/formal_results/pilot_thresholds_youden.json 的 candidate_threshold"
+  }
+}
