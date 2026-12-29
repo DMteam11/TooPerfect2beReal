@@ -1,0 +1,113 @@
+{
+  "manifest_sha256": "24fedac17b7744076c4380f28be67a635c8475d9986c7ca504db0db3451f3443",
+  "n_test": 2302,
+  "n_cav_train": 120,
+  "n_permuted": 999,
+  "n_random": 199,
+  "n_bootstraps": 30,
+  "seed": 20261229,
+  "holm_family": "eight all-test concept/representation comparisons per metric",
+  "models": {
+    "cnndetection": {
+      "weights_id": "blur_jpg_prob0.5.pth sha256:3533f3e58a3b82215f21197f2faf4e99b911ec42a4a6e2d7823e04d5f3fd245a",
+      "gradient_artifacts": {
+        "results/tcav_test/gradients.npz": "df2d690ef9f8e07f5d561bf62b664bf6bca40053d39714c0e8481103b15e1ff9"
+      },
+      "max_reference_probability_error": 5.960464477539063e-08,
+      "controls": {
+        "layer2": "db090cf82ce1607f0477049d76c52a2ef8c1e8d0c727cde3e22605eb49603de3"
+      }
+    },
+    "syntheticsight": {
+      "weights_id": "SyntheticSight final epoch=13; sha256:d9a7fd6a692c942b550f9848500dc3ffb10d5809cb0d0091990648bf369ad21c",
+      "gradient_artifacts": {
+        "results/color_tcav_test/syntheticsight_gradients/0000.npz": "f90d2b7ee60271f52a218e73dfe33ea5901ed37d41591c7ab6ebf64ea3fc7c09",
+        "results/color_tcav_test/syntheticsight_gradients/0064.npz": "46833716de1b9022aecde33552cc7bff0bbf7aa63c495007008512d4ac664339",
+        "results/color_tcav_test/syntheticsight_gradients/0128.npz": "4cfa436484b331014d96f7f8268e8544c69175b9022d0983e759733951fdd9f8",
+        "results/color_tcav_test/syntheticsight_gradients/0192.npz": "48da86b0dcca1a5f1747c2595259194f6e28d0d12ccb88b4e8a09260bf76dcf5",
+        "results/color_tcav_test/syntheticsight_gradients/0256.npz": "948261f181746570e574a0ac6d0a1c1b4912c4eafbda38e68a25832a48d18668",
+        "results/color_tcav_test/syntheticsight_gradients/0320.npz": "039b7050ce406e713be7ecdb6faa1e3fc54c675988a7bee1b57295d6b6a1ee98",
+        "results/color_tcav_test/syntheticsight_gradients/0384.npz": "03129c423ff3dc85d25a3015020abb63fc5498dd8df68fd6dbdb944e9ab5f932",
+        "results/color_tcav_test/syntheticsight_gradients/0448.npz": "8a0bb6b9db5b1f94a14051ac6fcd3517e173410049de75411ad14cbe7b4c5545",
+        "results/color_tcav_test/syntheticsight_gradients/0512.npz": "3c1d5c3bbf1f1337a3f479a7a4cf35f42a51a5c1592622064bc084b29d800334",
+        "results/color_tcav_test/syntheticsight_gradients/0576.npz": "f75acf8e03ccb5524ee8d2bc3748425c06e53662862f6cbcb90f7ff83426a687",
+        "results/color_tcav_test/syntheticsight_gradients/0640.npz": "dd8d6d6a00e2d7a06e7a0a1f07fdcbb07fc76a3fef78c20e3a04327a6cf5b3c1",
+        "results/color_tcav_test/syntheticsight_gradients/0704.npz": "3e5d4ab6dc05ecca578061e0cb666db08842a61db37928be486b3f7c755227b8",
+        "results/color_tcav_test/syntheticsight_gradients/0768.npz": "afa1368f2535cd19923297a8c66679895c3ed2ad21f844c13a0247cb65989d52",
+        "results/color_tcav_test/syntheticsight_gradients/0832.npz": "4a277d3af2533e509a6711f1b75fffa3988fcc6f53482b46ab1d1a7d9c01498e",
+        "results/color_tcav_test/syntheticsight_gradients/0896.npz": "83b0007f15861bc08ac003fe903d9f4585c517cd289fdd83171937370e702828",
+        "results/color_tcav_test/syntheticsight_gradients/0960.npz": "06fb7730d9ec35112d1c0fb6e1b29badfbb86859c74823a897090af56aca71b7",
+        "results/color_tcav_test/syntheticsight_gradients/1024.npz": "5c15c988a3e2ed826e930af02b632baad2251c476ba66194864485331f41dc74",
+        "results/color_tcav_test/syntheticsight_gradients/1088.npz": "41263e9d23736cec9be250d3055c6e6bd1648dee4ae206c4c94a222c54c7e09a",
+        "results/color_tcav_test/syntheticsight_gradients/1152.npz": "cef1e44c725517563e6af08f28b2ce7bb8e735a2d1b0a4942996152a0c741c53",
+        "results/color_tcav_test/syntheticsight_gradients/1216.npz": "d73c6beebb467cd6066f09dbddcf3cb8fadf5050b76413327a1356728130106d",
+        "results/color_tcav_test/syntheticsight_gradients/1280.npz": "429351e4210dad2834d99850e05894a2583675909b831656419dd57f927eccd7",
+        "results/color_tcav_test/syntheticsight_gradients/1344.npz": "5dad7773039fb4817903265ff1456a2c4776f391b3770aaddcd083f37e2cf0eb",
+        "results/color_tcav_test/syntheticsight_gradients/1408.npz": "926c88c757486429c66183fc9af1d3ddad3f995e68cbc8ea06bd6f054e3079f9",
+        "results/color_tcav_test/syntheticsight_gradients/1472.npz": "9b2c3e3e2c20da7dc6aaee74f4cf492d9119e3dad6fcefe2c8c9803b52a4c168",
+        "results/color_tcav_test/syntheticsight_gradients/1536.npz": "2fc91c6139cd9e30d13816a6aaef32c6811952fff4dba665aae21d98081191f5",
+        "results/color_tcav_test/syntheticsight_gradients/1600.npz": "f1ee28e0c3123b6d029c402f53b66bceb205f02e687c30a14985867b8400ea3c",
+        "results/color_tcav_test/syntheticsight_gradients/1664.npz": "d0529baed167f2398c2698fd7d12e0cd7685082f6eaf1a69493179492715e3cd",
+        "results/color_tcav_test/syntheticsight_gradients/1728.npz": "c813bd5a742d0bfa94ed47f52704c9ae230c6141211c5db53e6eb8049abc276f",
+        "results/color_tcav_test/syntheticsight_gradients/1792.npz": "14154cbb2e4cc07d8dc850a7e106064d26014cf393903e0b6f085d02afab8d2b",
+        "results/color_tcav_test/syntheticsight_gradients/1856.npz": "d6bff2a7b4e8b9f7799e82d2cf7de9aaa7899484fe667699c1ff33a7588789a1",
+        "results/color_tcav_test/syntheticsight_gradients/1920.npz": "ce2284636e4c9a5a9709e020ad7a1eadcd10213c4762e634f136c7348728972b",
+        "results/color_tcav_test/syntheticsight_gradients/1984.npz": "9c7bd38612e32f819902786c580bda90a2dfcd739efd149b6b874556a488b3e8",
+        "results/color_tcav_test/syntheticsight_gradients/2048.npz": "f6c3aba8c4bd6d67902ef9898a4a284efe8a1e4e605af30f630fdab1fbf0afa4",
+        "results/color_tcav_test/syntheticsight_gradients/2112.npz": "3479eab58eccf9c3b2506735970f586f840b649c6d8533c698bf7834dae88cd2",
+        "results/color_tcav_test/syntheticsight_gradients/2176.npz": "07430995629f3a80120788655c7d9fd39c9250dd774f11c0195129fb94328aa9",
+        "results/color_tcav_test/syntheticsight_gradients/2240.npz": "52aa1f8e71abfa56cb13495467a16124d2c4ee41626bd5801199b141434c0d50"
+      },
+      "max_reference_probability_error": 6.854534149169922e-07,
+      "controls": {
+        "layer3": "95dbef3e06549a7a20f35f128ead1fc7fd5f7450c0fee3d5a104ece90c5174b1"
+      }
+    },
+    "univfd": {
+      "weights_id": "univfd-head-477100745713-clipL14-b8cca3fd41ae",
+      "gradient_artifacts": {
+        "results/tcav_univfd/gradients/0000.npz": "94fb1a9ccad1b8c7971a38d4a770597a191474dab5109810495b375df2184f1b",
+        "results/tcav_univfd/gradients/0064.npz": "42d87dbe6afb0e8338b1605010d34f26dba1c084e85b01496c4b5df25feb21a1",
+        "results/tcav_univfd/gradients/0128.npz": "54d214449052a71c58bc80b2cfe2f7d61e7512bb8d99404ce60c361f4aa65518",
+        "results/tcav_univfd/gradients/0192.npz": "522960d95777471ee618ea84d9e67791a7affadc20c3effd7fc8a7fcf5566d90",
+        "results/tcav_univfd/gradients/0256.npz": "092dcffb03cdec1c401b4a4604ddca8e61b90ee7f6319cb217a934fb34710d48",
+        "results/tcav_univfd/gradients/0320.npz": "848b621c7f975fc0d9800e07d7cc58aba589b20a2cdf0f80f584d5fe11456230",
+        "results/tcav_univfd/gradients/0384.npz": "49aa833476d134c5a36540d39fd57c5020f19999501a8578838b1bfcec750ab4",
+        "results/tcav_univfd/gradients/0448.npz": "5f5e35a95c259a399629fc1d615001adb312fc1f8b044d568b236006e7c6004a",
+        "results/tcav_univfd/gradients/0512.npz": "65d2c1d8306e80f55c4590c3a383a544db8c76fd27226cba29468029acc90085",
+        "results/tcav_univfd/gradients/0576.npz": "47f09261092f22cf9b924f7af8285ffa288cbe0bcc371404cc24ae786fe3f316",
+        "results/tcav_univfd/gradients/0640.npz": "ad991826d2b66686ed841614895d71ff9960c9081831ae94a7792b04da75768e",
+        "results/tcav_univfd/gradients/0704.npz": "4c331d6a312a77c5626a33cf318e7a8d113ccc45bb9b2d950e78c3ba933a03ba",
+        "results/tcav_univfd/gradients/0768.npz": "214c9735fca98a8b190acc53670fb36eff2ded42a099a16f5f7e0b888a391b08",
+        "results/tcav_univfd/gradients/0832.npz": "bbd6c692dcd4155b44fe83f9467b0f0a841469ff2a0b5c0587cf27c486f055f2",
+        "results/tcav_univfd/gradients/0896.npz": "2c6b06b4250ccc4d49d10e226ee30ffb5d245747e5bd6b9711ef428ccdd5339b",
+        "results/tcav_univfd/gradients/0960.npz": "fb99b144f4e549d78b7430100b11d8d979c9f26d5bcada4f9b9fd1c6da792adf",
+        "results/tcav_univfd/gradients/1024.npz": "7079aff5ae9bf446e74adbbdaef3cc235b8d98b076383f92282d2e24d1fe76a8",
+        "results/tcav_univfd/gradients/1088.npz": "567923b1f18f083cf3ecfffd190c46ed8548a627ada5988f1d0dc570a8e964ec",
+        "results/tcav_univfd/gradients/1152.npz": "bf962604dd2d742bd6c328fd0ebe3d823031731d7695446029b2a1ba283d4c55",
+        "results/tcav_univfd/gradients/1216.npz": "0e62328d413fe5a6887cb3ab4bbd6d3eca86dc0a1fb3186c799ed6ff7331508e",
+        "results/tcav_univfd/gradients/1280.npz": "ed5b4bba3b1d0bcf76cf847d375a36047f64fd06845a3b948a5b5729ef9109b5",
+        "results/tcav_univfd/gradients/1344.npz": "35d1ebe55c6979dc1c8f1660e11198b148e4555bb5e83c5e915429e3c1245c0f",
+        "results/tcav_univfd/gradients/1408.npz": "0a2197c803c4a0bc3485061df625fd12f43bd7138931d716cf5cd48651d807ba",
+        "results/tcav_univfd/gradients/1472.npz": "290abdae31818f82364b85e28640aeccabea7eeb8f24960f92d53db2ce8b5549",
+        "results/tcav_univfd/gradients/1536.npz": "f415ba148a67e63174cbc3269cc3b37f7a8a7b42eccb491de779b1c7af0cb7eb",
+        "results/tcav_univfd/gradients/1600.npz": "4a967ae46ff2a5db24cd966cd829e2e52b2dc1564f8146b758104bf8e9730049",
+        "results/tcav_univfd/gradients/1664.npz": "da4507b6ed796c009106b3a5be216d9572e65330f80304d74eadbfea1f8dd692",
+        "results/tcav_univfd/gradients/1728.npz": "360834031e8a4117383420f8960e266ad4dbdb4ae65ea5ed543b2da683ea564d",
+        "results/tcav_univfd/gradients/1792.npz": "8ed088227bd3e39d1647e32a8be047cf91739135d7e2e5b2895f84fa09ac9d1d",
+        "results/tcav_univfd/gradients/1856.npz": "33ab5bc264491d733270a5967569af25c2b0199db85585e5d524e44036694ce4",
+        "results/tcav_univfd/gradients/1920.npz": "b995784ef2600dfd61a304f0307da46d970fd506e88ab6a27cbbd4fe8747ae27",
+        "results/tcav_univfd/gradients/1984.npz": "2c395efefcee5ab8259b51db157186c1d57872e4c9463ff91585139bb15ef54c",
+        "results/tcav_univfd/gradients/2048.npz": "5106444a8a9054da97d47832768b63e0ab8b20615f57dd64b7bb90c206f0dba1",
+        "results/tcav_univfd/gradients/2112.npz": "5def6f77831c9642cdf91c68228a65524dcaec775678dbfaffd155b626951a92",
+        "results/tcav_univfd/gradients/2176.npz": "e11989f5188d3c99a501b4bc35d4b7848b573f3e3e4ecd1bcbe1e52eb9e7ef82",
+        "results/tcav_univfd/gradients/2240.npz": "e96dbff4fa88294ceffed992df34690ed04bb91b7245cabb18527175f0594fd3"
+      },
+      "max_reference_probability_error": 1.7881393432617188e-07,
+      "controls": {
+        "block17_patch": "5f04c4818bb1df8839bcac4550981e64459cd27cd94bf4a0350e2c71252d70ee",
+        "block17_cls": "35f7306273eba119eb553a74ce56eb938f0446cebfc4de8116b7a137272bc377"
+      }
+    }
+  }
+}

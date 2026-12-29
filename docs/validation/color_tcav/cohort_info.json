@@ -1,0 +1,45 @@
+{
+  "pilot_manifest_sha256": "e55fa64c5903d6e47969de0e13fdf51cdfe21715b4dec09f8b0e9416c5da8c48",
+  "seed": 20261228,
+  "train_per_subset": 24,
+  "heldout_per_subset": 8,
+  "excluded_preview_ids": [
+    "ffhq_2894343372",
+    "ffhq_f85e61c92c",
+    "inpainting_0d534f7ffe",
+    "inpainting_7ac2f88a32",
+    "stylegan_72c08dd629",
+    "stylegan_b28f35e36a",
+    "text2img_e2eab53553",
+    "text2img_f36979d507",
+    "wiki_ea39c34433",
+    "wiki_fd424b87ca"
+  ],
+  "excluded_preview_groups": [
+    "ffhq_2894343372",
+    "ffhq_f85e61c92c",
+    "stylegan_72c08dd629",
+    "stylegan_b28f35e36a",
+    "wiki_57355140f4",
+    "wiki_716d291219",
+    "wiki_951b789b43",
+    "wiki_ea39c34433",
+    "wiki_ebbb110b35",
+    "wiki_fd424b87ca"
+  ],
+  "color_strengths": [
+    0.4,
+    0.8
+  ],
+  "symmetry_strength": 0.6,
+  "variants": [
+    "original",
+    "skin_light",
+    "skin_strong",
+    "background_light",
+    "background_strong",
+    "more_symmetric",
+    "less_symmetric",
+    "warp_control"
+  ]
+}
