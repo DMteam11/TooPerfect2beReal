@@ -1,11 +1,12 @@
-"""擾動函式（experiments/occlusion/perturb.py）的單元測試：不需要模型權重。"""
+"""改圖方法（experiments/occlusion/perturb.py）的單元測試：不需要模型權重。"""
 
 import unittest
 
 import numpy as np
 
 from experiments.occlusion.perturb import (
-    apply_perturbation,
+    FILLS,
+    blur_image,
     feather_alpha,
     match_background_alpha,
     occlude,
@@ -24,26 +25,39 @@ def _mask(shape=(40, 48)) -> np.ndarray:
 
 
 class OcclusionTests(unittest.TestCase):
-    def test_outside_mask_unchanged_and_inside_filled(self):
+    def test_only_masked_pixels_change_and_input_untouched(self):
         rgb, m = _image(), _mask()
-        out = occlude(rgb, m, fill=127)
-        np.testing.assert_array_equal(out[~m], rgb[~m])
-        self.assertTrue(np.all(out[m] == 127))
+        before = rgb.copy()
+        for fill in FILLS:
+            with self.subTest(fill=fill):
+                out = occlude(rgb, m, fill)
+                np.testing.assert_array_equal(out[~m], rgb[~m])
+                self.assertTrue((out[m] != rgb[m]).any())
+                self.assertEqual(out.dtype, np.uint8)
+        np.testing.assert_array_equal(rgb, before)
 
-    def test_empty_mask_returns_identical_copy(self):
-        rgb = _image()
-        out = occlude(rgb, np.zeros(rgb.shape[:2], dtype=bool), fill=127)
-        np.testing.assert_array_equal(out, rgb)
-        self.assertIsNot(out, rgb)
+    def test_gray_value(self):
+        self.assertTrue(np.all(occlude(_image(), _mask(), "127")[_mask()] == 127))
+
+    def test_ring_and_inpaint_use_surrounding_colour(self):
+        m, colour = _mask(), (10, 120, 200)
+        rgb = np.full((*m.shape, 3), colour, dtype=np.uint8)
+        rgb[m] = 255
+        self.assertTrue((occlude(rgb, m, "ring")[m] == colour).all())
+        # inpaint 有捨入誤差；RGB 順序弄反時會差 190。
+        self.assertLessEqual(np.abs(occlude(rgb, m, "inpaint")[m].astype(int) - colour).max(), 5)
+
+    def test_precomputed_blur_gives_same_result(self):
+        rgb, m = _image(), _mask()
+        np.testing.assert_array_equal(occlude(rgb, m, "blur12"), occlude(rgb, m, "blur12", blur_image(rgb)))
 
     def test_bad_inputs_rejected(self):
         rgb = _image()
-        with self.assertRaises(ValueError):
-            occlude(rgb, np.zeros((3, 3), dtype=bool), fill=0)
-        with self.assertRaises(ValueError):
-            occlude(rgb, _mask().astype(np.uint8), fill=0)
-        with self.assertRaises(ValueError):
-            occlude(rgb, _mask(), fill=300)
+        for mask, fill in ((np.zeros((3, 3), dtype=bool), "127"), (_mask().astype(np.uint8), "127"),
+                           (_mask(), "unknown"), (np.zeros(rgb.shape[:2], dtype=bool), "127"),
+                           (np.ones(rgb.shape[:2], dtype=bool), "ring")):
+            with self.assertRaises(ValueError):
+                occlude(rgb, mask, fill)
 
 
 class FeatherTests(unittest.TestCase):
@@ -60,33 +74,34 @@ class FeatherTests(unittest.TestCase):
 class SmoothTests(unittest.TestCase):
     def test_outside_alpha_zero_leaves_pixels_identical(self):
         rgb, m = _image(), _mask()
-        out = smooth_edit(rgb, feather_alpha(m), "frequency", amount=1.0)
+        out = smooth_edit(rgb, feather_alpha(m), "frequency")
         np.testing.assert_array_equal(out[~m], rgb[~m])
 
     def test_inside_changes_for_noisy_input_both_methods(self):
         rgb, m = _image(), _mask()
         a = feather_alpha(m)
         for method in ("frequency", "bilateral"):
-            out = smooth_edit(rgb, a, method, amount=1.0)
+            out = smooth_edit(rgb, a, method)
             self.assertFalse(np.array_equal(out[m], rgb[m]), method)
 
-    def test_zero_amount_is_identity(self):
-        rgb, m = _image(), _mask()
-        out = smooth_edit(rgb, feather_alpha(m), "bilateral", amount=0.0)
-        np.testing.assert_array_equal(out, rgb)
+    def test_stronger_setting_changes_more(self):
+        rgb, a = _image(), feather_alpha(_mask())
+        change = [np.abs(smooth_edit(rgb, a, "frequency", s).astype(int) - rgb).mean()
+                  for s in ("light", "medium", "strong")]
+        self.assertTrue(0 < change[0] < change[1] < change[2])
 
     def test_deterministic_and_shape_dtype(self):
         rgb, m = _image(), _mask()
         a = feather_alpha(m)
-        out1 = smooth_edit(rgb, a, "frequency", amount=1.0)
-        out2 = smooth_edit(rgb, a, "frequency", amount=1.0)
+        out1 = smooth_edit(rgb, a, "frequency")
+        out2 = smooth_edit(rgb, a, "frequency")
         np.testing.assert_array_equal(out1, out2)
         self.assertEqual(out1.shape, rgb.shape)
         self.assertEqual(out1.dtype, np.uint8)
 
     def test_unknown_method_rejected(self):
         with self.assertRaises(ValueError):
-            smooth_edit(_image(), feather_alpha(_mask()), "gaussian", amount=1.0)
+            smooth_edit(_image(), feather_alpha(_mask()), "gaussian")
 
 
 class MatchTests(unittest.TestCase):
@@ -107,17 +122,6 @@ class MatchTests(unittest.TestCase):
         eligible = np.zeros_like(m)
         eligible[0, 0] = True
         self.assertIsNone(match_background_alpha(alpha, eligible))
-
-
-class DispatchTests(unittest.TestCase):
-    def test_occlude_dispatch(self):
-        rgb, m = _image(), _mask()
-        np.testing.assert_array_equal(apply_perturbation(rgb, m, "occlude", fill=127),
-                                      occlude(rgb, m, 127))
-
-    def test_smooth_must_use_smooth_edit(self):
-        with self.assertRaises(ValueError):
-            apply_perturbation(_image(), _mask(), "frequency", amount=1.0)
 
 
 if __name__ == "__main__":

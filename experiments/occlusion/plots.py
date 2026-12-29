@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.ticker import MaxNLocator
 
 from experiments.occlusion import analyze
 
@@ -24,17 +25,19 @@ DIVERGING = LinearSegmentedColormap.from_list("real_fake", [TOWARD_REAL, "#efefe
 
 MODELS = ("cnndetection", "syntheticsight", "univfd")
 MODEL_NAMES = {"cnndetection": "CNNDetection", "syntheticsight": "SyntheticSight", "univfd": "UnivFD"}
-REGIONS = ("eyes", "mouth", "cheeks", "forehead", "left_half", "right_half")
-REGION_NAMES = {"eyes": "Eyes", "mouth": "Mouth", "cheeks": "Cheeks", "forehead": "Forehead",
+REGIONS = ("eyes", "mouth", "nose", "cheeks", "forehead", "left_half", "right_half")
+REGION_NAMES = {"eyes": "Eyes", "mouth": "Mouth", "nose": "Nose", "cheeks": "Cheeks", "forehead": "Forehead",
                 "skin": "Skin", "background": "Background", "left_half": "Left half", "right_half": "Right half"}
-METHOD_NAMES = {"frequency": "frequency", "bilateral": "bilateral"}
+FILL_NAMES = {"127": "Gray", "blur12": "Blur", "ring": "Mean colour", "inpaint": "Inpaint"}
 GROUPS = ("ffhq", "stylegan", "wiki", "text2img", "inpainting")
 GROUP_NAMES = {"ffhq": "FFHQ (real)", "stylegan": "StyleGAN (fake)", "wiki": "Wiki (real)",
                "text2img": "Text2img (fake)", "inpainting": "Inpainting (fake)"}
 REAL_GROUPS = ("ffhq", "wiki")
-# 主圖只畫原本的設定：遮擋（灰階 127）與 strong 平滑。
+# 逐模型與分組的圖只畫灰階遮擋與 strong 平滑；四種填法的比較另有兩張圖。
 MAIN_STRENGTHS = ("127", "strong")
 STRENGTHS = ("light", "medium", "strong")
+# (顏色, 標記)，順序同 FILL_NAMES；標記不同，不只靠顏色分辨。
+FILL_STYLES = (("#2a78d6", "o"), ("#eb6834", "s"), ("#1baf7a", "^"), ("#4a3aa7", "D"))
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": MUTED,
@@ -44,7 +47,7 @@ plt.rcParams.update({
 
 
 def _read(name: str) -> pd.DataFrame:
-    return pd.read_csv(analyze.DEFAULT_OUT / name)
+    return pd.read_csv(analyze.DEFAULT_OUT / name, dtype={"strength": str})
 
 
 def _points(frame: pd.DataFrame, columns: list[str], mask=None) -> pd.DataFrame:
@@ -55,13 +58,13 @@ def _points(frame: pd.DataFrame, columns: list[str], mask=None) -> pd.DataFrame:
     return frame
 
 
-DIFF_COLUMNS = ["mean_real", "mean_ctl", "mean_diff", "mean_diff_lo", "mean_diff_hi"]
+DIFF_COLUMNS = ["mean_a", "mean_b", "mean_diff", "mean_diff_lo", "mean_diff_hi"]
 
 
 def _perturbations() -> list[tuple[str, str]]:
     """(perturbation_id, 列標籤)。順序固定：遮擋指定區域、隨機對照、平滑。"""
     rows = [(f"{r}|real|occlude|127", f"{REGION_NAMES[r]}")
-            for r in ("eyes", "mouth", "cheeks", "forehead", "skin", "background", "left_half", "right_half")]
+            for r in (*REGIONS, "skin", "background")]
     rows += [(f"{r}|ctl|occlude|127", f"{REGION_NAMES[r]} – random control") for r in REGIONS]
     for method in ("frequency", "bilateral"):
         rows += [(f"skin|real|{method}|strong", f"Skin smoothing ({method})"),
@@ -84,7 +87,7 @@ def delta_heatmap() -> None:
     rows = _perturbations()
     values = np.array([[table[pid, m] for m in MODELS] for pid, _ in rows])
     limit = np.abs(values).max()
-    fig, ax = plt.subplots(figsize=(7.2, 7.6))
+    fig, ax = plt.subplots(figsize=(7.2, 8.2))
     image = ax.imshow(values, cmap=DIVERGING, vmin=-limit, vmax=limit, aspect="auto")
     for (i, j), v in np.ndenumerate(values):
         ax.text(j, i, f"{v:+.1f}", ha="center", va="center", fontsize=8,
@@ -95,7 +98,7 @@ def delta_heatmap() -> None:
     ax.tick_params(length=0)
     for edge in ax.spines.values():
         edge.set_visible(False)
-    for y in (7.5, 13.5):
+    for y in (8.5, 15.5):
         ax.axhline(y, color="white", linewidth=5)
     bar = fig.colorbar(image, ax=ax, shrink=0.5, pad=0.02)
     bar.set_label("Mean change in fake score, points of 100 (+ = more fake)")
@@ -158,7 +161,7 @@ def split_figure(model: str) -> None:
     """單一模型的 B、C：全部照片與判對／判錯 × 真／假。橘點為實驗組、菱形為對照，右側數字為差值。"""
     scale = "logit" if model in analyze.LOGIT_MODELS else "probability"
     everything = _read("paired_stats.csv")
-    everything = everything[everything["strength"].astype(str).isin(MAIN_STRENGTHS)]
+    everything = everything[everything["strength"].isin(MAIN_STRENGTHS) & (everything["contrast"] == "real-ctl")]
     split = _read("correct_split_stats.csv")
     comparisons = [(r, "occlude", REGION_NAMES[r]) for r in REGIONS]
     comparisons += [("skin_vs_background", m, f"Skin vs bg ({m})") for m in ("frequency", "bilateral")]
@@ -169,9 +172,9 @@ def split_figure(model: str) -> None:
         part = everything if truth is None else split[(split["truth"] == truth) & (split["correct"] == ok)]
         part = _points(part[(part["model"] == model) & (part["scale"] == scale)], DIFF_COLUMNS)
         part = part.set_index(["comparison", "method"]).loc[keys]
-        ax.hlines(y, part["mean_ctl"], part["mean_real"], color=AXIS, linewidth=2, zorder=1)
-        ax.scatter(part["mean_real"], y, s=55, color=REGION, label="Face region / skin", zorder=3)
-        ax.scatter(part["mean_ctl"], y, s=44, marker="D", facecolor="white", edgecolor=CONTROL, linewidth=1.4,
+        ax.hlines(y, part["mean_b"], part["mean_a"], color=AXIS, linewidth=2, zorder=1)
+        ax.scatter(part["mean_a"], y, s=55, color=REGION, label="Face region / skin", zorder=3)
+        ax.scatter(part["mean_b"], y, s=44, marker="D", facecolor="white", edgecolor=CONTROL, linewidth=1.4,
                    label="Control (random area / background)", zorder=2)
         for i, row in enumerate(part.itertuples()):
             star = "*" if row.mean_diff_lo <= 0 <= row.mean_diff_hi else ""
@@ -201,7 +204,7 @@ def split_figure(model: str) -> None:
 
 def group_figure() -> None:
     stats = _points(_read("group_paired_stats.csv"), DIFF_COLUMNS)
-    stats = stats[stats["strength"].astype(str).isin(MAIN_STRENGTHS)]
+    stats = stats[stats["strength"].isin(MAIN_STRENGTHS)]
     comparisons = [(r, "occlude", REGION_NAMES[r]) for r in REGIONS]
     comparisons += [("skin_vs_background", m, f"Skin vs bg ({m})") for m in ("frequency", "bilateral")]
     y = np.arange(len(comparisons))
@@ -246,12 +249,12 @@ def strength_figure() -> None:
         for column, method in enumerate(("frequency", "bilateral")):
             left, right = row[2 * column], row[2 * column + 1]
             g = part.loc[[(method, s) for s in STRENGTHS]]
-            left.plot(x, g["mean_real"], color=REGION, linewidth=2, marker="o", markersize=6, label="Skin")
-            left.plot(x, g["mean_ctl"], color=CONTROL, linewidth=2, linestyle="--", marker="D",
+            left.plot(x, g["mean_a"], color=REGION, linewidth=2, marker="o", markersize=6, label="Skin")
+            left.plot(x, g["mean_b"], color=CONTROL, linewidth=2, linestyle="--", marker="D",
                       markersize=5, markerfacecolor="white", label="Background")
             right.errorbar(x, g["mean_diff"], fmt="o-", color=INK, markersize=5, linewidth=1.4, capsize=3,
                            yerr=[g["mean_diff"] - g["mean_diff_lo"], g["mean_diff_hi"] - g["mean_diff"]])
-            left.set_title(f"{METHOD_NAMES[method].capitalize()}: mean change", fontsize=9, loc="left")
+            left.set_title(f"{method.capitalize()}: mean change", fontsize=9, loc="left")
             right.set_title("Skin − background (95% CI)", fontsize=9, loc="left")
         # 同一模型的兩種濾波共用刻度，才能直接比較。
         row[2].sharey(row[0])
@@ -278,7 +281,7 @@ def strength_figure() -> None:
 def change_by_group() -> None:
     """各模型 × 來源分組的平均分數變化（未扣對照），單位為百分點。"""
     stats = _read("delta_stats.csv")
-    stats = stats[stats["group"] != "all"]
+    stats = stats[stats["group"].isin(GROUPS)]
     rows = [(pid, label) for pid, label in _perturbations() if "random control" not in label]
     columns = ("ffhq", "wiki", "stylegan", "text2img", "inpainting")  # 真圖兩組在左
     tables = {m: stats[stats["model"] == m].pivot(index="perturbation_id", columns="group", values="mean_delta")
@@ -295,7 +298,7 @@ def change_by_group() -> None:
         ax.tick_params(length=0)
         ax.set_title(MODEL_NAMES[model], pad=10)
         ax.axvline(1.5, color=INK, linewidth=2)
-        for y in (7.5, 9.5):
+        for y in (8.5, 10.5):
             ax.axhline(y, color="white", linewidth=5)
         for edge in ax.spines.values():
             edge.set_visible(False)
@@ -308,6 +311,73 @@ def change_by_group() -> None:
           "How far a score can move depends on where it started.")
 
 
+def _model_scale(stats: pd.DataFrame, model: str) -> tuple[pd.DataFrame, str]:
+    """取該模型的主要尺度，回傳 (資料, 單位)。"""
+    scale = "logit" if model in analyze.LOGIT_MODELS else "probability"
+    part = stats[(stats["model"] == model) & (stats["scale"] == scale)]
+    return part, "logit" if scale == "logit" else "points of 100"
+
+
+def fill_change_figure() -> None:
+    """同一部位換四種填法，分數往哪邊移動、移動多少。"""
+    stats = _points(_read("paired_stats.csv"), DIFF_COLUMNS)
+    stats = stats[(stats["method"] == "occlude") & (stats["contrast"] == "real-ctl")]
+    y = np.arange(len(REGIONS))
+    fig, axes = plt.subplots(1, len(MODELS), figsize=(12, 4.4), sharey=True)
+    for ax, model in zip(axes, MODELS):
+        part, unit = _model_scale(stats, model)
+        table = part.pivot(index="comparison", columns="strength", values="mean_a").loc[list(REGIONS)]
+        ax.hlines(y[:-1] + 0.5, 0, 1, transform=ax.get_yaxis_transform(), color=GRID, linewidth=0.6, zorder=1)
+        ax.xaxis.set_major_locator(MaxNLocator(5, integer=True))
+        for (fill, name), (color, marker), shift in zip(FILL_NAMES.items(), FILL_STYLES, (-0.21, -0.07, 0.07, 0.21)):
+            ax.scatter(table[fill], y + shift, s=52, color=color, marker=marker, edgecolor="white", linewidth=0.8,
+                       label=name, zorder=3)
+        ax.axvline(0, color=MUTED, linewidth=0.9, linestyle="--")
+        ax.grid(axis="x", color=GRID, linewidth=0.6)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="y", length=0)
+        ax.set_title(MODEL_NAMES[model], fontsize=10)
+        ax.set_xlabel(f"Mean change ({unit})")
+    axes[0].set_yticks(y, [REGION_NAMES[r] for r in REGIONS])
+    axes[0].set_ylim(len(REGIONS) - 0.5, -0.5)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.suptitle("Change in fake score when the same region is covered four ways", x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.945))
+    _save(fig, "occlusion_fill_change.png",
+          "Right = more fake, left = more real. Not adjusted for random controls. X-axes differ between models.")
+
+
+def fill_magnitude_figure() -> None:
+    """各填法下，遮部位的變動幅度是否大於遮任意隨機位置。"""
+    stats = _points(_read("magnitude_stats.csv"), DIFF_COLUMNS)
+    stats = stats[(stats["method"] == "occlude") & (stats["contrast"] == "real-ctl")]
+    y = np.arange(len(REGIONS))
+    fig, axes = plt.subplots(len(MODELS), len(FILL_NAMES), figsize=(12, 8.4), sharey=True, sharex="row")
+    for row, model in zip(axes, MODELS):
+        part, unit = _model_scale(stats, model)
+        for ax, (fill, name) in zip(row, FILL_NAMES.items()):
+            g = part[part["strength"] == fill].set_index("comparison").loc[list(REGIONS)]
+            colors = np.where(g["mean_diff_lo"] > 0, REGION, np.where(g["mean_diff_hi"] < 0, TOWARD_REAL, AXIS))
+            ax.hlines(y, g["mean_diff_lo"], g["mean_diff_hi"], color=colors, linewidth=2)
+            ax.scatter(g["mean_diff"], y, color=colors, s=34, zorder=3)
+            ax.axvline(0, color=MUTED, linewidth=0.9, linestyle="--")
+            ax.grid(axis="x", color=GRID, linewidth=0.6)
+            ax.set_axisbelow(True)
+            ax.tick_params(axis="y", length=0)
+            if model == MODELS[0]:
+                ax.set_title(name, fontsize=10)
+        row[0].set_yticks(y, [REGION_NAMES[r] for r in REGIONS])
+        row[0].set_ylabel(MODEL_NAMES[model], color=INK)
+        row[0].set_xlabel(f"Difference ({unit})")
+    axes[0][0].set_ylim(len(REGIONS) - 0.5, -0.5)
+    fig.suptitle("Size of score change: region minus random position (95% CI)", x=0.01, ha="left")
+    fig.tight_layout()
+    _save(fig, "occlusion_fill_magnitude.png",
+          "Orange = covering the region moves the score more than covering a random position; blue = less; "
+          "gray = CI includes 0.\nEach row of panels shares one x-axis.")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     delta_heatmap()
@@ -318,6 +388,8 @@ def main() -> None:
     group_figure()
     strength_figure()
     change_by_group()
+    fill_change_figure()
+    fill_magnitude_figure()
     print("輸出：", sorted(p.name for p in OUT.glob("occlusion_*.png")))
 
 

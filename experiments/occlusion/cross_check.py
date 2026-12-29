@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from experiments.occlusion import analyze
+from experiments.occlusion.stats import logit
 
 WEI_REF = "origin/wei/phase2-xai"
 WEI_PATH = "docs/validation/xai/hsiang_cohort_2302_summary.csv"
@@ -81,7 +82,7 @@ def check_da(scores: pd.DataFrame) -> pd.DataFrame:
     for pid, (rise, mean) in DA_VALUES.items():
         g = scores[(scores["model"] == "cnndetection") & (scores["perturbation_id"] == pid)
                    & scores["score_modified"].notna()]
-        delta = analyze.logit(g["score_modified"]) - analyze.logit(g["score_original"])
+        delta = logit(g["score_modified"]) - logit(g["score_original"])
         rows.append({"perturbation_id": pid, "n_mine": len(g), "rise_fraction_mine": float(np.mean(delta > 0)),
                      "rise_fraction_da": rise, "mean_logit_delta_mine": float(delta.mean()),
                      "mean_logit_delta_da": mean})
